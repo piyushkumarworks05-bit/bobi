@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Dark styles apply to [data-theme="dark"] and everything inside it, so any subtree can force a theme. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   2.1 Interface tokens (BUILD_PROMPT.md). Light is the default.
+   --------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #e8e9eb;
+  --canvas-highlight: rgba(255, 255, 255, 0.75);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.18);
+  --surface: #ffffff;
+  --ink: #0d0d0f;
+  --on-ink: #ffffff;
+  --on-ink-2: rgba(255, 255, 255, 0.66);
+  --ink-line: rgba(255, 255, 255, 0.12);
+  --text: #0d0d0f;
+  --text-2: #55595f;
+  --text-3: #8a8e95;
+  --line: #d8dade;
+  --focus: #0d0d0f;
+
+  /* 2.2 Analysis colours: charts and data only */
+  --up: #16a34a;
+  --down: #dc2626;
+  --other: #a3a7ae;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #0b0c0e;
+  --canvas-highlight: rgba(255, 255, 255, 0.035);
+  --glass: rgba(22, 23, 26, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --surface: #151619;
+  --ink: #f5f5f6;
+  --on-ink: #0d0d0f;
+  --on-ink-2: rgba(13, 13, 15, 0.64);
+  --ink-line: rgba(13, 13, 15, 0.12);
+  --text: #f5f5f6;
+  --text-2: #a3a7ae;
+  --text-3: #6c7077;
+  --line: #26282c;
+  --focus: #f5f5f6;
+
+  --up: #4ade80;
+  --down: #f87171;
+}
+
+:root {
+  --series-1: #4f6bed;
+  --series-2: #14b8a6;
+  --series-3: #f59e0b;
+  --series-4: #ec4899;
+  --series-5: #8b5cf6;
+  --series-6: #0ea5e9;
+  --series-7: #84cc16;
+  --series-8: #f97316;
+  --indigo: #4f6bed;
+  --indigo-on-ink: #8ea2ff;
+  --teal: #14b8a6;
+  --amber: #f59e0b;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 200ms;
+  --dur-slow: 220ms;
+}
+
+/* ---------------------------------------------------------------------------
+   Tailwind theme: utilities read the tokens above.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-glass: var(--glass);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-2: var(--on-ink-2);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-line: var(--line);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-other: var(--other);
+  --color-indigo: var(--indigo);
+  --color-teal: var(--teal);
+  --color-amber: var(--amber);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* 2.3 Type scale 72/56/40/28/20/16/14/12 */
+  --text-display: 72px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 56px;
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 40px;
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: 28px;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h4: 20px;
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.01em;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-ui: 14px;
+  --text-ui--line-height: 1.45;
+  --text-meta: 12px;
+  --text-meta--line-height: 1.4;
+
+  /* Radii: shell 32, cards 24, inputs 14, pills full */
+  --radius-shell: 32px;
+  --radius-card: 24px;
+  --radius-input: 14px;
+
+  --ease-out-soft: var(--ease);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(1200px 800px at 0% 0%, var(--canvas-highlight), transparent 60%),
+      var(--canvas);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A forced-theme subtree paints its own canvas. */
+  [data-theme]:not(html) {
+    background-color: var(--canvas);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--text);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces: glass, solid surface, ink
+   --------------------------------------------------------------------------- */
+@layer components {
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-border),
+      var(--glass-shadow);
+  }
+
+  .surface {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  /* The "focus" ring for anything drawn on an ink surface must flip. */
+  .ink :focus-visible {
+    outline-color: var(--on-ink);
+  }
+
+  /* Cells the engine is unsure about */
+  .cell-flag {
+    background: color-mix(in srgb, var(--amber) 18%, transparent);
+    box-shadow: inset 2px 0 0 var(--amber);
+  }
+
+  /* Enter: fade + 6px rise, staggered by --i */
+  .rise {
+    animation: rise var(--dur-slow) var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
