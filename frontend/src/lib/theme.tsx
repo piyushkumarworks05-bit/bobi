@@ -15,7 +15,7 @@ const ThemeContext = createContext<ThemeState>({
 });
 
 /** Runs before paint (inlined in <head>) so the saved theme never flashes. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
+export const themeInitScript = `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
