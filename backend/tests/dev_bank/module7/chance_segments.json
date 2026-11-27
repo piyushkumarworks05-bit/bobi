@@ -1,0 +1,52 @@
+{
+  "name": "chance_segments",
+  "csv": "date,product,region,amount,quantity,currency,order_id\n2025-04-07,Group00,North,100,10,USD,7-0-0\n2025-04-07,Group01,North,100,10,USD,7-0-1\n2025-04-07,Group02,North,100,10,USD,7-0-2\n2025-04-07,Group03,North,100,10,USD,7-0-3\n2025-04-07,Group04,North,100,10,USD,7-0-4\n2025-04-07,Group05,North,100,10,USD,7-0-5\n2025-04-07,Group06,North,100,10,USD,7-0-6\n2025-04-07,Group07,North,100,10,USD,7-0-7\n2025-04-07,Group08,North,100,10,USD,7-0-8\n2025-04-07,Group09,North,100,10,USD,7-0-9\n2025-04-07,Group10,North,100,10,USD,7-0-10\n2025-04-07,Group11,North,100,10,USD,7-0-11\n2025-04-07,Group12,North,100,10,USD,7-0-12\n2025-04-07,Group13,North,100,10,USD,7-0-13\n2025-04-07,Group14,North,100,10,USD,7-0-14\n2025-04-07,Group15,North,100,10,USD,7-0-15\n2025-04-07,Group16,North,100,10,USD,7-0-16\n2025-04-07,Group17,North,100,10,USD,7-0-17\n2025-04-07,Group18,North,100,10,USD,7-0-18\n2025-04-07,Group19,North,100,10,USD,7-0-19\n2025-04-07,Group20,North,100,10,USD,7-0-20\n2025-04-07,Group21,North,100,10,USD,7-0-21\n2025-04-07,Group22,North,100,10,USD,7-0-22\n2025-04-07,Group23,North,100,10,USD,7-0-23\n2025-04-08,Anchor,North,100,10,USD,7-1-0\n2025-04-09,Anchor,North,100,10,USD,7-2-0\n2025-04-10,Anchor,North,100,10,USD,7-3-0\n2025-04-11,Anchor,North,100,10,USD,7-4-0\n2025-04-12,Anchor,North,100,10,USD,7-5-0\n2025-04-13,Anchor,North,100,10,USD,7-6-0\n2025-04-14,Group00,North,55,5,USD,14-0-0\n2025-04-14,Group01,North,100,10,USD,14-0-1\n2025-04-14,Group02,North,100,10,USD,14-0-2\n2025-04-14,Group03,North,100,10,USD,14-0-3\n2025-04-14,Group04,North,100,10,USD,14-0-4\n2025-04-14,Group05,North,100,10,USD,14-0-5\n2025-04-14,Group06,North,100,10,USD,14-0-6\n2025-04-14,Group07,North,100,10,USD,14-0-7\n2025-04-14,Group08,North,100,10,USD,14-0-8\n2025-04-14,Group09,North,100,10,USD,14-0-9\n2025-04-14,Group10,North,100,10,USD,14-0-10\n2025-04-14,Group11,North,100,10,USD,14-0-11\n2025-04-14,Group12,North,100,10,USD,14-0-12\n2025-04-14,Group13,North,100,10,USD,14-0-13\n2025-04-14,Group14,North,100,10,USD,14-0-14\n2025-04-14,Group15,North,100,10,USD,14-0-15\n2025-04-14,Group16,North,100,10,USD,14-0-16\n2025-04-14,Group17,North,100,10,USD,14-0-17\n2025-04-14,Group18,North,100,10,USD,14-0-18\n2025-04-14,Group19,North,100,10,USD,14-0-19\n2025-04-14,Group20,North,100,10,USD,14-0-20\n2025-04-14,Group21,North,100,10,USD,14-0-21\n2025-04-14,Group22,North,100,10,USD,14-0-22\n2025-04-14,Group23,North,100,10,USD,14-0-23\n2025-04-15,Anchor,North,100,10,USD,14-1-0\n2025-04-16,Anchor,North,100,10,USD,14-2-0\n2025-04-17,Anchor,North,100,10,USD,14-3-0\n2025-04-18,Anchor,North,100,10,USD,14-4-0\n2025-04-19,Anchor,North,100,10,USD,14-5-0\n2025-04-20,Anchor,North,100,10,USD,14-6-0\n",
+  "metrics": [
+    {
+      "name": "Value",
+      "definition": "Sum of approved amounts.",
+      "table": "t0",
+      "column": "c0004",
+      "currency": "USD",
+      "owner": "Reviewer"
+    },
+    {
+      "name": "Quantity",
+      "definition": "Sum of approved quantities.",
+      "table": "t0",
+      "column": "c0005",
+      "owner": "Reviewer"
+    }
+  ],
+  "spec": {
+    "name": "chance_segments",
+    "operation": "comparison",
+    "metric_ids": [
+      "target"
+    ],
+    "date_column": "t0.c0001",
+    "timezone": "UTC",
+    "reference_date": "2025-04-30",
+    "date_format": "ISO",
+    "event_policy": "Source transaction date",
+    "units_statement": "Source currency (confirmed as USD when homogeneous)",
+    "periods": [
+      {
+        "label": "Baseline",
+        "start": "2025-04-07",
+        "end": "2025-04-14"
+      },
+      {
+        "label": "Current",
+        "start": "2025-04-14",
+        "end": "2025-04-21"
+      }
+    ]
+  },
+  "expected": {
+    "change": "-45",
+    "wide": true,
+    "fragile": "Group00"
+  },
+  "options": {}
+}

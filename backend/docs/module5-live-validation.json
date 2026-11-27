@@ -1,0 +1,5 @@
+{
+  "status": "NOT_RUN",
+  "reason": "GEMINI_API_KEY is unset; optional live testing is not required for the offline suite.",
+  "network_provider_calls": 0
+}

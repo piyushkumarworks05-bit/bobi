@@ -1,0 +1,48 @@
+{
+  "name": "month_comparison",
+  "question": "month comparison?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-02,East,10,1,INR\r\n2044-01-15,West,20,2,INR\r\n2044-02-02,East,30,3,INR\r\n2044-02-15,West,40,4,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "month_comparison",
+    "owner": "Synthetic reviewer",
+    "operation": "comparison",
+    "metric_ids": [
+      "metric0"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion.",
+    "date_column": "t0.c0001",
+    "date_format": "ISO",
+    "timezone": "Asia/Kolkata",
+    "reference_date": "2044-03-01",
+    "event_policy": "All rows; this synthetic metric has no cancellation or refund events.",
+    "periods": [
+      {
+        "label": "A",
+        "start": "2044-01-01",
+        "end": "2044-02-01"
+      },
+      {
+        "label": "B",
+        "start": "2044-02-01",
+        "end": "2044-03-01"
+      }
+    ]
+  },
+  "expected": {
+    "value_a": "30",
+    "value_b": "70",
+    "absolute_change": "40",
+    "percentage_change": "133.3333333333333333333333333"
+  }
+}

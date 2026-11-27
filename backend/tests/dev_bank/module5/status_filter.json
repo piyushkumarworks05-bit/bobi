@@ -1,0 +1,26 @@
+{
+  "name": "status_filter",
+  "question": "Delivered confirmed amount, case-insensitive?",
+  "csv": "amount,status,region,day\r\n10,Delivered,North,2042-04-01\r\n20,delivered,South,2042-04-02\r\n30,failed,North,2042-05-01\r\n40,DELIVERED,South,2042-05-02\r\n50,delivered,North,2042-05-03\r\n60,failed,South,2042-05-04\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum amount for delivered status, case-insensitive.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": [
+      {
+        "column": "t0.c0002",
+        "op": "ieq",
+        "value": "delivered",
+        "kind": "text"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "value": "120"
+    }
+  ]
+}

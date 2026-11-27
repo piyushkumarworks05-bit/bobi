@@ -1,0 +1,17 @@
+{
+  "name": "nested",
+  "question": "Sum child quantities after reviewed expansion?",
+  "csv": "amount,items\r\n1,\"[{\"\"quantity\"\": 2}, {\"\"quantity\"\": 1}]\"\r\n2,\"[{\"\"quantity\"\": 3}, {\"\"quantity\"\": 1}]\"\r\n3,\"[{\"\"quantity\"\": 4}, {\"\"quantity\"\": 1}]\"\r\n4,\"[{\"\"quantity\"\": 5}, {\"\"quantity\"\": 1}]\"\r\n5,\"[{\"\"quantity\"\": 6}, {\"\"quantity\"\": 1}]\"\r\n6,\"[{\"\"quantity\"\": 7}, {\"\"quantity\"\": 1}]\"\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum the amount on all rows, without status exclusions.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": []
+  },
+  "expansion_column": "c0002",
+  "expected_child_rows": 12,
+  "expected_parent_total": "21"
+}

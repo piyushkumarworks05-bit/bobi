@@ -1,0 +1,10 @@
+{
+  "status": "NOT_RUN",
+  "reason": "The original bank was consumed in a one-shot run of the previous release. Repairs were verified on development fixtures only.",
+  "previous_frozen_release": {
+    "status": "FAIL",
+    "passed": 13,
+    "scenarios": 15,
+    "source_sha256": "7b77002149b3344a30f35b5a974e2890ce81740f0d79aa3f81ebdfa310b18c7f"
+  }
+}

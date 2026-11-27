@@ -1,0 +1,39 @@
+{
+  "name": "relationship",
+  "question": "relationship?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-02,East,10,1,INR\r\n2044-01-15,West,20,2,INR\r\n2044-02-02,East,30,3,INR\r\n2044-02-15,West,40,4,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    },
+    {
+      "name": "Units",
+      "definition": "Sum all approved unit rows.",
+      "table": "t0",
+      "column": "c0004",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": null
+    }
+  ],
+  "spec": {
+    "name": "relationship",
+    "owner": "Synthetic reviewer",
+    "operation": "relationship",
+    "metric_ids": [
+      "metric0",
+      "metric1"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion."
+  },
+  "expected": {
+    "correlation": "1",
+    "paired_n": 4
+  }
+}

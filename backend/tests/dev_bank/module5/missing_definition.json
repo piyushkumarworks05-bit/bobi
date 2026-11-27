@@ -1,0 +1,6 @@
+{
+  "name": "missing_definition",
+  "question": "How much revenue?",
+  "csv": "amount,status,region,day\r\n10,Delivered,North,2042-04-01\r\n20,delivered,South,2042-04-02\r\n30,failed,North,2042-05-01\r\n40,DELIVERED,South,2042-05-02\r\n50,delivered,North,2042-05-03\r\n60,failed,South,2042-05-04\r\n",
+  "status": "needs_definition"
+}

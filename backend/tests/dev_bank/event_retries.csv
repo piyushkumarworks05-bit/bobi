@@ -1,0 +1,7 @@
+event_id,account_id,amount,event_at,status
+M1,a,51,2032-07-20T09:00:00Z,failed
+M2,a,51,2032-07-20T09:03:00Z,SUCCEEDED
+M3,b,67,2032-07-20T10:00:00Z,succeeded
+M4,c,73,2032-07-20T11:00:00Z,succeeded
+M5,d,81,2032-07-20T12:00:00Z,succeeded
+M5,d,81,2032-07-20T12:00:00Z,succeeded

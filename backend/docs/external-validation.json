@@ -1,0 +1,847 @@
+{
+  "evaluation_count": 1,
+  "reference_date": "2026-11-12",
+  "source_sha256": {
+    "analyst_engine/__init__.py": "479b8b2a58235353b09aa02b29e8064c2d9681a681449483530c44b81377d2eb",
+    "analyst_engine/api.py": "3c2dc48780727304846dbed1244135a767408f2dfb4e33ff233f036feef06543",
+    "analyst_engine/checks.py": "f5153a72d5d17158bda09d036ba5aa1215d56b332f2178d916962c3c028ca771",
+    "analyst_engine/cleaning.py": "a67a67d9da1fb032b443cb244c83456eb4eb9ef3da9c3f68f191efa3c11b0b97",
+    "analyst_engine/cli.py": "50e9d985a3fcbd0eead2133271f2c39bdf2aa0e17a578f782d04af06b7b2182e",
+    "analyst_engine/errors.py": "bbf9a8f4bf9d3e3333892a22b47a7dbbb31bac0a66ebaefa5292750ce7e42781",
+    "analyst_engine/ingestion.py": "8a97a196fb876c6246715fd404c346f63cfb2a76a83046cbceaa0cb0d7080d6e",
+    "analyst_engine/numbers.py": "b515f22be6b07d96fd38f610b8d2abe3e44aa160b251e8f3d56e494b4565cf3b",
+    "analyst_engine/profiling.py": "24536052b816e99de14cc006f0f91d595637316518d2097ddf49d365ca2366d7",
+    "analyst_engine/review.py": "a6285cf85c7e98994c2f0b79a84a756f7569a66c38d930d34b9d4f41046aaefd",
+    "analyst_engine/static/index.html": "2452af46f8644dcc364bc18f58b27bc3b927037d4003a52e82f038cdb490f1b4",
+    "analyst_engine/static/module4.js": "6bfeae6bee11becc698e34a8f15bbe3b83f68a5a6866780e8cb3285e213417d2",
+    "analyst_engine/store.py": "f1907b7375be1790b2b9d24d68802ab0589e4ff0a8d305faca6faba482705e11"
+  },
+  "checks": {
+    "outliers": {
+      "annotated_topics": 1,
+      "detected_topics": 1,
+      "questions": 6,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "unit_scale": {
+      "annotated_topics": 1,
+      "detected_topics": 1,
+      "questions": 2,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "range_plausibility": {
+      "annotated_topics": 1,
+      "detected_topics": 1,
+      "questions": 1,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "mixed_formats": {
+      "annotated_topics": 2,
+      "detected_topics": 2,
+      "questions": 2,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "duplicates": {
+      "annotated_topics": 2,
+      "detected_topics": 2,
+      "questions": 2,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "category_variants": {
+      "annotated_topics": 3,
+      "detected_topics": 3,
+      "questions": 3,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "internal_patterns": {
+      "annotated_topics": 2,
+      "detected_topics": 2,
+      "questions": 2,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "missing_values": {
+      "annotated_topics": 2,
+      "detected_topics": 2,
+      "questions": 4,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": 1.0
+    },
+    "reconciliation": {
+      "annotated_topics": 0,
+      "detected_topics": 0,
+      "questions": 0,
+      "precision": null,
+      "precision_note": "N/A: the supplied issue inventory is not an exhaustive positive/negative finding annotation.",
+      "topic_recall": null
+    }
+  },
+  "files": [
+    {
+      "file": "ecommerce_orders_messy.csv",
+      "table": "data",
+      "questions_shown": 10,
+      "total_questions": 10,
+      "held_back": 0,
+      "data_changes": 0,
+      "topics": [
+        {
+          "topic": "exact_duplicate_rows",
+          "check": "duplicates",
+          "detected": true,
+          "annotated_row_count": 30,
+          "annotated_rows_found": 30,
+          "matched_finding_ids": [
+            "5e15d6a3b5fbff04633ab26f"
+          ]
+        },
+        {
+          "topic": "test_orders",
+          "check": "internal_patterns",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "04d31c3b6b34b1612e47e446"
+          ]
+        },
+        {
+          "topic": "outlier_typo",
+          "check": "outliers",
+          "detected": true,
+          "annotated_row_count": 1,
+          "annotated_rows_found": 1,
+          "matched_finding_ids": [
+            "7df9c222e169d41de13e976e",
+            "f46308bfe97418098f349b14"
+          ]
+        },
+        {
+          "topic": "future_dated_rows",
+          "check": "range_plausibility",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "dcf1cb4cef3cec2cc9fd6e32"
+          ]
+        },
+        {
+          "topic": "mixed_date_formats",
+          "check": "mixed_formats",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "29479dbc837ae7e858c18e86"
+          ]
+        },
+        {
+          "topic": "status_variants",
+          "check": "category_variants",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "fd2ee4173a1d54d677595c18"
+          ]
+        },
+        {
+          "topic": "city_variants",
+          "check": "category_variants",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "5264495c9a563e5639c0364b"
+          ]
+        },
+        {
+          "topic": "blank_discount",
+          "check": "missing_values",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "3c58d3f90aee7f1fca5a0de9"
+          ]
+        }
+      ],
+      "outside_check_taxonomy": [],
+      "questions_by_check": {
+        "outliers": 2,
+        "unit_scale": 1,
+        "range_plausibility": 1,
+        "mixed_formats": 1,
+        "duplicates": 1,
+        "category_variants": 2,
+        "internal_patterns": 1,
+        "missing_values": 1,
+        "reconciliation": 0
+      },
+      "check_runs": [
+        {
+          "check": "outliers",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "minimum_sample": 5,
+          "insufficient_sample_columns": [],
+          "method": "median/MAD and outer IQR fences; zero-MAD multiple fallback"
+        },
+        {
+          "check": "unit_scale",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "minimum_sample": 6,
+          "positive_sample_sizes": {
+            "c0006": 480,
+            "c0007": 480,
+            "c0008": 233,
+            "c0009": 480
+          },
+          "method": "robust splits of positive log10 values; 10/100/1000 ratio hypotheses"
+        },
+        {
+          "check": "range_plausibility",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0002",
+            "c0006",
+            "c0007",
+            "c0008"
+          ],
+          "reference_date": "2026-11-12",
+          "interpretation": "Name-derived roles are hypotheses; dates have no assumed business meaning."
+        },
+        {
+          "check": "mixed_formats",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009",
+            "c0010",
+            "c0011"
+          ],
+          "date_interpretation": "ambiguous dates remain unparsed",
+          "numeric_interpretation": "strict raw strings; candidate locale mappings only"
+        },
+        {
+          "check": "duplicates",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009",
+            "c0010",
+            "c0011"
+          ],
+          "near_key_columns": [
+            "c0001",
+            "c0007"
+          ],
+          "near_time_column": "c0002",
+          "near_status": "evaluated",
+          "unparsed_time_row_ids": [
+            "r00000002",
+            "r00000003",
+            "r00000007",
+            "r00000008",
+            "r00000013",
+            "r00000014",
+            "r00000018",
+            "r00000022",
+            "r00000023",
+            "r00000024",
+            "r00000026",
+            "r00000029",
+            "r00000031",
+            "r00000032",
+            "r00000033",
+            "r00000041",
+            "r00000045",
+            "r00000048",
+            "r00000050",
+            "r00000055",
+            "r00000058",
+            "r00000065",
+            "r00000067",
+            "r00000069",
+            "r00000070",
+            "r00000071",
+            "r00000079",
+            "r00000087",
+            "r00000089",
+            "r00000090",
+            "r00000091",
+            "r00000095",
+            "r00000096",
+            "r00000097",
+            "r00000098",
+            "r00000100",
+            "r00000103",
+            "r00000108",
+            "r00000111",
+            "r00000114",
+            "r00000115",
+            "r00000117",
+            "r00000118",
+            "r00000119",
+            "r00000123",
+            "r00000124",
+            "r00000127",
+            "r00000135",
+            "r00000138",
+            "r00000144",
+            "r00000147",
+            "r00000150",
+            "r00000152",
+            "r00000154",
+            "r00000156",
+            "r00000158",
+            "r00000161",
+            "r00000163",
+            "r00000167",
+            "r00000170",
+            "r00000172",
+            "r00000173",
+            "r00000181",
+            "r00000186",
+            "r00000188",
+            "r00000189",
+            "r00000190",
+            "r00000191",
+            "r00000192",
+            "r00000194",
+            "r00000195",
+            "r00000198",
+            "r00000215",
+            "r00000217",
+            "r00000218",
+            "r00000219",
+            "r00000226",
+            "r00000227",
+            "r00000228",
+            "r00000230",
+            "r00000236",
+            "r00000238",
+            "r00000241",
+            "r00000243",
+            "r00000244",
+            "r00000248",
+            "r00000250",
+            "r00000253",
+            "r00000256",
+            "r00000257",
+            "r00000261",
+            "r00000265",
+            "r00000268",
+            "r00000269",
+            "r00000274",
+            "r00000283",
+            "r00000284",
+            "r00000285",
+            "r00000288",
+            "r00000289",
+            "r00000290",
+            "r00000296",
+            "r00000300",
+            "r00000303",
+            "r00000304",
+            "r00000306",
+            "r00000308",
+            "r00000310",
+            "r00000317",
+            "r00000319",
+            "r00000324",
+            "r00000325",
+            "r00000330",
+            "r00000332",
+            "r00000336",
+            "r00000337",
+            "r00000338",
+            "r00000344",
+            "r00000345",
+            "r00000350",
+            "r00000353",
+            "r00000357",
+            "r00000369",
+            "r00000375",
+            "r00000377",
+            "r00000378",
+            "r00000381",
+            "r00000382",
+            "r00000392",
+            "r00000396",
+            "r00000403",
+            "r00000405",
+            "r00000406",
+            "r00000413",
+            "r00000414",
+            "r00000416",
+            "r00000423",
+            "r00000426",
+            "r00000427",
+            "r00000433",
+            "r00000438",
+            "r00000439",
+            "r00000440",
+            "r00000445",
+            "r00000448",
+            "r00000454",
+            "r00000455",
+            "r00000460",
+            "r00000462",
+            "r00000463",
+            "r00000471",
+            "r00000475"
+          ],
+          "window_interpretation": "Each non-overlapping group is bounded by its first timestamp, not chained adjacent gaps."
+        },
+        {
+          "check": "category_variants",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0004",
+            "c0005",
+            "c0010",
+            "c0011"
+          ],
+          "unevaluated_high_cardinality": [],
+          "limitation": "Pairwise spelling comparisons bounded by max_category_values; semantic aliases need reviewer mapping."
+        },
+        {
+          "check": "internal_patterns",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009",
+            "c0010",
+            "c0011"
+          ],
+          "interpretation": "Reserved example domains and generic patterns are hypotheses, never exclusion rules."
+        },
+        {
+          "check": "missing_values",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009",
+            "c0010",
+            "c0011"
+          ],
+          "interpretation": "Null, empty and whitespace-only are observed; no mode imputation."
+        },
+        {
+          "check": "reconciliation",
+          "status": "not_applicable",
+          "columns_evaluated": [],
+          "comparisons": [],
+          "reason": "No reviewer-supplied figure; no business number invented."
+        }
+      ]
+    },
+    {
+      "file": "fintech_transactions_messy.csv",
+      "table": "data",
+      "questions_shown": 7,
+      "total_questions": 7,
+      "held_back": 0,
+      "data_changes": 0,
+      "topics": [
+        {
+          "topic": "amounts_in_paise",
+          "check": "unit_scale",
+          "detected": true,
+          "annotated_row_count": 16,
+          "annotated_rows_found": 16,
+          "matched_finding_ids": [
+            "1c5cfb46f65f5a0b65709cdd"
+          ]
+        },
+        {
+          "topic": "test_accounts",
+          "check": "internal_patterns",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "5ffa4cdf58892a5a1ad9e590"
+          ]
+        },
+        {
+          "topic": "failed_then_success_retries",
+          "check": "duplicates",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "d4338c38f6be257a8af4b1a5"
+          ]
+        },
+        {
+          "topic": "status_case_variants",
+          "check": "category_variants",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "5d5fbf7d8e74c383a86b0a89"
+          ]
+        }
+      ],
+      "outside_check_taxonomy": [
+        "reversals",
+        "pending_status"
+      ],
+      "questions_by_check": {
+        "outliers": 2,
+        "unit_scale": 1,
+        "range_plausibility": 0,
+        "mixed_formats": 0,
+        "duplicates": 1,
+        "category_variants": 1,
+        "internal_patterns": 1,
+        "missing_values": 1,
+        "reconciliation": 0
+      },
+      "check_runs": [
+        {
+          "check": "outliers",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0005"
+          ],
+          "minimum_sample": 5,
+          "insufficient_sample_columns": [],
+          "method": "median/MAD and outer IQR fences; zero-MAD multiple fallback"
+        },
+        {
+          "check": "unit_scale",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0005"
+          ],
+          "minimum_sample": 6,
+          "positive_sample_sizes": {
+            "c0005": 314
+          },
+          "method": "robust splits of positive log10 values; 10/100/1000 ratio hypotheses"
+        },
+        {
+          "check": "range_plausibility",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0003"
+          ],
+          "reference_date": "2026-11-12",
+          "interpretation": "Name-derived roles are hypotheses; dates have no assumed business meaning."
+        },
+        {
+          "check": "mixed_formats",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007"
+          ],
+          "date_interpretation": "ambiguous dates remain unparsed",
+          "numeric_interpretation": "strict raw strings; candidate locale mappings only"
+        },
+        {
+          "check": "duplicates",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007"
+          ],
+          "near_key_columns": [
+            "c0002",
+            "c0005"
+          ],
+          "near_time_column": "c0003",
+          "near_status": "evaluated",
+          "unparsed_time_row_ids": [],
+          "window_interpretation": "Each non-overlapping group is bounded by its first timestamp, not chained adjacent gaps."
+        },
+        {
+          "check": "category_variants",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0004",
+            "c0006"
+          ],
+          "unevaluated_high_cardinality": [],
+          "limitation": "Pairwise spelling comparisons bounded by max_category_values; semantic aliases need reviewer mapping."
+        },
+        {
+          "check": "internal_patterns",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007"
+          ],
+          "interpretation": "Reserved example domains and generic patterns are hypotheses, never exclusion rules."
+        },
+        {
+          "check": "missing_values",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007"
+          ],
+          "interpretation": "Null, empty and whitespace-only are observed; no mode imputation."
+        },
+        {
+          "check": "reconciliation",
+          "status": "not_applicable",
+          "columns_evaluated": [],
+          "comparisons": [],
+          "reason": "No reviewer-supplied figure; no business number invented."
+        }
+      ]
+    },
+    {
+      "file": "travel_bookings_messy.json",
+      "table": "data",
+      "questions_shown": 5,
+      "total_questions": 5,
+      "held_back": 0,
+      "data_changes": 0,
+      "topics": [
+        {
+          "topic": "missing_currency",
+          "check": "missing_values",
+          "detected": true,
+          "annotated_row_count": 4,
+          "annotated_rows_found": 4,
+          "matched_finding_ids": [
+            "aa3bf9205975aaa60f9c6df3"
+          ]
+        },
+        {
+          "topic": "mixed_currency",
+          "check": "mixed_formats",
+          "detected": true,
+          "annotated_row_count": null,
+          "annotated_rows_found": null,
+          "matched_finding_ids": [
+            "7ae65cec6038ce91ab3505de"
+          ]
+        }
+      ],
+      "outside_check_taxonomy": [
+        "month_definition",
+        "nested_json",
+        "partial_refunds"
+      ],
+      "questions_by_check": {
+        "outliers": 2,
+        "unit_scale": 0,
+        "range_plausibility": 0,
+        "mixed_formats": 1,
+        "duplicates": 0,
+        "category_variants": 0,
+        "internal_patterns": 0,
+        "missing_values": 2,
+        "reconciliation": 0
+      },
+      "check_runs": [
+        {
+          "check": "outliers",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0009"
+          ],
+          "minimum_sample": 5,
+          "insufficient_sample_columns": [],
+          "method": "median/MAD and outer IQR fences; zero-MAD multiple fallback"
+        },
+        {
+          "check": "unit_scale",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0009"
+          ],
+          "minimum_sample": 6,
+          "positive_sample_sizes": {
+            "c0009": 33
+          },
+          "method": "robust splits of positive log10 values; 10/100/1000 ratio hypotheses"
+        },
+        {
+          "check": "range_plausibility",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0002",
+            "c0003"
+          ],
+          "reference_date": "2026-11-12",
+          "interpretation": "Name-derived roles are hypotheses; dates have no assumed business meaning."
+        },
+        {
+          "check": "mixed_formats",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "date_interpretation": "ambiguous dates remain unparsed",
+          "numeric_interpretation": "strict raw strings; candidate locale mappings only"
+        },
+        {
+          "check": "duplicates",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "near_key_columns": [
+            "c0005",
+            "c0009"
+          ],
+          "near_time_column": "c0002",
+          "near_status": "evaluated",
+          "unparsed_time_row_ids": [],
+          "window_interpretation": "Each non-overlapping group is bounded by its first timestamp, not chained adjacent gaps."
+        },
+        {
+          "check": "category_variants",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0004",
+            "c0006",
+            "c0008"
+          ],
+          "unevaluated_high_cardinality": [],
+          "limitation": "Pairwise spelling comparisons bounded by max_category_values; semantic aliases need reviewer mapping."
+        },
+        {
+          "check": "internal_patterns",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "interpretation": "Reserved example domains and generic patterns are hypotheses, never exclusion rules."
+        },
+        {
+          "check": "missing_values",
+          "status": "completed",
+          "columns_evaluated": [
+            "c0001",
+            "c0002",
+            "c0003",
+            "c0004",
+            "c0005",
+            "c0006",
+            "c0007",
+            "c0008",
+            "c0009"
+          ],
+          "interpretation": "Null, empty and whitespace-only are observed; no mode imputation."
+        },
+        {
+          "check": "reconciliation",
+          "status": "not_applicable",
+          "columns_evaluated": [],
+          "comparisons": [],
+          "reason": "No reviewer-supplied figure; no business number invented."
+        }
+      ]
+    }
+  ],
+  "method": "Annotation-family detection, with row coverage where the key supplies identifiers. Not a complete row-level or semantic-alias score.",
+  "reconciliation_note": "No reviewer-supplied known figure or scope was provided to detection; reconciliation is explicitly not applicable, not silently skipped.",
+  "no_tuning_after_this_run": true
+}

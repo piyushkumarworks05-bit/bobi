@@ -1,0 +1,50 @@
+{
+  "verified/report": {
+    "rendered_pages": 15,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      2,
+      4
+    ]
+  },
+  "verified/deck": {
+    "rendered_pages": 48,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      8,
+      16
+    ]
+  },
+  "preliminary/report": {
+    "rendered_pages": 15,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      2,
+      4
+    ]
+  },
+  "preliminary/deck": {
+    "rendered_pages": 48,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      8,
+      16
+    ]
+  },
+  "large-residual/report": {
+    "rendered_pages": 12,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      2,
+      3
+    ]
+  },
+  "large-residual/deck": {
+    "rendered_pages": 41,
+    "out_of_page_text_words": [],
+    "detail_pages": [
+      7,
+      15
+    ]
+  }
+}

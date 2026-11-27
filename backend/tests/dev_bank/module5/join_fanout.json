@@ -1,0 +1,19 @@
+{
+  "name": "join_fanout",
+  "question": "Confirmed amount by customer segment?",
+  "csv": "amount,customer\r\n10,a\r\n20,a\r\n30,b\r\n40,b\r\n50,c\r\n60,c\r\n",
+  "right_csv": "customer,segment\r\na,Small\r\na,Other\r\nb,Large\r\nc,Small\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum the amount on all rows, without status exclusions.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": []
+  },
+  "group_by": [
+    "t1.c0002"
+  ],
+  "blocked": "join_safety"
+}

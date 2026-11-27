@@ -1,0 +1,34 @@
+{
+  "name": "ranking_tie",
+  "question": "ranking tie?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-01,A,20,1,INR\r\n2044-01-02,B,20,1,INR\r\n2044-01-03,C,10,1,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "ranking_tie",
+    "owner": "Synthetic reviewer",
+    "operation": "ranking",
+    "metric_ids": [
+      "metric0"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion.",
+    "group_by": [
+      "t0.c0002"
+    ],
+    "ties": "include",
+    "n": 1
+  },
+  "expected": {
+    "result_count": 3,
+    "other": "10"
+  }
+}

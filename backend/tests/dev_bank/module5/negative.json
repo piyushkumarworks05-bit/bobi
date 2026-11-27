@@ -1,0 +1,16 @@
+{
+  "name": "negative",
+  "question": "What is the confirmed nonnegative amount?",
+  "csv": "amount\r\n-1000\r\n20\r\n30\r\n40\r\n50\r\n60\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum the amount on all rows, without status exclusions.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": [],
+    "nonnegative": true
+  },
+  "blocked": "sanity"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "time_window",
+  "question": "Confirmed total during April?",
+  "csv": "amount,status,region,day\r\n10,Delivered,North,2042-04-01\r\n20,delivered,South,2042-04-02\r\n30,failed,North,2042-05-01\r\n40,DELIVERED,South,2042-05-02\r\n50,delivered,North,2042-05-03\r\n60,failed,South,2042-05-04\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum the amount on all rows, without status exclusions.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": []
+  },
+  "filters": [
+    {
+      "column": "t0.c0004",
+      "op": "ge",
+      "value": "2042-04-01",
+      "kind": "date"
+    },
+    {
+      "column": "t0.c0004",
+      "op": "lt",
+      "value": "2042-05-01",
+      "kind": "date"
+    }
+  ],
+  "expected": [
+    {
+      "value": "30"
+    }
+  ]
+}

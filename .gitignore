@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependencies and environments
+node_modules/
+.venv/
+
+# Python caches and build output
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend build output
+.next/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Backend runtime data
+backend/data/
+backend/upload/

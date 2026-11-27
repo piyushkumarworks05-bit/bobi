@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/
+dist/
+upload/
+
+# secrets: never commit API keys
+.env
+.env.*
+*.env
+_env
+
+# grading material must stay outside the repository
+tests/holdout/
+fresh_bank/
+answer_key*.json
+*.zip

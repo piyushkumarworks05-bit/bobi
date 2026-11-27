@@ -1,0 +1,93 @@
+Data Analysis Engine — third-party dependencies for Module 8b
+===========================================================
+
+Direct Python dependencies are pinned in pyproject.toml. Versions in the second
+table reflect the Python 3.12 Linux validation environment. An installer can
+resolve different transitive versions on other platforms. The project archive
+ships application code and font files, rather than Python wheels or a base image.
+For bundled libraries inside an installed wheel, retain the wheel's licence
+and NOTICE files when redistributing that wheel or an image containing it.
+
+Direct runtime, build and test dependencies
+-------------------------------------------
+Package             Version       Licence
+duckdb              2.0.0         MIT
+pandas              2.2.3         BSD-3-Clause
+openpyxl            3.1.5         MIT
+scipy               1.17.0        BSD-3-Clause (see bundled component notices)
+sqlglot             27.29.0       MIT
+httpx               0.28.1        BSD-3-Clause
+reportlab           4.4.9         BSD-3-Clause (package also includes sample font notices)
+pypdf               6.21.4        BSD-3-Clause
+fonttools           4.61.1        MIT (see LICENSE.external for optional components)
+python-pptx         1.0.2         MIT
+fastapi             0.141.1       MIT
+uvicorn             0.52.1        BSD-3-Clause
+python-multipart    0.0.32        Apache-2.0
+lxml                6.1.1         BSD-3-Clause (see bundled component notices)
+pydantic            2.13.4        MIT
+starlette           1.6.0         BSD-3-Clause
+setuptools          84.2.1        MIT
+pytest              9.2.0         MIT
+ruff                0.17.4        MIT
+
+Resolved transitive dependencies in the validation environment
+-------------------------------------------------------------
+annotated-doc       0.0.5         MIT
+annotated-types     0.8.0         MIT
+anyio               4.14.2        MIT
+certifi             2026.10.19    MPL-2.0
+charset-normalizer  3.5.2         MIT
+click               8.4.2         BSD-3-Clause
+et-xmlfile          2.0.0         MIT
+h11                 0.16.0        MIT
+httpcore            1.0.9         BSD-3-Clause
+idna                3.18          BSD-3-Clause
+iniconfig           2.3.1         MIT
+numpy               2.3.5         BSD-3-Clause (see bundled component notices)
+packaging           26.3          Apache-2.0 OR BSD-2-Clause
+pillow              13.0.0        MIT-CMU (see bundled component notices)
+pluggy              1.7.0         MIT
+pydantic-core       2.46.4        MIT
+pygments            2.21.0        BSD-2-Clause
+python-dateutil     4.0.0         BSD-3-Clause
+pytz                2026.6        MIT
+typing-extensions   4.16.0        PSF-2.0
+typing-inspection   0.4.3         MIT
+tzdata              2026.6        Apache-2.0
+xlsxwriter          3.2.9         BSD-2-Clause
+
+Direct native packages and bundled font assets
+-----------------------------------------------
+libseccomp2        LGPL-2.1-only, with individual source file notices as supplied
+                   by the distribution. Existing dynamic sandbox dependency.
+libharfbuzz0b      MIT-style Old MIT, with component notices. Dynamic script
+                   shaping library for Devanagari. https://github.com/harfbuzz/harfbuzz/blob/main/COPYING
+Noto Sans, Noto Sans Devanagari and Noto Sans Symbols 2
+                   SIL Open Font License 1.1. NOTICE-Noto.txt accompanies the fonts.
+Engine Emoji Mono  SIL Open Font License 1.1. A renamed monochrome outline
+                   derivative of Noto Color Emoji. NOTICE-Emoji.txt accompanies it.
+DejaVu Sans        Bitstream Vera font licence and DejaVu public-domain additions.
+                   NOTICE-DejaVu.txt accompanies it.
+
+PDF licensing review
+--------------------
+PyMuPDF offered AGPL-3.0 or a commercial licence. It was removed from the engine
+and its tests. ReportLab's BSD implementation generates PDFs, pypdf verifies and
+normalizes the Unicode map, and the exporter embeds the local fonts identified
+above. The exporter does not use ReportLab's optional DarkGarden GPL font.
+The existing certificate bundle under MPL-2.0 and system libseccomp under LGPL
+remain part of the installed stack. They do not implement PDF output.
+https://pymupdf.io/licensing
+
+Build and validation tools
+--------------------------
+The Dockerfile uses the official Python slim Debian image and selects native
+packages from the configured distribution repository at build time. The base OS
+and its full package inventory are maintained by that image and the distribution.
+A fresh Docker build requires access to the base image, apt repositories and
+Python package artifacts. The current Dockerfile cannot build offline from an
+empty cache. PDF, dashboard and PPTX generation require no network.
+
+LibreOffice and Poppler are optional QA renderers and are not dependencies of
+the application or shipped in the archive.

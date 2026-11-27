@@ -1,0 +1,415 @@
+{
+  "metric_unit": "One planted question-pattern per check/column; row overlap reported separately.",
+  "cases": [
+    {
+      "file": "odd_values.csv",
+      "issues": [
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "extreme_single_value",
+          "row_numbers": [
+            8
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "small_amount",
+          "kind": "unusually_small_values",
+          "row_numbers": [
+            8
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "percent",
+          "kind": "many_moderately_high_values",
+          "row_numbers": [
+            5
+          ]
+        },
+        {
+          "check": "range_plausibility",
+          "column": "quantity",
+          "kind": "negative",
+          "row_numbers": [
+            7
+          ]
+        },
+        {
+          "check": "range_plausibility",
+          "column": "price",
+          "kind": "zero_price",
+          "row_numbers": [
+            6
+          ]
+        },
+        {
+          "check": "range_plausibility",
+          "column": "percent",
+          "kind": "percentage_range",
+          "row_numbers": [
+            5
+          ]
+        },
+        {
+          "check": "range_plausibility",
+          "column": "event_date",
+          "kind": "future",
+          "row_numbers": [
+            8
+          ]
+        },
+        {
+          "check": "range_plausibility",
+          "column": "event_date",
+          "kind": "past",
+          "row_numbers": [
+            7
+          ]
+        },
+        {
+          "check": "missing_values",
+          "column": "rebate",
+          "kind": "null_or_blank",
+          "row_numbers": [
+            7,
+            8
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "scaled_readings.csv",
+      "issues": [
+        {
+          "check": "unit_scale",
+          "column": "amount",
+          "kind": null,
+          "row_numbers": [
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "extreme_high_group",
+          "row_numbers": [
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "format_samples.csv",
+      "issues": [
+        {
+          "check": "mixed_formats",
+          "column": "arrival_date",
+          "kind": "dates",
+          "row_numbers": []
+        },
+        {
+          "check": "mixed_formats",
+          "column": "charge",
+          "kind": "numeric_text",
+          "row_numbers": []
+        },
+        {
+          "check": "mixed_formats",
+          "column": "charge",
+          "kind": "currencies",
+          "row_numbers": []
+        },
+        {
+          "check": "mixed_formats",
+          "column": "currency",
+          "kind": "currencies",
+          "row_numbers": []
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "event_retries.csv",
+      "issues": [
+        {
+          "check": "duplicates",
+          "column": "event_id",
+          "kind": "exact",
+          "row_numbers": [
+            5,
+            6
+          ]
+        },
+        {
+          "check": "duplicates",
+          "column": "account_id",
+          "kind": "near",
+          "row_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "check": "category_variants",
+          "column": "status",
+          "kind": "similar_labels",
+          "row_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20",
+        "near_keys": [
+          "c0002",
+          "c0003"
+        ],
+        "near_time_column": "c0004"
+      },
+      "hostile": false
+    },
+    {
+      "file": "category_labels.csv",
+      "issues": [
+        {
+          "check": "category_variants",
+          "column": "status",
+          "kind": "similar_labels",
+          "row_numbers": []
+        },
+        {
+          "check": "category_variants",
+          "column": "place",
+          "kind": "similar_labels",
+          "row_numbers": []
+        },
+        {
+          "check": "category_variants",
+          "column": "team",
+          "kind": "similar_labels",
+          "row_numbers": []
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "internal_missing.csv",
+      "issues": [
+        {
+          "check": "internal_patterns",
+          "column": "user_id",
+          "kind": null,
+          "row_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "check": "internal_patterns",
+          "column": "phone",
+          "kind": null,
+          "row_numbers": [
+            14
+          ]
+        },
+        {
+          "check": "internal_patterns",
+          "column": "email",
+          "kind": null,
+          "row_numbers": [
+            15
+          ]
+        },
+        {
+          "check": "missing_values",
+          "column": "opt_in",
+          "kind": "null_or_blank",
+          "row_numbers": [
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "reconcile_cases.csv",
+      "issues": [
+        {
+          "check": "unit_scale",
+          "column": "amount",
+          "kind": null,
+          "row_numbers": [
+            10,
+            11
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "extreme_high_group",
+          "row_numbers": [
+            10,
+            11
+          ]
+        },
+        {
+          "check": "duplicates",
+          "column": "event_id",
+          "kind": "exact",
+          "row_numbers": [
+            1,
+            13
+          ]
+        },
+        {
+          "check": "internal_patterns",
+          "column": "customer",
+          "kind": null,
+          "row_numbers": [
+            12
+          ]
+        },
+        {
+          "check": "reconciliation",
+          "column": "amount",
+          "kind": "supplied_figure",
+          "row_numbers": []
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20",
+        "known_figures": [
+          {
+            "column": "c0002",
+            "expected": "4550",
+            "interpretation": "All raw amount cells; source owner supplies a total excluding one repeated import"
+          }
+        ]
+      },
+      "hostile": false
+    },
+    {
+      "file": "clean_orders.csv",
+      "issues": [],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "clean_ledger.json",
+      "issues": [],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": false
+    },
+    {
+      "file": "hostile_legitimate.csv",
+      "issues": [
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "extreme_single_value",
+          "row_numbers": [
+            2
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "unusually_small_values",
+          "row_numbers": [
+            3
+          ]
+        },
+        {
+          "check": "outliers",
+          "column": "amount",
+          "kind": "many_moderately_high_values",
+          "row_numbers": [
+            5,
+            6,
+            12,
+            13,
+            19,
+            20,
+            26,
+            27,
+            33,
+            34
+          ]
+        },
+        {
+          "check": "duplicates",
+          "column": "event_id",
+          "kind": "exact",
+          "row_numbers": [
+            6,
+            36
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2032-07-20"
+      },
+      "hostile": true
+    },
+    {
+      "file": "arithmetic.csv",
+      "issues": [
+        {
+          "check": "arithmetic_consistency",
+          "column": "total",
+          "row_numbers": [
+            5
+          ]
+        }
+      ],
+      "config": {
+        "reference_date": "2042-06-01"
+      },
+      "hostile": false
+    }
+  ]
+}

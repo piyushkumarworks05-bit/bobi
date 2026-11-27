@@ -1,0 +1,1124 @@
+{
+ "POST /projects": {
+  "project_id": "p_demo"
+ },
+ "POST /projects/{id}/files": {
+  "file_id": "54e6b154d027434498857b73d60352f3",
+  "status": "needs_answers"
+ },
+ "GET /projects/{id}/status (needs_answers)": {
+  "stage": "needs_answers",
+  "progress": 60,
+  "message": "I need you to confirm 6 thing(s) before analysing",
+  "log": [
+   "Received ecommerce_orders.csv",
+   "Read ecommerce_orders.csv: 2,427 rows, 12 columns",
+   "Checking spacing, labels, duplicates, blanks, units and dates",
+   "I need you to confirm 6 thing(s) before analysing"
+  ],
+  "error": null
+ },
+ "GET /projects/{id}/changes": {
+  "changes": [
+   {
+    "id": "auto_trim_c0006",
+    "text": "Removed extra spaces around values in 'channel' (7 cells)",
+    "undoable": true
+   },
+   {
+    "id": "auto_trim_c0007",
+    "text": "Removed extra spaces around values in 'city' (30 cells)",
+    "undoable": true
+   },
+   {
+    "id": "auto_merge_c0006",
+    "text": "Merged labels that differ only by capitals/spacing in 'channel': 'Paid  Search', 'paid search' → 'Paid Search'; 'organic' → 'Organic'; 'INSTAGRAM' → 'Instagram' (25 cells)",
+    "undoable": true
+   },
+   {
+    "id": "note_5893a05232",
+    "text": "Checked 479 larger-than-usual values in 'quantity'. They look plausible, so I kept them unchanged.",
+    "undoable": false
+   },
+   {
+    "id": "note_7c4ec68882",
+    "text": "Checked 282 larger-than-usual values in 'unit_price'. They look plausible, so I kept them unchanged.",
+    "undoable": false
+   },
+   {
+    "id": "note_58cfe1dfc3",
+    "text": "Checked 143 larger-than-usual values in 'revenue'. They look plausible, so I kept them unchanged.",
+    "undoable": false
+   }
+  ]
+ },
+ "GET /projects/{id}/questions": {
+  "total": 6,
+  "answered": 0,
+  "questions": [
+   {
+    "id": "q_f70653ff6b",
+    "title": "Unusually large values in 'revenue'",
+    "question": "12 value(s) in 'revenue' are far bigger than usual (typical value: 3,999). Are they real, or a mistake such as a different unit?",
+    "why": "Very large values can distort totals and averages.",
+    "severity": "high",
+    "similar_count": 0,
+    "preview": {
+     "columns": [
+      "order_id",
+      "order_date",
+      "revenue"
+     ],
+     "rows": [
+      {
+       "row_id": "r00000487",
+       "cells": [
+        "ORD1487",
+        "2025-08-05",
+        "479840"
+       ]
+      },
+      {
+       "row_id": "r00000757",
+       "cells": [
+        "ORD1757",
+        "2025-10-25",
+        "142405"
+       ]
+      },
+      {
+       "row_id": "r00001059",
+       "cells": [
+        "ORD2059",
+        "2025-12-18",
+        "349900"
+       ]
+      },
+      {
+       "row_id": "r00001284",
+       "cells": [
+        "ORD2284",
+        "2026-02-06",
+        "349900"
+       ]
+      },
+      {
+       "row_id": "r00001376",
+       "cells": [
+        "ORD2376",
+        "2026-02-25",
+        "249900"
+       ]
+      }
+     ],
+     "highlight": [
+      {
+       "row_id": "r00000487",
+       "column": "revenue"
+      },
+      {
+       "row_id": "r00000757",
+       "column": "revenue"
+      },
+      {
+       "row_id": "r00001059",
+       "column": "revenue"
+      },
+      {
+       "row_id": "r00001284",
+       "column": "revenue"
+      },
+      {
+       "row_id": "r00001376",
+       "column": "revenue"
+      }
+     ],
+     "more_rows": 7
+    },
+    "options": [
+     {
+      "id": "scale_100",
+      "label": "Yes, they're in paise or cents. Divide these by 100",
+      "effect": "Total revenue changes by -4,337,343.45"
+     },
+     {
+      "id": "keep",
+      "label": "They're real. Keep them as they are",
+      "effect": "No change to your numbers"
+     }
+    ],
+    "recommended_option": "keep",
+    "answer": null
+   },
+   {
+    "id": "q_0d75d1452a",
+    "title": "Some rows appear twice",
+    "question": "2 row(s) are exact copies of other rows. Are these accidental duplicates, or genuine repeat orders?",
+    "why": "Duplicates inflate revenue and order counts.",
+    "severity": "high",
+    "similar_count": 0,
+    "preview": {
+     "columns": [
+      "product_name",
+      "category",
+      "order_id",
+      "order_date",
+      "customer_email"
+     ],
+     "rows": [
+      {
+       "row_id": "r00000006",
+       "cells": [
+        "Ridge Hiking Backpack",
+        "Outdoor",
+        "ORD1006",
+        "2025-04-04",
+        "cust0561@mail.in"
+       ]
+      },
+      {
+       "row_id": "r00000078",
+       "cells": [
+        "Halo Smart Speaker",
+        "Electronics",
+        "ORD1078",
+        "2025-04-09",
+        "cust0689@mail.in"
+       ]
+      },
+      {
+       "row_id": "r00002426",
+       "cells": [
+        "Ridge Hiking Backpack",
+        "Outdoor",
+        "ORD1006",
+        "2025-04-04",
+        "cust0561@mail.in"
+       ]
+      },
+      {
+       "row_id": "r00002427",
+       "cells": [
+        "Halo Smart Speaker",
+        "Electronics",
+        "ORD1078",
+        "2025-04-09",
+        "cust0689@mail.in"
+       ]
+      }
+     ],
+     "highlight": [
+      {
+       "row_id": "r00000006",
+       "column": "order_id"
+      },
+      {
+       "row_id": "r00000006",
+       "column": "order_date"
+      },
+      {
+       "row_id": "r00000006",
+       "column": "customer_email"
+      },
+      {
+       "row_id": "r00000078",
+       "column": "order_id"
+      },
+      {
+       "row_id": "r00000078",
+       "column": "order_date"
+      },
+      {
+       "row_id": "r00000078",
+       "column": "customer_email"
+      },
+      {
+       "row_id": "r00002426",
+       "column": "order_id"
+      },
+      {
+       "row_id": "r00002426",
+       "column": "order_date"
+      },
+      {
+       "row_id": "r00002426",
+       "column": "customer_email"
+      },
+      {
+       "row_id": "r00002427",
+       "column": "order_id"
+      },
+      {
+       "row_id": "r00002427",
+       "column": "order_date"
+      },
+      {
+       "row_id": "r00002427",
+       "column": "customer_email"
+      }
+     ],
+     "more_rows": 0
+    },
+    "options": [
+     {
+      "id": "legitimate_repeats",
+      "label": "They're real repeat orders. Keep all rows",
+      "effect": "No change to your numbers"
+     },
+     {
+      "id": "remove_exact",
+      "label": "They're accidental duplicates. Remove the extra copies",
+      "effect": "2 row(s) removed; total quantity changes by -2; total unit_price changes by -8,498; total discount_pct changes by -15; total revenue changes by -7,823.15"
+     }
+    ],
+    "recommended_option": "legitimate_repeats",
+    "answer": null
+   },
+   {
+    "id": "q_1b6ad03d21",
+    "title": "Blank values in 'discount_pct'",
+    "question": "40 row(s) have no value in 'discount_pct'. What does a blank mean here?",
+    "why": "Treating a blank as zero vs unknown changes averages and totals.",
+    "severity": "medium",
+    "similar_count": 0,
+    "preview": {
+     "columns": [
+      "order_id",
+      "order_date",
+      "discount_pct"
+     ],
+     "rows": [
+      {
+       "row_id": "r00000147",
+       "cells": [
+        "ORD1147",
+        "2025-05-08",
+        ""
+       ]
+      },
+      {
+       "row_id": "r00000177",
+       "cells": [
+        "ORD1177",
+        "2025-05-13",
+        ""
+       ]
+      },
+      {
+       "row_id": "r00000240",
+       "cells": [
+        "ORD1240",
+        "2025-06-20",
+        ""
+       ]
+      },
+      {
+       "row_id": "r00000404",
+       "cells": [
+        "ORD1404",
+        "2025-07-27",
+        ""
+       ]
+      },
+      {
+       "row_id": "r00000485",
+       "cells": [
+        "ORD1485",
+        "2025-08-22",
+        ""
+       ]
+      }
+     ],
+     "highlight": [
+      {
+       "row_id": "r00000147",
+       "column": "discount_pct"
+      },
+      {
+       "row_id": "r00000177",
+       "column": "discount_pct"
+      },
+      {
+       "row_id": "r00000240",
+       "column": "discount_pct"
+      },
+      {
+       "row_id": "r00000404",
+       "column": "discount_pct"
+      },
+      {
+       "row_id": "r00000485",
+       "column": "discount_pct"
+      }
+     ],
+     "more_rows": 35
+    },
+    "options": [
+     {
+      "id": "zero",
+      "label": "A blank means zero",
+      "effect": "Fills 40 blank(s) in discount_pct with '0'"
+     },
+     {
+      "id": "unknown",
+      "label": "A blank means we don't know. Leave it blank",
+      "effect": "No change to your numbers"
+     },
+     {
+      "id": "not_applicable",
+      "label": "It doesn't apply to these rows. Leave it blank",
+      "effect": "No change to your numbers"
+     }
+    ],
+    "recommended_option": "unknown",
+    "answer": null
+   },
+   {
+    "id": "q_124f9b0382",
+    "title": "Unexpected values in 'order_date'",
+    "question": "1 date(s) in 'order_date' are in the future. Are they correct (e.g. scheduled orders)?",
+    "why": "Wrong dates or values shift monthly trends.",
+    "severity": "medium",
+    "similar_count": 0,
+    "preview": {
+     "columns": [
+      "order_id",
+      "customer_email",
+      "order_date"
+     ],
+     "rows": [
+      {
+       "row_id": "r00000301",
+       "cells": [
+        "ORD1301",
+        "cust0444@mail.in",
+        "2027-03-15"
+       ]
+      }
+     ],
+     "highlight": [
+      {
+       "row_id": "r00000301",
+       "column": "order_date"
+      }
+     ],
+     "more_rows": 0
+    },
+    "options": [
+     {
+      "id": "valid_planned_or_historical",
+      "label": "These dates are correct",
+      "effect": "No change to your numbers"
+     }
+    ],
+    "recommended_option": "valid_planned_or_historical",
+    "answer": null
+   },
+   {
+    "id": "d_currency",
+    "title": "Which currency are the amounts in?",
+    "question": "What currency is 'revenue' in?",
+    "why": "So every amount is labelled correctly. I won't convert anything.",
+    "severity": "medium",
+    "similar_count": 0,
+    "preview": null,
+    "options": [
+     {
+      "id": "INR",
+      "label": "Indian rupees (₹)",
+      "effect": "Display only"
+     },
+     {
+      "id": "USD",
+      "label": "US dollars ($)",
+      "effect": "Display only"
+     },
+     {
+      "id": "EUR",
+      "label": "Euros (€)",
+      "effect": "Display only"
+     },
+     {
+      "id": "NONE",
+      "label": "Other / don't show a symbol",
+      "effect": "Display only"
+     }
+    ],
+    "recommended_option": null,
+    "answer": null
+   },
+   {
+    "id": "d_status",
+    "title": "Should cancelled or returned orders count as revenue?",
+    "question": "Some rows are marked 'Cancelled', 'Returned'. Should they count in revenue?",
+    "why": "This decides what 'revenue' means in every chart and finding.",
+    "severity": "high",
+    "similar_count": 0,
+    "preview": null,
+    "options": [
+     {
+      "id": "exclude",
+      "label": "No, leave out 'Cancelled', 'Returned'",
+      "effect": "Revenue excludes them"
+     },
+     {
+      "id": "include",
+      "label": "Yes, count every order",
+      "effect": "Revenue includes them"
+     }
+    ],
+    "recommended_option": "exclude",
+    "answer": null
+   }
+  ]
+ },
+ "POST /projects/{id}/questions/{qid}/answer": {
+  "id": "q_f70653ff6b",
+  "title": "Unusually large values in 'revenue'",
+  "question": "12 value(s) in 'revenue' are far bigger than usual (typical value: 3,999). Are they real, or a mistake such as a different unit?",
+  "why": "Very large values can distort totals and averages.",
+  "severity": "high",
+  "similar_count": 0,
+  "preview": {
+   "columns": [
+    "order_id",
+    "order_date",
+    "revenue"
+   ],
+   "rows": [
+    {
+     "row_id": "r00000487",
+     "cells": [
+      "ORD1487",
+      "2025-08-05",
+      "479840"
+     ]
+    },
+    {
+     "row_id": "r00000757",
+     "cells": [
+      "ORD1757",
+      "2025-10-25",
+      "142405"
+     ]
+    },
+    {
+     "row_id": "r00001059",
+     "cells": [
+      "ORD2059",
+      "2025-12-18",
+      "349900"
+     ]
+    },
+    {
+     "row_id": "r00001284",
+     "cells": [
+      "ORD2284",
+      "2026-02-06",
+      "349900"
+     ]
+    },
+    {
+     "row_id": "r00001376",
+     "cells": [
+      "ORD2376",
+      "2026-02-25",
+      "249900"
+     ]
+    }
+   ],
+   "highlight": [
+    {
+     "row_id": "r00000487",
+     "column": "revenue"
+    },
+    {
+     "row_id": "r00000757",
+     "column": "revenue"
+    },
+    {
+     "row_id": "r00001059",
+     "column": "revenue"
+    },
+    {
+     "row_id": "r00001284",
+     "column": "revenue"
+    },
+    {
+     "row_id": "r00001376",
+     "column": "revenue"
+    }
+   ],
+   "more_rows": 7
+  },
+  "options": [
+   {
+    "id": "scale_100",
+    "label": "Yes, they're in paise or cents. Divide these by 100",
+    "effect": "Total revenue changes by -4,337,343.45"
+   },
+   {
+    "id": "keep",
+    "label": "They're real. Keep them as they are",
+    "effect": "No change to your numbers"
+   }
+  ],
+  "recommended_option": "keep",
+  "answer": {
+   "option_id": "scale_100",
+   "skipped": false,
+   "via_similar": null
+  }
+ },
+ "POST /projects/{id}/confirm": {
+  "status": "ready"
+ },
+ "GET /projects/{id}/status (ready)": {
+  "stage": "ready",
+  "progress": 100,
+  "message": "Analysis complete",
+  "log": [
+   "Received ecommerce_orders.csv",
+   "Read ecommerce_orders.csv: 2,427 rows, 12 columns",
+   "Checking spacing, labels, duplicates, blanks, units and dates",
+   "I need you to confirm 6 thing(s) before analysing",
+   "Applying your answers",
+   "Applied 1 correction(s) you confirmed",
+   "Your data is verified. A new version was saved; the original is untouched",
+   "Analysis complete"
+  ],
+  "error": null
+ },
+ "GET /projects/{id}/insights": {
+  "summary": "Across 2,203 counted rows, total revenue is ₹1.24 Cr. Sep 2026 revenue was ₹8.53 L, +3.4% vs Aug 2026. Biggest monthly change: Aug 2026 +35.8% vs Jul 2026. channel 'Paid Search' explains 90% of the Aug 2026 change.",
+  "warnings": [
+   "221 rows with status Cancelled, Returned are excluded, as you chose.",
+   "1 rows dated after today are left out of trends."
+  ],
+  "kpis": [
+   {
+    "label": "Total revenue",
+    "value": "₹1.24 Cr",
+    "change": null,
+    "trend": [
+     480084.75,
+     647096.75,
+     767258.7,
+     684375.95,
+     647849.95,
+     700117.7,
+     859253.95,
+     751253.45,
+     759614.1,
+     606840.35,
+     824244.8,
+     852524.75
+    ],
+    "note": "All 2,203 counted rows"
+   },
+   {
+    "label": "Revenue (Sep 2026)",
+    "value": "₹8.53 L",
+    "change": "+3.4%",
+    "trend": [
+     480084.75,
+     647096.75,
+     767258.7,
+     684375.95,
+     647849.95,
+     700117.7,
+     859253.95,
+     751253.45,
+     759614.1,
+     606840.35,
+     824244.8,
+     852524.75
+    ],
+    "note": "vs Aug 2026"
+   },
+   {
+    "label": "Orders (Sep 2026)",
+    "value": "149",
+    "change": "+5.7%",
+    "trend": [
+     105,
+     122,
+     124,
+     127,
+     127,
+     127,
+     137,
+     138,
+     144,
+     106,
+     141,
+     149
+    ],
+    "note": ""
+   },
+   {
+    "label": "Average order value",
+    "value": "₹5,722",
+    "change": "-2.1%",
+    "trend": [],
+    "note": "Sep 2026"
+   },
+   {
+    "label": "Customers",
+    "value": "813",
+    "change": null,
+    "trend": [],
+    "note": ""
+   },
+   {
+    "label": "Repeat customers",
+    "value": "78.6%",
+    "change": null,
+    "trend": [],
+    "note": "Customers with more than one order"
+   },
+   {
+    "label": "Returned / cancelled",
+    "value": "9.1%",
+    "change": null,
+    "trend": [],
+    "note": "Rows marked Cancelled, Returned"
+   }
+  ],
+  "definitions": {
+   "revenue_column": "revenue",
+   "date_column": "order_date",
+   "currency": "INR"
+  },
+  "findings": [
+   {
+    "id": "f_repeat",
+    "title": "78.6% of customers ordered more than once",
+    "detail": "639 of 813 customers placed 2 or more orders.",
+    "impact": null,
+    "label": "fact",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_repeat"
+   },
+   {
+    "id": "f_move",
+    "title": "Biggest monthly change: Aug 2026 +35.8% vs Jul 2026",
+    "detail": "Revenue went from ₹6.07 L to ₹8.24 L (+35.8%). Orders changed 106 → 141. About ₹2.00 L of the change comes from the number of orders and ₹17,033 from average order value.",
+    "impact": "₹2.17 L",
+    "label": "fact",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_move"
+   },
+   {
+    "id": "f_driver",
+    "title": "channel 'Paid Search' explains 90% of the Aug 2026 change",
+    "detail": "'Paid Search' changed by ₹1.96 L out of a total change of ₹2.17 L.",
+    "impact": "₹1.96 L",
+    "label": "fact",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_driver"
+   },
+   {
+    "id": "f_conc_c0005",
+    "title": "'Furniture' brings in 35% of revenue (category)",
+    "detail": "₹43.92 L of ₹1.24 Cr.",
+    "impact": "₹43.92 L",
+    "label": "fact",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_conc_c0005"
+   },
+   {
+    "id": "f_conc_c0006",
+    "title": "'Paid Search' brings in 40% of revenue (channel)",
+    "detail": "₹50.09 L of ₹1.24 Cr.",
+    "impact": "₹50.09 L",
+    "label": "fact",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_conc_c0006"
+   },
+   {
+    "id": "f_hypothesis",
+    "title": "Check what changed for 'Paid Search' in Aug 2026",
+    "detail": "Possible causes include a budget, pricing, stock or tracking change. The data shows where the change happened, not why. Please confirm with your team.",
+    "impact": null,
+    "label": "hypothesis",
+    "evidence_url": "/api/v1/projects/p_demo/evidence/f_hypothesis"
+   }
+  ]
+ },
+ "GET /projects/{id}/dashboard": {
+  "charts": [
+   {
+    "id": "ch_rev",
+    "title": "Revenue by month",
+    "type": "line",
+    "x": [
+     "Apr 2025",
+     "May 2025",
+     "Jun 2025",
+     "Jul 2025",
+     "Aug 2025",
+     "Sep 2025",
+     "Oct 2025",
+     "Nov 2025",
+     "Dec 2025",
+     "Jan 2026",
+     "Feb 2026",
+     "Mar 2026",
+     "Apr 2026",
+     "May 2026",
+     "Jun 2026",
+     "Jul 2026",
+     "Aug 2026",
+     "Sep 2026"
+    ],
+    "series": [
+     {
+      "name": "Revenue",
+      "values": [
+       612199.15,
+       619932.0,
+       671932.7,
+       617320.5,
+       629472.6,
+       673175.75,
+       480084.75,
+       647096.75,
+       767258.7,
+       684375.95,
+       647849.95,
+       700117.7,
+       859253.95,
+       751253.45,
+       759614.1,
+       606840.35,
+       824244.8,
+       852524.75
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ch_orders",
+    "title": "Orders by month",
+    "type": "bar",
+    "x": [
+     "Apr 2025",
+     "May 2025",
+     "Jun 2025",
+     "Jul 2025",
+     "Aug 2025",
+     "Sep 2025",
+     "Oct 2025",
+     "Nov 2025",
+     "Dec 2025",
+     "Jan 2026",
+     "Feb 2026",
+     "Mar 2026",
+     "Apr 2026",
+     "May 2026",
+     "Jun 2026",
+     "Jul 2026",
+     "Aug 2026",
+     "Sep 2026"
+    ],
+    "series": [
+     {
+      "name": "Orders",
+      "values": [
+       102,
+       112,
+       111,
+       102,
+       106,
+       123,
+       105,
+       122,
+       124,
+       127,
+       127,
+       127,
+       137,
+       138,
+       144,
+       106,
+       141,
+       149
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ch_c0004",
+    "title": "Revenue by product_name",
+    "type": "bar",
+    "x": [
+     "Nimbus Office Chair",
+     "Halo Smart Speaker",
+     "Zephyr Running Shoe",
+     "Ridge Hiking Backpack",
+     "Pulse Wireless Buds",
+     "Mica Coffee Grinder",
+     "Aurora Desk Lamp",
+     "Drift Linen Shirt"
+    ],
+    "series": [
+     {
+      "name": "Revenue",
+      "values": [
+       3553255.15,
+       2125574.8,
+       1599200.1,
+       1513317.5,
+       1170509.7,
+       1049829.9,
+       838680.45,
+       554180.3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ch_c0005",
+    "title": "Revenue by category",
+    "type": "bar",
+    "x": [
+     "Furniture",
+     "Electronics",
+     "Footwear",
+     "Outdoor",
+     "Kitchen",
+     "Apparel"
+    ],
+    "series": [
+     {
+      "name": "Revenue",
+      "values": [
+       4391935.6,
+       3296084.5,
+       1599200.1,
+       1513317.5,
+       1049829.9,
+       554180.3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ch_c0006",
+    "title": "Revenue by channel",
+    "type": "bar",
+    "x": [
+     "Paid Search",
+     "Organic",
+     "Instagram",
+     "Email"
+    ],
+    "series": [
+     {
+      "name": "Revenue",
+      "values": [
+       5008721.9,
+       3646485.45,
+       2500277.85,
+       1249062.7
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ch_c0007",
+    "title": "Revenue by city",
+    "type": "bar",
+    "x": [
+     "Hyderabad",
+     "Pune",
+     "Delhi",
+     "Bengaluru",
+     "Mumbai"
+    ],
+    "series": [
+     {
+      "name": "Revenue",
+      "values": [
+       2658676.8,
+       2658157.0,
+       2409374.45,
+       2381013.65,
+       2297326.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "GET /projects/{id}/evidence/{id}": {
+  "columns": [
+   "order_id",
+   "order_date",
+   "customer_email",
+   "product_name",
+   "category",
+   "channel",
+   "city",
+   "quantity",
+   "unit_price",
+   "discount_pct",
+   "revenue",
+   "status"
+  ],
+  "rows": [
+   [
+    "ORD2992",
+    "2026-07-22",
+    "cust0019@mail.in",
+    "Halo Smart Speaker",
+    "Electronics",
+    "Paid Search",
+    "Mumbai",
+    "1",
+    "4999",
+    "20",
+    "3999.20",
+    "Delivered"
+   ],
+   [
+    "ORD3004",
+    "2026-07-23",
+    "cust0275@mail.in",
+    "Ridge Hiking Backpack",
+    "Outdoor",
+    "Paid Search",
+    "Mumbai",
+    "2",
+    "3499",
+    "20",
+    "5598.40",
+    "Delivered"
+   ],
+   [
+    "ORD3009",
+    "2026-07-08",
+    "cust0765@mail.in",
+    "Mica Coffee Grinder",
+    "Kitchen",
+    "Paid Search",
+    "Hyderabad",
+    "3",
+    "2499",
+    "0",
+    "7497.00",
+    "Delivered"
+   ],
+   [
+    "ORD3023",
+    "2026-07-26",
+    "cust0684@mail.in",
+    "Aurora Desk Lamp",
+    "Furniture",
+    "Paid Search",
+    "Pune",
+    "1",
+    "1999",
+    "0",
+    "1999.00",
+    "Delivered"
+   ],
+   [
+    "ORD3028",
+    "2026-07-02",
+    "cust0132@mail.in",
+    "Nimbus Office Chair",
+    "Furniture",
+    "Paid Search",
+    "Bengaluru",
+    "1",
+    "8999",
+    "0",
+    "8999.00",
+    "Delivered"
+   ],
+   [
+    "ORD3030",
+    "2026-07-14",
+    "cust0150@mail.in",
+    "Zephyr Running Shoe",
+    "Footwear",
+    "Paid Search",
+    "Pune",
+    "1",
+    "3999",
+    "10",
+    "3599.10",
+    "Delivered"
+   ],
+   [
+    "ORD3041",
+    "2026-07-14",
+    "cust0064@mail.in",
+    "Zephyr Running Shoe",
+    "Footwear",
+    "Paid Search",
+    "Bengaluru",
+    "1",
+    "3999",
+    "5",
+    "3799.05",
+    "Delivered"
+   ],
+   [
+    "ORD3058",
+    "2026-07-10",
+    "cust0719@mail.in",
+    "Ridge Hiking Backpack",
+    "Outdoor",
+    "Paid Search",
+    "Bengaluru",
+    "2",
+    "3499",
+    "20",
+    "5598.40",
+    "Cancelled"
+   ]
+  ],
+  "note": "Sample of the rows behind: channel 'Paid Search' explains 90% of the Aug 2026 change (first 50 shown)"
+ },
+ "POST /projects/{id}/chat": {
+  "text": "Chat with your data is coming in the next update. For now, see Insights and Dashboard; every number there is computed from your verified data.",
+  "table": null,
+  "chart": null,
+  "label": null,
+  "evidence_url": null
+ },
+ "GET /projects": {
+  "projects": [
+   {
+    "project_id": "p_demo",
+    "name": "Ecommerce orders FY26",
+    "stage": "ready",
+    "updated_at": "2026-11-24T06:39:54+00:00",
+    "rows": 2427,
+    "questions_open": 0,
+    "filename": "ecommerce_orders.csv"
+   }
+  ]
+ },
+ "error example (404)": {
+  "error": "Project not found."
+ },
+ "status example (checking)": {
+  "stage": "checking",
+  "progress": 35,
+  "message": "Checking spacing, labels, duplicates, blanks, units and dates",
+  "log": [
+   "Received ecommerce_orders.csv",
+   "Read ecommerce_orders.csv: 2,427 rows, 12 columns",
+   "Checking spacing, labels, duplicates, blanks, units and dates"
+  ],
+  "error": null
+ },
+ "status example (failed)": {
+  "stage": "failed",
+  "progress": 5,
+  "message": "I couldn't read this file: ...",
+  "log": [
+   "Received data.xlsx"
+  ],
+  "error": "I couldn't read this file: the workbook appears to be damaged."
+ }
+}

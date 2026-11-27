@@ -1,0 +1,48 @@
+{
+  "name": "direction_reversal",
+  "question": "direction reversal?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,A,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,B,10,1,INR\r\n2044-01-02,C,1,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,A,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,B,9,1,INR\r\n2044-02-02,C,1000,1,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "direction_reversal",
+    "owner": "Synthetic reviewer",
+    "operation": "comparison",
+    "metric_ids": [
+      "metric0"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion.",
+    "date_column": "t0.c0001",
+    "date_format": "ISO",
+    "timezone": "Asia/Kolkata",
+    "reference_date": "2044-03-01",
+    "event_policy": "All rows; this synthetic metric has no cancellation or refund events.",
+    "periods": [
+      {
+        "label": "A",
+        "start": "2044-01-01",
+        "end": "2044-02-01"
+      },
+      {
+        "label": "B",
+        "start": "2044-02-01",
+        "end": "2044-03-01"
+      }
+    ],
+    "group_by": [
+      "t0.c0002"
+    ]
+  },
+  "expected": {
+    "simpson": true
+  }
+}

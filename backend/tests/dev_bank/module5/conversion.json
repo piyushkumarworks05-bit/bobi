@@ -1,0 +1,27 @@
+{
+  "name": "conversion",
+  "question": "Convert confirmed amount using my supplied rate and date.",
+  "csv": "amount,status,region,day\r\n10,Delivered,North,2042-04-01\r\n20,delivered,South,2042-04-02\r\n30,failed,North,2042-05-01\r\n40,DELIVERED,South,2042-05-02\r\n50,delivered,North,2042-05-03\r\n60,failed,South,2042-05-04\r\n",
+  "metric": {
+    "name": "confirmed_amount",
+    "definition": "Sum the amount on all rows, without status exclusions.",
+    "table": "t0",
+    "column": "c0001",
+    "aggregate": "sum",
+    "owner": "Synthetic reviewer",
+    "filters": [],
+    "currency": "SRC",
+    "conversion": {
+      "source_currency": "SRC",
+      "target_currency": "DST",
+      "rate": "2.5",
+      "rate_date": "2042-04-01",
+      "owner": "Synthetic reviewer"
+    }
+  },
+  "expected": [
+    {
+      "value": "525"
+    }
+  ]
+}

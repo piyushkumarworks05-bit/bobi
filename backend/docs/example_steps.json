@@ -1,0 +1,14 @@
+[
+  {
+    "op": "trim",
+    "column": "c0003",
+    "args": {},
+    "reason": "Reviewer confirmed surrounding whitespace in status is accidental"
+  },
+  {
+    "op": "casefold",
+    "column": "c0003",
+    "args": {},
+    "reason": "Reviewer confirmed status case variants represent the same categories"
+  }
+]

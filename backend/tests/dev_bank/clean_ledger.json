@@ -1,0 +1,42 @@
+[
+  {
+    "id": "J0",
+    "amount": 20,
+    "status": "paid"
+  },
+  {
+    "id": "J1",
+    "amount": 21,
+    "status": "pending"
+  },
+  {
+    "id": "J2",
+    "amount": 22,
+    "status": "void"
+  },
+  {
+    "id": "J3",
+    "amount": 23,
+    "status": "paid"
+  },
+  {
+    "id": "J4",
+    "amount": 24,
+    "status": "pending"
+  },
+  {
+    "id": "J5",
+    "amount": 25,
+    "status": "void"
+  },
+  {
+    "id": "J6",
+    "amount": 26,
+    "status": "paid"
+  },
+  {
+    "id": "J7",
+    "amount": 27,
+    "status": "pending"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "needs_period_definition",
+  "question": "What changed last month?",
+  "csv": "amount\n1\n2\n",
+  "status": "needs_definition"
+}

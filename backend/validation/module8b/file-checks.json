@@ -1,0 +1,32 @@
+{
+  "verified": {
+    "pdf_pages": 15,
+    "slides": 48,
+    "charts": 6,
+    "chart_facts": 30,
+    "pdf_numbers_matched": 60,
+    "pptx_numbers_matched": 60,
+    "notes": 48,
+    "alt_descriptions": 164
+  },
+  "preliminary": {
+    "pdf_pages": 15,
+    "slides": 48,
+    "charts": 6,
+    "chart_facts": 30,
+    "pdf_numbers_matched": 60,
+    "pptx_numbers_matched": 60,
+    "notes": 48,
+    "alt_descriptions": 164
+  },
+  "large-residual": {
+    "pdf_pages": 12,
+    "slides": 41,
+    "charts": 6,
+    "chart_facts": 25,
+    "pdf_numbers_matched": 42,
+    "pptx_numbers_matched": 42,
+    "notes": 41,
+    "alt_descriptions": 143
+  }
+}

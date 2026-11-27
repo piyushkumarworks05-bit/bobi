@@ -1,0 +1,1874 @@
+{
+  "status": "PASS",
+  "provider": "FAKE",
+  "network_calls": 0,
+  "question_sets": 19,
+  "answers_matched": 19,
+  "definitions_asked": 1,
+  "bad_plans_caught": 8,
+  "bad_plans_total": 8,
+  "low_confidence_labels": 16,
+  "unrequested_data_changes": 0,
+  "by_question_type": [
+    {
+      "question_type": "cannot_answer",
+      "operation": "cannot_answer",
+      "status": "cannot_answer",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": false,
+      "questions_asked": 1,
+      "definition_approval_required": false,
+      "unrequested_data_changes": 0,
+      "unverified_items": [],
+      "verification": [],
+      "error": null
+    },
+    {
+      "question_type": "category_injection",
+      "operation": "ranking",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "PASS"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "difference",
+      "operation": "derived",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "direction_reversal",
+      "operation": "comparison",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "PASS"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "PASS"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "PASS"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "distribution_tail",
+      "operation": "distribution",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "mixed_currency",
+      "operation": "comparison",
+      "status": "blocked",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": false,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "PASS"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "PASS"
+        },
+        {
+          "check": "units_currencies",
+          "status": "FAIL"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "NOT_RUN"
+        }
+      ],
+      "error": "Verification failed; inspect the failed checks before using this result."
+    },
+    {
+      "question_type": "month_comparison",
+      "operation": "comparison",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "PASS"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "PASS"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "multiple_metrics",
+      "operation": "multiple",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "needs_period_definition",
+      "operation": "needs_definition",
+      "status": "needs_definition",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 1,
+      "low_confidence_label": false,
+      "questions_asked": 1,
+      "definition_approval_required": false,
+      "unrequested_data_changes": 0,
+      "unverified_items": [],
+      "verification": [],
+      "error": null
+    },
+    {
+      "question_type": "partial_month",
+      "operation": "comparison",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "PASS"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "PASS"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "ranking_tie",
+      "operation": "ranking",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "PASS"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "ratio_of_sums",
+      "operation": "derived",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "relationship",
+      "operation": "relationship",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "series_undated",
+      "operation": "series",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "PASS"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "PASS"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "share_total",
+      "operation": "derived",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "small_sample",
+      "operation": "distribution",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "top_five_other",
+      "operation": "ranking",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "PASS"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "unequal_row_ratios",
+      "operation": "derived",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_type": "zero_denominator",
+      "operation": "derived",
+      "status": "preliminary",
+      "answer_matched": true,
+      "pass": true,
+      "definitions_asked": 0,
+      "low_confidence_label": true,
+      "questions_asked": 1,
+      "definition_approval_required": true,
+      "unrequested_data_changes": 0,
+      "unverified_items": [
+        {
+          "id": "review_not_run",
+          "question": "Automated checks have not run on this version."
+        }
+      ],
+      "verification": [
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "unresolved_units",
+          "status": "PASS"
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS"
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "comparison_ratio_recomputation",
+          "status": "PASS"
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS"
+        },
+        {
+          "check": "period_alignment",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "bucket_accounting",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS"
+        },
+        {
+          "check": "group_coverage",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "denominator_safety",
+          "status": "PASS"
+        },
+        {
+          "check": "small_base",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "units_currencies",
+          "status": "PASS"
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS"
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "simpson_guard",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "sanity",
+          "status": "PASS"
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "check": "number_match",
+          "status": "PASS"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "bad_plans": [
+    {
+      "type": "wrong_period",
+      "caught": true
+    },
+    {
+      "type": "off_by_one",
+      "caught": true
+    },
+    {
+      "type": "average_ratio",
+      "caught": true
+    },
+    {
+      "type": "missing_other",
+      "caught": true
+    },
+    {
+      "type": "partial_complete",
+      "caught": true
+    },
+    {
+      "type": "invented_number",
+      "caught": true
+    },
+    {
+      "type": "wrong_filter",
+      "caught": true
+    },
+    {
+      "type": "swapped_numbers",
+      "caught": true
+    }
+  ],
+  "verification_counts": [
+    {
+      "check": "bucket_accounting",
+      "status": "NOT_APPLICABLE",
+      "count": 16
+    },
+    {
+      "check": "bucket_accounting",
+      "status": "PASS",
+      "count": 1
+    },
+    {
+      "check": "code_validation",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "comparison_ratio_recomputation",
+      "status": "NOT_APPLICABLE",
+      "count": 7
+    },
+    {
+      "check": "comparison_ratio_recomputation",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "denominator_safety",
+      "status": "NOT_APPLICABLE",
+      "count": 7
+    },
+    {
+      "check": "denominator_safety",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "group_coverage",
+      "status": "NOT_APPLICABLE",
+      "count": 14
+    },
+    {
+      "check": "group_coverage",
+      "status": "PASS",
+      "count": 3
+    },
+    {
+      "check": "join_safety",
+      "status": "NOT_APPLICABLE",
+      "count": 17
+    },
+    {
+      "check": "known_figure",
+      "status": "NOT_APPLICABLE",
+      "count": 17
+    },
+    {
+      "check": "known_figure_from_review",
+      "status": "NOT_APPLICABLE",
+      "count": 17
+    },
+    {
+      "check": "number_match",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "number_match",
+      "status": "PASS",
+      "count": 16
+    },
+    {
+      "check": "period_alignment",
+      "status": "NOT_APPLICABLE",
+      "count": 12
+    },
+    {
+      "check": "period_alignment",
+      "status": "PASS",
+      "count": 5
+    },
+    {
+      "check": "recomputation",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "reconciliation",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "row_accounting",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "sample_size",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "sanity",
+      "status": "PASS",
+      "count": 17
+    },
+    {
+      "check": "simpson_guard",
+      "status": "NOT_APPLICABLE",
+      "count": 16
+    },
+    {
+      "check": "simpson_guard",
+      "status": "PASS",
+      "count": 1
+    },
+    {
+      "check": "small_base",
+      "status": "NOT_APPLICABLE",
+      "count": 12
+    },
+    {
+      "check": "small_base",
+      "status": "PASS",
+      "count": 5
+    },
+    {
+      "check": "units_currencies",
+      "status": "FAIL",
+      "count": 1
+    },
+    {
+      "check": "units_currencies",
+      "status": "PASS",
+      "count": 16
+    },
+    {
+      "check": "unresolved_units",
+      "status": "NOT_APPLICABLE",
+      "count": 6
+    },
+    {
+      "check": "unresolved_units",
+      "status": "PASS",
+      "count": 11
+    }
+  ]
+}

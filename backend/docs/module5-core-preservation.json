@@ -1,0 +1,20 @@
+{
+  "preserved_core_files": {
+    "analyst_engine/store.py": true,
+    "analyst_engine/profiling.py": true,
+    "analyst_engine/ingestion.py": true,
+    "analyst_engine/cleaning.py": true,
+    "analyst_engine/cli.py": true,
+    "analyst_engine/review.py": true,
+    "analyst_engine/__init__.py": true,
+    "analyst_engine/checks.py": true,
+    "analyst_engine/numbers.py": true,
+    "analyst_engine/errors.py": true
+  },
+  "all_preparation_core_preserved": true,
+  "integration_changes": [
+    "analyst_engine/api.py: subclass wiring, route registration, title and module description",
+    "analyst_engine/static/index.html: load module5.js and adjust footer copy"
+  ],
+  "module4_dev_bank_untouched": true
+}

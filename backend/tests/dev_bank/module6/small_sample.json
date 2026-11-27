@@ -1,0 +1,29 @@
+{
+  "name": "small_sample",
+  "question": "small sample?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-02,East,10,1,INR\r\n2044-01-15,West,20,2,INR\r\n2044-02-02,East,30,3,INR\r\n2044-02-15,West,40,4,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "small_sample",
+    "owner": "Synthetic reviewer",
+    "operation": "distribution",
+    "metric_ids": [
+      "metric0"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion."
+  },
+  "expected": {
+    "mean": "25",
+    "median": "25"
+  }
+}

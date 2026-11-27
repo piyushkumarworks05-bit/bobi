@@ -1,0 +1,16 @@
+{
+  "api_end_to_end": "PASS",
+  "static_javascript_syntax": "PASS",
+  "browser_visual_verification": "BLOCKED",
+  "reason": "The managed browser URL policy denied local preview access. No browser workaround was attempted after that denial.",
+  "verified_by_api_test": [
+    "plan before execution",
+    "explicit approval",
+    "executed grouped result",
+    "verification checklist data",
+    "provider payload audit",
+    "chart data and query link",
+    "identical rerun"
+  ],
+  "browser_claims_made": false
+}

@@ -1,0 +1,2721 @@
+{
+  "export_schema_version": 1,
+  "status": "VERIFIED",
+  "status_detail": "All applicable stored checks passed. The source review has no open findings.",
+  "investigation_id": "eb757da4d3614a2887917e81f87076fd",
+  "comparison_query_id": "eff44da86b554844a6083347c08705a8",
+  "numbering": "international",
+  "sections": [
+    {
+      "title": "Investigation overview",
+      "note": null,
+      "cards": [
+        {
+          "title": "Question and confirmed definition",
+          "fields": [
+            {
+              "label": "Question",
+              "value": "“Compare approved amounts.”"
+            },
+            {
+              "label": "Metric",
+              "value": "“Value”"
+            },
+            {
+              "label": "Definition",
+              "value": "“Sum of approved amounts.”"
+            },
+            {
+              "label": "Definition ID",
+              "value": "c8f4d88c8b92473abf4dcffa5457b6e2"
+            },
+            {
+              "label": "Units",
+              "value": "“Source currency (confirmed as USD when homogeneous)”"
+            },
+            {
+              "label": "Currency",
+              "value": "“USD”"
+            },
+            {
+              "label": "Event-period rule",
+              "value": "“Source transaction date”"
+            },
+            {
+              "label": "Timezone",
+              "value": "“UTC”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comparison periods",
+      "note": "Start dates are inclusive. End dates are exclusive.",
+      "cards": [
+        {
+          "title": "“Baseline”",
+          "fields": [
+            {
+              "label": "Start date",
+              "value": "2025-04-07"
+            },
+            {
+              "label": "End date",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "End date used",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "Coverage",
+              "value": "Complete"
+            }
+          ]
+        },
+        {
+          "title": "“Current”",
+          "fields": [
+            {
+              "label": "Start date",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "End date",
+              "value": "2025-04-21"
+            },
+            {
+              "label": "End date used",
+              "value": "2025-04-21"
+            },
+            {
+              "label": "Coverage",
+              "value": "Complete"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Change and daily variation",
+      "note": null,
+      "cards": [
+        {
+          "title": "FACT · Stored period change",
+          "fields": [
+            {
+              "label": "Baseline value",
+              "value": "700",
+              "ref": "F1",
+              "base": null
+            },
+            {
+              "label": "Current value",
+              "value": "560",
+              "ref": "F2",
+              "base": null
+            },
+            {
+              "label": "Absolute change",
+              "value": "−140",
+              "ref": "F3",
+              "base": null
+            },
+            {
+              "label": "Percentage change",
+              "value": "−20%",
+              "ref": "F4",
+              "base": "Baseline value 700"
+            },
+            {
+              "label": "Percentage base",
+              "value": "700",
+              "ref": "F5",
+              "base": null
+            }
+          ]
+        },
+        {
+          "title": "Daily-variation check",
+          "fields": [
+            {
+              "label": "Method",
+              "value": "“Welch two-sample t-statistic on daily metric totals (B − A)”"
+            },
+            {
+              "label": "Verdict",
+              "value": "“outside normal variation”"
+            },
+            {
+              "label": "Basis",
+              "value": "“unadjusted daily comparison”"
+            },
+            {
+              "label": "Test limitation",
+              "value": "“Both daily series have zero sample variance, so Welch t is undefined.”"
+            },
+            {
+              "label": "Welch t statistic",
+              "value": "not defined",
+              "ref": null,
+              "base": null
+            },
+            {
+              "label": "Degrees of freedom",
+              "value": "not defined",
+              "ref": null,
+              "base": null
+            },
+            {
+              "label": "Two-sided p-value",
+              "value": "not defined",
+              "ref": null,
+              "base": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Driver decomposition",
+      "note": null,
+      "cards": [
+        {
+          "title": "FACT · Decomposition method",
+          "fields": [
+            {
+              "label": "Method",
+              "value": "“Product price / volume / mix: current units for price, baseline weights for volume and mix”"
+            },
+            {
+              "label": "Residual",
+              "value": "0",
+              "ref": "F6",
+              "base": null
+            },
+            {
+              "label": "Residual type",
+              "value": "“none”"
+            },
+            {
+              "label": "Mix definition",
+              "value": "“Unit share among products present in both periods.”"
+            }
+          ]
+        },
+        {
+          "title": "“Price (metric value per unit)”",
+          "fields": [
+            {
+              "label": "Driver reference",
+              "value": "price"
+            },
+            {
+              "label": "Contribution",
+              "value": "−140",
+              "ref": "F7",
+              "base": null
+            },
+            {
+              "label": "Share of net change",
+              "value": "100%",
+              "ref": "F8",
+              "base": "Net change −140"
+            }
+          ],
+          "chart_label": "“Price (metric value per unit)”"
+        },
+        {
+          "title": "“Total units”",
+          "fields": [
+            {
+              "label": "Driver reference",
+              "value": "volume"
+            },
+            {
+              "label": "Contribution",
+              "value": "0",
+              "ref": "F9",
+              "base": null
+            },
+            {
+              "label": "Share of net change",
+              "value": "0%",
+              "ref": "F10",
+              "base": "Net change −140"
+            }
+          ],
+          "chart_label": "“Total units”"
+        },
+        {
+          "title": "“Unit mix”",
+          "fields": [
+            {
+              "label": "Driver reference",
+              "value": "mix"
+            },
+            {
+              "label": "Contribution",
+              "value": "0",
+              "ref": "F11",
+              "base": null
+            },
+            {
+              "label": "Share of net change",
+              "value": "0%",
+              "ref": "F12",
+              "base": "Net change −140"
+            }
+          ],
+          "chart_label": "“Unit mix”"
+        },
+        {
+          "title": "Product · “Core”",
+          "fields": [
+            {
+              "label": "Presence",
+              "value": "“matched”"
+            },
+            {
+              "label": "Change",
+              "value": "−140",
+              "ref": "F13",
+              "base": null
+            },
+            {
+              "label": "Baseline units",
+              "value": "70",
+              "ref": "F14",
+              "base": null
+            },
+            {
+              "label": "Current units",
+              "value": "70",
+              "ref": "F15",
+              "base": null
+            },
+            {
+              "label": "Mix",
+              "value": "0",
+              "ref": "F16",
+              "base": null
+            },
+            {
+              "label": "Price",
+              "value": "−140",
+              "ref": "F17",
+              "base": null
+            },
+            {
+              "label": "Volume",
+              "value": "0",
+              "ref": "F18",
+              "base": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Segment contributions",
+      "note": null,
+      "cards": [
+        {
+          "title": "FACT · Segment method",
+          "fields": [
+            {
+              "label": "Method",
+              "value": "“Segment contribution: current metric minus baseline metric (B − A)”"
+            },
+            {
+              "label": "Concentration basis",
+              "value": "“Top shares use gross absolute movement. Segment values and shares of net change remain signed.”"
+            },
+            {
+              "label": "Top 1 share of gross movement",
+              "value": "100%",
+              "ref": "F19",
+              "base": "Gross absolute segment movement. Numeric base not stored."
+            },
+            {
+              "label": "Top 3 share of gross movement",
+              "value": "100%",
+              "ref": "F20",
+              "base": "Gross absolute segment movement. Numeric base not stored."
+            },
+            {
+              "label": "Top 5 share of gross movement",
+              "value": "100%",
+              "ref": "F21",
+              "base": "Gross absolute segment movement. Numeric base not stored."
+            },
+            {
+              "label": "All other groups · change",
+              "value": "0",
+              "ref": "F22",
+              "base": null
+            }
+          ],
+          "chart_group": {
+            "top": [
+              "segment-0"
+            ],
+            "others": []
+          }
+        },
+        {
+          "title": "“Core”",
+          "fields": [
+            {
+              "label": "Segment reference",
+              "value": "segment-0"
+            },
+            {
+              "label": "Presence",
+              "value": "“matched”"
+            },
+            {
+              "label": "Baseline value",
+              "value": "700",
+              "ref": "F23",
+              "base": null
+            },
+            {
+              "label": "Current value",
+              "value": "560",
+              "ref": "F24",
+              "base": null
+            },
+            {
+              "label": "Contribution",
+              "value": "−140",
+              "ref": "F25",
+              "base": null
+            },
+            {
+              "label": "Baseline rows",
+              "value": "7",
+              "ref": "F26",
+              "base": null
+            },
+            {
+              "label": "Current rows",
+              "value": "7",
+              "ref": "F27",
+              "base": null
+            },
+            {
+              "label": "Share of net change",
+              "value": "100%",
+              "ref": "F28",
+              "base": "Net change −140"
+            }
+          ],
+          "chart_label": "“Core”",
+          "chart_role": "matched"
+        }
+      ]
+    },
+    {
+      "title": "Timing and one-off events",
+      "note": null,
+      "cards": [
+        {
+          "title": "CORRELATION · Timing pattern",
+          "fields": [
+            {
+              "label": "Timezone",
+              "value": "“UTC”"
+            },
+            {
+              "label": "Timing verdict",
+              "value": "“candidate”"
+            },
+            {
+              "label": "Candidate shift start",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "Method",
+              "value": "“Largest shift between adjacent three-bucket means exceeding local within-block ranges.”"
+            },
+            {
+              "label": "Candidate shift per bucket",
+              "value": "−20",
+              "ref": "F29",
+              "base": null
+            }
+          ]
+        },
+        {
+          "title": "FACT · Stored one-off test",
+          "fields": [
+            {
+              "label": "Event type",
+              "value": "“largest transaction”"
+            },
+            {
+              "label": "Event reference",
+              "value": "event-0"
+            },
+            {
+              "label": "Change with event omitted",
+              "value": "−40",
+              "ref": "F30",
+              "base": null
+            }
+          ]
+        },
+        {
+          "title": "2025-04-07 to 2025-04-08",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F31",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-07",
+            "end": "2025-04-08",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-08 to 2025-04-09",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F32",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-08",
+            "end": "2025-04-09",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-09 to 2025-04-10",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F33",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-09",
+            "end": "2025-04-10",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-10 to 2025-04-11",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F34",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-10",
+            "end": "2025-04-11",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-11 to 2025-04-12",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F35",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-11",
+            "end": "2025-04-12",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-12 to 2025-04-13",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F36",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-12",
+            "end": "2025-04-13",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-13 to 2025-04-14",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "100",
+              "ref": "F37",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-13",
+            "end": "2025-04-14",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-14 to 2025-04-15",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F38",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-14",
+            "end": "2025-04-15",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-15 to 2025-04-16",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F39",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-15",
+            "end": "2025-04-16",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-16 to 2025-04-17",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F40",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-16",
+            "end": "2025-04-17",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-17 to 2025-04-18",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F41",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-17",
+            "end": "2025-04-18",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-18 to 2025-04-19",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F42",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-18",
+            "end": "2025-04-19",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-19 to 2025-04-20",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F43",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-19",
+            "end": "2025-04-20",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        },
+        {
+          "title": "2025-04-20 to 2025-04-21",
+          "fields": [
+            {
+              "label": "Coverage",
+              "value": "Whole bucket"
+            },
+            {
+              "label": "Bucket total",
+              "value": "80",
+              "ref": "F44",
+              "base": null
+            }
+          ],
+          "chart_bucket": {
+            "start": "2025-04-20",
+            "end": "2025-04-21",
+            "partial": false,
+            "zero_days": [],
+            "missing_days": [],
+            "event": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Data-quality findings and answer scenarios",
+      "note": "Scenario amounts are stored previews of possible answers.",
+      "cards": [
+        {
+          "title": "Source review",
+          "fields": [
+            {
+              "label": "Availability",
+              "value": "No open finding is recorded in the current review."
+            }
+          ]
+        },
+        {
+          "title": "FACT · Stored source diagnostics",
+          "fields": [
+            {
+              "label": "Duplicate spike",
+              "value": "No"
+            },
+            {
+              "label": "Row count shift",
+              "value": "No"
+            },
+            {
+              "label": "Null rate shift",
+              "value": "No"
+            },
+            {
+              "label": "Mixed units",
+              "value": "No"
+            },
+            {
+              "label": "Date format or offset shift",
+              "value": "No"
+            },
+            {
+              "label": "Change without exact duplicates",
+              "value": "−140",
+              "ref": "F45",
+              "base": null
+            },
+            {
+              "label": "Undated amount",
+              "value": "0",
+              "ref": "F46",
+              "base": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reviewer annotations",
+      "note": "These statements are reviewer-reported.",
+      "cards": [
+        {
+          "title": "Reviewer-reported · “price”",
+          "fields": [
+            {
+              "label": "Annotation reference",
+              "value": "65be4fe34ece42f28312eb52dbc49d89"
+            },
+            {
+              "label": "Start date",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "End date",
+              "value": "2025-04-14"
+            },
+            {
+              "label": "Scope",
+              "value": "“all”"
+            },
+            {
+              "label": "Source",
+              "value": "“नाम हिन्दी नमस्ते 😃 🚀 café”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ranked hypotheses and unexplained share",
+      "note": null,
+      "cards": [
+        {
+          "title": "FACT · Stored overlap accounting",
+          "fields": [
+            {
+              "label": "Unexplained share",
+              "value": "0%",
+              "ref": "F47",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Combined explained share",
+              "value": "100%",
+              "ref": "F48",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Overlap method",
+              "value": "“Conservative row-overlap exclusion in rank order. Overlapping hypotheses can each fit the change but receive no additional unique credit.”"
+            }
+          ]
+        },
+        {
+          "title": "HYPOTHESIS · price",
+          "fields": [
+            {
+              "label": "Test",
+              "value": "“factor attribution”"
+            },
+            {
+              "label": "Support level",
+              "value": "“partial”"
+            },
+            {
+              "label": "Evidence for · observed movement",
+              "value": "−140",
+              "ref": "F49",
+              "base": null
+            },
+            {
+              "label": "Evidence for · direction matches",
+              "value": "Yes"
+            },
+            {
+              "label": "Evidence for · supports net change",
+              "value": "Yes"
+            },
+            {
+              "label": "Evidence for · reviewer event aligned",
+              "value": "No"
+            },
+            {
+              "label": "Evidence against · opposing change",
+              "value": "0",
+              "ref": "F50",
+              "base": null
+            },
+            {
+              "label": "Evidence against · retained rank fraction",
+              "value": "1",
+              "ref": "F51",
+              "base": "Stored bootstrap replicates"
+            },
+            {
+              "label": "Evidence against · limitations",
+              "value": "“Alternative mechanisms remain possible in observational data.”"
+            },
+            {
+              "label": "Evidence against · check",
+              "value": "“period edges -1”"
+            },
+            {
+              "label": "Evidence against · check",
+              "value": "“period edges +1”"
+            },
+            {
+              "label": "Share explained",
+              "value": "100%",
+              "ref": "F52",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Overlap-adjusted credit",
+              "value": "100%",
+              "ref": "F53",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Robustness",
+              "value": "“partly holds”"
+            },
+            {
+              "label": "Robustness check · “drop largest”",
+              "value": "Yes"
+            },
+            {
+              "label": "Robustness check · “period edges +1”",
+              "value": "not available"
+            },
+            {
+              "label": "Robustness check · “period edges -1”",
+              "value": "not available"
+            },
+            {
+              "label": "Bootstrap replicates",
+              "value": "10",
+              "ref": "F54",
+              "base": null
+            }
+          ]
+        },
+        {
+          "title": "HYPOTHESIS · segment-0",
+          "fields": [
+            {
+              "label": "Test",
+              "value": "“segment contribution”"
+            },
+            {
+              "label": "Support level",
+              "value": "“partial”"
+            },
+            {
+              "label": "Evidence for · observed movement",
+              "value": "−140",
+              "ref": "F55",
+              "base": null
+            },
+            {
+              "label": "Evidence for · direction matches",
+              "value": "Yes"
+            },
+            {
+              "label": "Evidence for · supports net change",
+              "value": "Yes"
+            },
+            {
+              "label": "Evidence for · reviewer event aligned",
+              "value": "No"
+            },
+            {
+              "label": "Evidence against · opposing change",
+              "value": "0",
+              "ref": "F56",
+              "base": null
+            },
+            {
+              "label": "Evidence against · retained rank fraction",
+              "value": "1",
+              "ref": "F57",
+              "base": "Stored bootstrap replicates"
+            },
+            {
+              "label": "Evidence against · limitations",
+              "value": "“Alternative mechanisms remain possible in observational data.”"
+            },
+            {
+              "label": "Evidence against · check",
+              "value": "“period edges -1”"
+            },
+            {
+              "label": "Evidence against · check",
+              "value": "“period edges +1”"
+            },
+            {
+              "label": "Share explained",
+              "value": "100%",
+              "ref": "F58",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Overlap-adjusted credit",
+              "value": "0%",
+              "ref": "F59",
+              "base": "Absolute size of net change. Stored signed change −140"
+            },
+            {
+              "label": "Robustness",
+              "value": "“partly holds”"
+            },
+            {
+              "label": "Robustness check · “drop largest”",
+              "value": "Yes"
+            },
+            {
+              "label": "Robustness check · “period edges +1”",
+              "value": "not available"
+            },
+            {
+              "label": "Robustness check · “period edges -1”",
+              "value": "not available"
+            },
+            {
+              "label": "Bootstrap replicates",
+              "value": "10",
+              "ref": "F60",
+              "base": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verification checklist and limitations",
+      "note": null,
+      "cards": [
+        {
+          "title": "Stored verification checks",
+          "fields": [
+            {
+              "label": "Stored comparison · known figure from review",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · unresolved units",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · code validation",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · recomputation",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · comparison ratio recomputation",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · row accounting",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · period alignment",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · bucket accounting",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · reconciliation",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · group coverage",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · denominator safety",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · small base",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · units currencies",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · sample size",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · known figure",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · simpson guard",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · sanity",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored comparison · join safety",
+              "value": "NOT_APPLICABLE"
+            },
+            {
+              "label": "Stored comparison · number match",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · module6 comparison",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · exact drivers",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · exact segments",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · exact product attribution",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · quality reviewed",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · hypotheses validation",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · overlap",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · sensitivity",
+              "value": "PASS"
+            },
+            {
+              "label": "Stored investigation · explanation validation",
+              "value": "PASS"
+            }
+          ]
+        },
+        {
+          "title": "Availability and limits",
+          "fields": [
+            {
+              "label": "Recorded limitation",
+              "value": "“Computed attribution shows where the metric changed. It does not establish a cause.”"
+            },
+            {
+              "label": "Recorded limitation",
+              "value": "“An annotation is a reviewer report. It cannot establish the effect of the reported event.”"
+            },
+            {
+              "label": "Recorded limitation",
+              "value": "“Unknown dates, missing buckets and unresolved review findings limit inference.”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Query and version trail",
+      "note": null,
+      "cards": [
+        {
+          "title": "Audit references",
+          "fields": [
+            {
+              "label": "Investigation ID",
+              "value": "eb757da4d3614a2887917e81f87076fd"
+            },
+            {
+              "label": "Comparison query ID",
+              "value": "eff44da86b554844a6083347c08705a8"
+            },
+            {
+              "label": "Comparison replay ID",
+              "value": "7e45b29fbcb946f9bb46cc0927eb8eea"
+            },
+            {
+              "label": "Data version · eb1bf4e354814a738cad4808d565fc8b",
+              "value": "61164276149349c7bebc669b39bf0614"
+            },
+            {
+              "label": "Confirmed definition ID",
+              "value": "e74936c31c5e4c6a8f41cd38840b12c9"
+            },
+            {
+              "label": "Confirmed definition ID",
+              "value": "c8f4d88c8b92473abf4dcffa5457b6e2"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · analysis question planned",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "0e898773e11e49f4aca4fb3831af2581"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · analysis completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "de9d5c9860de46bd8a85d2d7d90a57c1"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation started",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "1f165a9315d04286b441b9ee81413fe8"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · analysis replayed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "159d346e4198477db7132c89643d200e"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "ff2aecda7f164822a58e687efd202179"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "d82edc7fae00493898c3eddf0c95c1a4"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "3207593ea6354a12a1f09f2be9cfcfc5"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "0a52522469d349b1a0d26ed140f698d3"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "1f13fe11c84b422d90737e823288e9e8"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation annotation added",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "bd5c185485d24412821d4b6c45c6d0cc"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "ea529636cb2c44dbb15fa9a14ca097cd"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "a030fa7428354ae8b18e9df6f9c1f1a2"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        },
+        {
+          "title": "Audit event · investigation step completed",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "cdf92364a499476da9821df8884b575b"
+            },
+            {
+              "label": "Recorded at",
+              "value": "“2026-11-19T20:53:[private value]+00:00”"
+            },
+            {
+              "label": "Reviewer",
+              "value": "“Reviewer”"
+            },
+            {
+              "label": "Data version",
+              "value": "61164276149349c7bebc669b39bf0614"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_values": [
+    {
+      "ref": "F1",
+      "label": "Baseline value",
+      "heading": "FACT · Stored period change",
+      "display": "700",
+      "exact": "700",
+      "source": "investigation.define.before"
+    },
+    {
+      "ref": "F2",
+      "label": "Current value",
+      "heading": "FACT · Stored period change",
+      "display": "560",
+      "exact": "560",
+      "source": "investigation.define.after"
+    },
+    {
+      "ref": "F3",
+      "label": "Absolute change",
+      "heading": "FACT · Stored period change",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.define.change"
+    },
+    {
+      "ref": "F4",
+      "label": "Percentage change",
+      "heading": "FACT · Stored period change",
+      "display": "−20%",
+      "exact": "-20",
+      "source": "investigation.define.change_pct"
+    },
+    {
+      "ref": "F5",
+      "label": "Percentage base",
+      "heading": "FACT · Stored period change",
+      "display": "700",
+      "exact": "700.0000000000",
+      "source": "comparison.base"
+    },
+    {
+      "ref": "F6",
+      "label": "Residual",
+      "heading": "FACT · Decomposition method",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.decompose.residual"
+    },
+    {
+      "ref": "F7",
+      "label": "Contribution",
+      "heading": "“Price (metric value per unit)”",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.decompose.drivers.0.contribution"
+    },
+    {
+      "ref": "F8",
+      "label": "Share of net change",
+      "heading": "“Price (metric value per unit)”",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.decompose.drivers.0.share_pct"
+    },
+    {
+      "ref": "F9",
+      "label": "Contribution",
+      "heading": "“Total units”",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.decompose.drivers.1.contribution"
+    },
+    {
+      "ref": "F10",
+      "label": "Share of net change",
+      "heading": "“Total units”",
+      "display": "0%",
+      "exact": "0",
+      "source": "investigation.decompose.drivers.1.share_pct"
+    },
+    {
+      "ref": "F11",
+      "label": "Contribution",
+      "heading": "“Unit mix”",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.decompose.drivers.2.contribution"
+    },
+    {
+      "ref": "F12",
+      "label": "Share of net change",
+      "heading": "“Unit mix”",
+      "display": "0%",
+      "exact": "0",
+      "source": "investigation.decompose.drivers.2.share_pct"
+    },
+    {
+      "ref": "F13",
+      "label": "Change",
+      "heading": "Product · “Core”",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.decompose.product_attribution.0.change"
+    },
+    {
+      "ref": "F14",
+      "label": "Baseline units",
+      "heading": "Product · “Core”",
+      "display": "70",
+      "exact": "70",
+      "source": "investigation.decompose.product_attribution.0.units_a"
+    },
+    {
+      "ref": "F15",
+      "label": "Current units",
+      "heading": "Product · “Core”",
+      "display": "70",
+      "exact": "70",
+      "source": "investigation.decompose.product_attribution.0.units_b"
+    },
+    {
+      "ref": "F16",
+      "label": "Mix",
+      "heading": "Product · “Core”",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.decompose.product_attribution.0.components.mix"
+    },
+    {
+      "ref": "F17",
+      "label": "Price",
+      "heading": "Product · “Core”",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.decompose.product_attribution.0.components.price"
+    },
+    {
+      "ref": "F18",
+      "label": "Volume",
+      "heading": "Product · “Core”",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.decompose.product_attribution.0.components.volume"
+    },
+    {
+      "ref": "F19",
+      "label": "Top 1 share of gross movement",
+      "heading": "FACT · Segment method",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.locate.segments.concentration.1"
+    },
+    {
+      "ref": "F20",
+      "label": "Top 3 share of gross movement",
+      "heading": "FACT · Segment method",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.locate.segments.concentration.3"
+    },
+    {
+      "ref": "F21",
+      "label": "Top 5 share of gross movement",
+      "heading": "FACT · Segment method",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.locate.segments.concentration.5"
+    },
+    {
+      "ref": "F22",
+      "label": "All other groups · change",
+      "heading": "FACT · Segment method",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.locate.segments.all_others.change"
+    },
+    {
+      "ref": "F23",
+      "label": "Baseline value",
+      "heading": "“Core”",
+      "display": "700",
+      "exact": "700",
+      "source": "investigation.decompose.segments.0.before"
+    },
+    {
+      "ref": "F24",
+      "label": "Current value",
+      "heading": "“Core”",
+      "display": "560",
+      "exact": "560",
+      "source": "investigation.decompose.segments.0.after"
+    },
+    {
+      "ref": "F25",
+      "label": "Contribution",
+      "heading": "“Core”",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.decompose.segments.0.change"
+    },
+    {
+      "ref": "F26",
+      "label": "Baseline rows",
+      "heading": "“Core”",
+      "display": "7",
+      "exact": "7",
+      "source": "investigation.decompose.segments.0.rows_a"
+    },
+    {
+      "ref": "F27",
+      "label": "Current rows",
+      "heading": "“Core”",
+      "display": "7",
+      "exact": "7",
+      "source": "investigation.decompose.segments.0.rows_b"
+    },
+    {
+      "ref": "F28",
+      "label": "Share of net change",
+      "heading": "“Core”",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.decompose.segments.0.share_pct"
+    },
+    {
+      "ref": "F29",
+      "label": "Candidate shift per bucket",
+      "heading": "CORRELATION · Timing pattern",
+      "display": "−20",
+      "exact": "-20",
+      "source": "investigation.locate.timing.point.size_per_bucket"
+    },
+    {
+      "ref": "F30",
+      "label": "Change with event omitted",
+      "heading": "FACT · Stored one-off test",
+      "display": "−40",
+      "exact": "-40",
+      "source": "investigation.locate.timing.one_offs.0.change_without"
+    },
+    {
+      "ref": "F31",
+      "label": "Bucket total",
+      "heading": "2025-04-07 to 2025-04-08",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.0.value"
+    },
+    {
+      "ref": "F32",
+      "label": "Bucket total",
+      "heading": "2025-04-08 to 2025-04-09",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.1.value"
+    },
+    {
+      "ref": "F33",
+      "label": "Bucket total",
+      "heading": "2025-04-09 to 2025-04-10",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.2.value"
+    },
+    {
+      "ref": "F34",
+      "label": "Bucket total",
+      "heading": "2025-04-10 to 2025-04-11",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.3.value"
+    },
+    {
+      "ref": "F35",
+      "label": "Bucket total",
+      "heading": "2025-04-11 to 2025-04-12",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.4.value"
+    },
+    {
+      "ref": "F36",
+      "label": "Bucket total",
+      "heading": "2025-04-12 to 2025-04-13",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.5.value"
+    },
+    {
+      "ref": "F37",
+      "label": "Bucket total",
+      "heading": "2025-04-13 to 2025-04-14",
+      "display": "100",
+      "exact": "100",
+      "source": "investigation.locate.timing.buckets.6.value"
+    },
+    {
+      "ref": "F38",
+      "label": "Bucket total",
+      "heading": "2025-04-14 to 2025-04-15",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.7.value"
+    },
+    {
+      "ref": "F39",
+      "label": "Bucket total",
+      "heading": "2025-04-15 to 2025-04-16",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.8.value"
+    },
+    {
+      "ref": "F40",
+      "label": "Bucket total",
+      "heading": "2025-04-16 to 2025-04-17",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.9.value"
+    },
+    {
+      "ref": "F41",
+      "label": "Bucket total",
+      "heading": "2025-04-17 to 2025-04-18",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.10.value"
+    },
+    {
+      "ref": "F42",
+      "label": "Bucket total",
+      "heading": "2025-04-18 to 2025-04-19",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.11.value"
+    },
+    {
+      "ref": "F43",
+      "label": "Bucket total",
+      "heading": "2025-04-19 to 2025-04-20",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.12.value"
+    },
+    {
+      "ref": "F44",
+      "label": "Bucket total",
+      "heading": "2025-04-20 to 2025-04-21",
+      "display": "80",
+      "exact": "80",
+      "source": "investigation.locate.timing.buckets.13.value"
+    },
+    {
+      "ref": "F45",
+      "label": "Change without exact duplicates",
+      "heading": "FACT · Stored source diagnostics",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.data_quality.deterministic_checks.change_without_exact_duplicates"
+    },
+    {
+      "ref": "F46",
+      "label": "Undated amount",
+      "heading": "FACT · Stored source diagnostics",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.data_quality.deterministic_checks.undated_amount"
+    },
+    {
+      "ref": "F47",
+      "label": "Unexplained share",
+      "heading": "FACT · Stored overlap accounting",
+      "display": "0%",
+      "exact": "0",
+      "source": "investigation.hypotheses.unexplained_pct"
+    },
+    {
+      "ref": "F48",
+      "label": "Combined explained share",
+      "heading": "FACT · Stored overlap accounting",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.hypotheses.combined_explained_pct"
+    },
+    {
+      "ref": "F49",
+      "label": "Evidence for · observed movement",
+      "heading": "HYPOTHESIS · price",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.hypotheses.ranked.0.evidence_for.observed_change_or_shift"
+    },
+    {
+      "ref": "F50",
+      "label": "Evidence against · opposing change",
+      "heading": "HYPOTHESIS · price",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.hypotheses.ranked.0.evidence_against.opposing_change"
+    },
+    {
+      "ref": "F51",
+      "label": "Evidence against · retained rank fraction",
+      "heading": "HYPOTHESIS · price",
+      "display": "1",
+      "exact": "1",
+      "source": "investigation.hypotheses.ranked.0.evidence_against.held_rank_fraction"
+    },
+    {
+      "ref": "F52",
+      "label": "Share explained",
+      "heading": "HYPOTHESIS · price",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.hypotheses.ranked.0.share_pct"
+    },
+    {
+      "ref": "F53",
+      "label": "Overlap-adjusted credit",
+      "heading": "HYPOTHESIS · price",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.hypotheses.ranked.0.unique_credit_pct"
+    },
+    {
+      "ref": "F54",
+      "label": "Bootstrap replicates",
+      "heading": "HYPOTHESIS · price",
+      "display": "10",
+      "exact": "10",
+      "source": "investigation.hypotheses.ranked.0.robustness.replicates"
+    },
+    {
+      "ref": "F55",
+      "label": "Evidence for · observed movement",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "−140",
+      "exact": "-140",
+      "source": "investigation.hypotheses.ranked.1.evidence_for.observed_change_or_shift"
+    },
+    {
+      "ref": "F56",
+      "label": "Evidence against · opposing change",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "0",
+      "exact": "0",
+      "source": "investigation.hypotheses.ranked.1.evidence_against.opposing_change"
+    },
+    {
+      "ref": "F57",
+      "label": "Evidence against · retained rank fraction",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "1",
+      "exact": "1",
+      "source": "investigation.hypotheses.ranked.1.evidence_against.held_rank_fraction"
+    },
+    {
+      "ref": "F58",
+      "label": "Share explained",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "100%",
+      "exact": "100",
+      "source": "investigation.hypotheses.ranked.1.share_pct"
+    },
+    {
+      "ref": "F59",
+      "label": "Overlap-adjusted credit",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "0%",
+      "exact": "0",
+      "source": "investigation.hypotheses.ranked.1.unique_credit_pct"
+    },
+    {
+      "ref": "F60",
+      "label": "Bootstrap replicates",
+      "heading": "HYPOTHESIS · segment-0",
+      "display": "10",
+      "exact": "10",
+      "source": "investigation.hypotheses.ranked.1.robustness.replicates"
+    }
+  ],
+  "row_id_appendix": null,
+  "stage": "completed",
+  "provenance": {
+    "query_id": "eff44da86b554844a6083347c08705a8",
+    "replay_id": "7e45b29fbcb946f9bb46cc0927eb8eea",
+    "data_versions": [
+      "61164276149349c7bebc669b39bf0614"
+    ],
+    "open_findings": []
+  },
+  "chart_limit": 8,
+  "charts": [
+    {
+      "type": "comparison",
+      "title": "Before and after",
+      "section": "Change and daily variation",
+      "units": "“Source currency (confirmed as USD when homogeneous)”",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "“Baseline”",
+          "short": "“Baseline”",
+          "role": "value",
+          "markers": []
+        },
+        {
+          "label": "“Current”",
+          "short": "“Current”",
+          "role": "value",
+          "markers": []
+        }
+      ],
+      "series": [
+        {
+          "label": "Value",
+          "values": [
+            {
+              "ref": "F1",
+              "display": "700",
+              "exact": "700",
+              "source": "investigation.define.before"
+            },
+            {
+              "ref": "F2",
+              "display": "560",
+              "exact": "560",
+              "source": "investigation.define.after"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": null,
+      "caption": "Before and after · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [
+        {
+          "label": "Absolute change",
+          "value": "−140",
+          "fact": {
+            "ref": "F3",
+            "display": "−140",
+            "exact": "-140",
+            "source": "investigation.define.change"
+          }
+        },
+        {
+          "label": "Percentage change",
+          "value": "−20%",
+          "fact": {
+            "ref": "F4",
+            "display": "−20%",
+            "exact": "-20",
+            "source": "investigation.define.change_pct"
+          }
+        },
+        {
+          "label": "Percentage base",
+          "value": "700",
+          "fact": {
+            "ref": "F5",
+            "display": "700",
+            "exact": "700.0000000000",
+            "source": "comparison.base"
+          }
+        }
+      ],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Before and after · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. “Baseline” · Value 700. “Current” · Value 560."
+    },
+    {
+      "type": "waterfall",
+      "title": "Driver waterfall",
+      "section": "Driver decomposition",
+      "units": "“Source currency (confirmed as USD when homogeneous)”",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "“Baseline”",
+          "short": "“Baseline”",
+          "role": "endpoint",
+          "markers": []
+        },
+        {
+          "label": "“Price (metric value per unit)”",
+          "short": "“Price (metric value per unit)”",
+          "role": "driver",
+          "markers": []
+        },
+        {
+          "label": "“Total units”",
+          "short": "“Total units”",
+          "role": "driver",
+          "markers": []
+        },
+        {
+          "label": "“Unit mix”",
+          "short": "“Unit mix”",
+          "role": "driver",
+          "markers": []
+        },
+        {
+          "label": "Residual",
+          "short": "Residual",
+          "role": "residual",
+          "markers": []
+        },
+        {
+          "label": "“Current”",
+          "short": "“Current”",
+          "role": "endpoint",
+          "markers": []
+        }
+      ],
+      "series": [
+        {
+          "label": "Stored amount",
+          "values": [
+            {
+              "ref": "F1",
+              "display": "700",
+              "exact": "700",
+              "source": "investigation.define.before"
+            },
+            {
+              "ref": "F7",
+              "display": "−140",
+              "exact": "-140",
+              "source": "investigation.decompose.drivers.0.contribution"
+            },
+            {
+              "ref": "F9",
+              "display": "0",
+              "exact": "0",
+              "source": "investigation.decompose.drivers.1.contribution"
+            },
+            {
+              "ref": "F11",
+              "display": "0",
+              "exact": "0",
+              "source": "investigation.decompose.drivers.2.contribution"
+            },
+            {
+              "ref": "F6",
+              "display": "0",
+              "exact": "0",
+              "source": "investigation.decompose.residual"
+            },
+            {
+              "ref": "F2",
+              "display": "560",
+              "exact": "560",
+              "source": "investigation.define.after"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": "“Product price / volume / mix: current units for price, baseline weights for volume and mix”",
+      "caption": "Driver waterfall · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [
+        {
+          "label": "Absolute change",
+          "value": "−140",
+          "fact": {
+            "ref": "F3",
+            "display": "−140",
+            "exact": "-140",
+            "source": "investigation.define.change"
+          }
+        }
+      ],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Driver waterfall · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. “Baseline” · Stored amount 700. “Price (metric value per unit)” · Stored amount −140. “Total units” · Stored amount 0. “Unit mix” · Stored amount 0. Residual · Stored amount 0. “Current” · Stored amount 560."
+    },
+    {
+      "type": "segments",
+      "title": "Segment contributions",
+      "section": "Segment contributions",
+      "units": "“Source currency (confirmed as USD when homogeneous)”",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "“Core”",
+          "short": "“Core”",
+          "role": "matched",
+          "markers": []
+        },
+        {
+          "label": "All others",
+          "short": "All others",
+          "role": "aggregate",
+          "markers": []
+        }
+      ],
+      "series": [
+        {
+          "label": "Contribution",
+          "values": [
+            {
+              "ref": "F25",
+              "display": "−140",
+              "exact": "-140",
+              "source": "investigation.decompose.segments.0.change"
+            },
+            {
+              "ref": "F22",
+              "display": "0",
+              "exact": "0",
+              "source": "investigation.locate.segments.all_others.change"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": "“Segment contribution: current metric minus baseline metric (B − A)”",
+      "caption": "Segment contributions · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Segment contributions · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. “Core” · Contribution −140. All others · Contribution 0."
+    },
+    {
+      "type": "timeline",
+      "title": "Metric by stored time bucket · 2025-04-07 to 2025-04-14",
+      "section": "Timing and one-off events",
+      "units": "“Source currency (confirmed as USD when homogeneous)”",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "2025-04-07 to 2025-04-08",
+          "short": "2025-04-07",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-08 to 2025-04-09",
+          "short": "2025-04-08",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-09 to 2025-04-10",
+          "short": "2025-04-09",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-10 to 2025-04-11",
+          "short": "2025-04-10",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-11 to 2025-04-12",
+          "short": "2025-04-11",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-12 to 2025-04-13",
+          "short": "2025-04-12",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-13 to 2025-04-14",
+          "short": "2025-04-13",
+          "role": "bucket",
+          "markers": [
+            "“Baseline”"
+          ],
+          "periods": [
+            0
+          ]
+        },
+        {
+          "label": "2025-04-14 to 2025-04-15",
+          "short": "2025-04-14",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        }
+      ],
+      "series": [
+        {
+          "label": "Bucket total",
+          "values": [
+            {
+              "ref": "F31",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.0.value"
+            },
+            {
+              "ref": "F32",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.1.value"
+            },
+            {
+              "ref": "F33",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.2.value"
+            },
+            {
+              "ref": "F34",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.3.value"
+            },
+            {
+              "ref": "F35",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.4.value"
+            },
+            {
+              "ref": "F36",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.5.value"
+            },
+            {
+              "ref": "F37",
+              "display": "100",
+              "exact": "100",
+              "source": "investigation.locate.timing.buckets.6.value"
+            },
+            {
+              "ref": "F38",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.7.value"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": "Shading marks periods A and B. P marks partial, Z zero-filled, M missing, and E a one-off event. Gaps have no plotted value.",
+      "caption": "Metric by stored time bucket · 2025-04-07 to 2025-04-14 · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Metric by stored time bucket · 2025-04-07 to 2025-04-14 · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. 2025-04-07 to 2025-04-08 · Bucket total 100 · “Baseline”. 2025-04-08 to 2025-04-09 · Bucket total 100 · “Baseline”. 2025-04-09 to 2025-04-10 · Bucket total 100 · “Baseline”. 2025-04-10 to 2025-04-11 · Bucket total 100 · “Baseline”. 2025-04-11 to 2025-04-12 · Bucket total 100 · “Baseline”. 2025-04-12 to 2025-04-13 · Bucket total 100 · “Baseline”. 2025-04-13 to 2025-04-14 · Bucket total 100 · “Baseline”. 2025-04-14 to 2025-04-15 · Bucket total 80 · “Current”."
+    },
+    {
+      "type": "timeline",
+      "title": "Metric by stored time bucket · 2025-04-15 to 2025-04-20",
+      "section": "Timing and one-off events",
+      "units": "“Source currency (confirmed as USD when homogeneous)”",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "2025-04-15 to 2025-04-16",
+          "short": "2025-04-15",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        },
+        {
+          "label": "2025-04-16 to 2025-04-17",
+          "short": "2025-04-16",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        },
+        {
+          "label": "2025-04-17 to 2025-04-18",
+          "short": "2025-04-17",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        },
+        {
+          "label": "2025-04-18 to 2025-04-19",
+          "short": "2025-04-18",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        },
+        {
+          "label": "2025-04-19 to 2025-04-20",
+          "short": "2025-04-19",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        },
+        {
+          "label": "2025-04-20 to 2025-04-21",
+          "short": "2025-04-20",
+          "role": "bucket",
+          "markers": [
+            "“Current”"
+          ],
+          "periods": [
+            1
+          ]
+        }
+      ],
+      "series": [
+        {
+          "label": "Bucket total",
+          "values": [
+            {
+              "ref": "F39",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.8.value"
+            },
+            {
+              "ref": "F40",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.9.value"
+            },
+            {
+              "ref": "F41",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.10.value"
+            },
+            {
+              "ref": "F42",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.11.value"
+            },
+            {
+              "ref": "F43",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.12.value"
+            },
+            {
+              "ref": "F44",
+              "display": "80",
+              "exact": "80",
+              "source": "investigation.locate.timing.buckets.13.value"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": "Shading marks periods A and B. P marks partial, Z zero-filled, M missing, and E a one-off event. Gaps have no plotted value.",
+      "caption": "Metric by stored time bucket · 2025-04-15 to 2025-04-20 · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Metric by stored time bucket · 2025-04-15 to 2025-04-20 · Units “Source currency (confirmed as USD when homogeneous)” · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. 2025-04-15 to 2025-04-16 · Bucket total 80 · “Current”. 2025-04-16 to 2025-04-17 · Bucket total 80 · “Current”. 2025-04-17 to 2025-04-18 · Bucket total 80 · “Current”. 2025-04-18 to 2025-04-19 · Bucket total 80 · “Current”. 2025-04-19 to 2025-04-20 · Bucket total 80 · “Current”. 2025-04-20 to 2025-04-21 · Bucket total 80 · “Current”."
+    },
+    {
+      "type": "hypotheses",
+      "title": "Hypothesis shares",
+      "section": "Ranked hypotheses and unexplained share",
+      "units": "%",
+      "periods": [
+        {
+          "label": "“Baseline”",
+          "start": "2025-04-07",
+          "end": "2025-04-14",
+          "used_end": "2025-04-14",
+          "coverage": "Complete"
+        },
+        {
+          "label": "“Current”",
+          "start": "2025-04-14",
+          "end": "2025-04-21",
+          "used_end": "2025-04-21",
+          "coverage": "Complete"
+        }
+      ],
+      "categories": [
+        {
+          "label": "FACT · Combined explained",
+          "short": "FACT · Combined explained",
+          "role": "value",
+          "markers": []
+        },
+        {
+          "label": "FACT · Unexplained",
+          "short": "FACT · Unexplained",
+          "role": "value",
+          "markers": []
+        },
+        {
+          "label": "HYPOTHESIS · price",
+          "short": "HYPOTHESIS · price",
+          "role": "value",
+          "markers": []
+        },
+        {
+          "label": "HYPOTHESIS · segment-0",
+          "short": "HYPOTHESIS · segment-0",
+          "role": "value",
+          "markers": []
+        }
+      ],
+      "series": [
+        {
+          "label": "Raw share",
+          "values": [
+            null,
+            null,
+            {
+              "ref": "F52",
+              "display": "100%",
+              "exact": "100",
+              "source": "investigation.hypotheses.ranked.0.share_pct"
+            },
+            {
+              "ref": "F58",
+              "display": "100%",
+              "exact": "100",
+              "source": "investigation.hypotheses.ranked.1.share_pct"
+            }
+          ]
+        },
+        {
+          "label": "Overlap-adjusted credit or unexplained share",
+          "values": [
+            {
+              "ref": "F48",
+              "display": "100%",
+              "exact": "100",
+              "source": "investigation.hypotheses.combined_explained_pct"
+            },
+            {
+              "ref": "F47",
+              "display": "0%",
+              "exact": "0",
+              "source": "investigation.hypotheses.unexplained_pct"
+            },
+            {
+              "ref": "F53",
+              "display": "100%",
+              "exact": "100",
+              "source": "investigation.hypotheses.ranked.0.unique_credit_pct"
+            },
+            {
+              "ref": "F59",
+              "display": "0%",
+              "exact": "0",
+              "source": "investigation.hypotheses.ranked.1.unique_credit_pct"
+            }
+          ]
+        }
+      ],
+      "status": "VERIFIED",
+      "method": "“Conservative row-overlap exclusion in rank order. Overlapping hypotheses can each fit the change but receive no additional unique credit.”",
+      "caption": "Hypothesis shares · Units % · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete)",
+      "extras": [],
+      "unavailable": null,
+      "numbering": "international",
+      "alt": "Hypothesis shares · Units % · Periods “Baseline” 2025-04-07 to 2025-04-14 (complete) · “Current” 2025-04-14 to 2025-04-21 (complete). Status VERIFIED. FACT · Combined explained · Raw share not available, Overlap-adjusted credit or unexplained share 100%. FACT · Unexplained · Raw share not available, Overlap-adjusted credit or unexplained share 0%. HYPOTHESIS · price · Raw share 100%, Overlap-adjusted credit or unexplained share 100%. HYPOTHESIS · segment-0 · Raw share 100%, Overlap-adjusted credit or unexplained share 0%."
+    }
+  ]
+}

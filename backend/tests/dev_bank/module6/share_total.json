@@ -1,0 +1,42 @@
+{
+  "name": "share_total",
+  "question": "share total?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-01,East,10,40,INR\r\n2044-01-02,West,30,20,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    },
+    {
+      "name": "Whole amount",
+      "definition": "Sum the same approved amount across all groups.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "share_total",
+    "owner": "Synthetic reviewer",
+    "operation": "derived",
+    "metric_ids": [
+      "metric0",
+      "metric1"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion.",
+    "derived": "share",
+    "group_by": [
+      "t0.c0002"
+    ]
+  },
+  "expected": {
+    "value": "25"
+  }
+}

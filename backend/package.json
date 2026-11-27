@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": ".venv/bin/python -m analyst_engine.cli --data-dir data serve --port ${PORT:-3000}"
+  }
+}

@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!pyproject.toml
+!README.md
+!analyst_engine
+!analyst_engine/**
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,31 @@
+{
+  "name": "distribution_tail",
+  "question": "distribution tail?",
+  "csv": "day,region,amount,units,currency\r\n2044-01-01,0,10,1,INR\r\n2044-01-01,1,10,1,INR\r\n2044-01-01,2,10,1,INR\r\n2044-01-01,3,1000,1,INR\r\n",
+  "metrics": [
+    {
+      "name": "Amount",
+      "definition": "Sum all approved amount rows.",
+      "table": "t0",
+      "column": "c0003",
+      "aggregate": "sum",
+      "owner": "Synthetic reviewer",
+      "currency": "INR"
+    }
+  ],
+  "spec": {
+    "name": "distribution_tail",
+    "owner": "Synthetic reviewer",
+    "operation": "distribution",
+    "metric_ids": [
+      "metric0"
+    ],
+    "units_statement": "Amount is INR; units is a count. No implicit conversion."
+  },
+  "expected": {
+    "mean": "257.5",
+    "median": "10",
+    "p90": "703",
+    "mean_median_diverge": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "mix_shift",
+  "csv": "date,product,region,amount,quantity,currency,order_id\n2025-04-07,High,North,160,8,USD,7-0-0\n2025-04-07,Low,North,20,2,USD,7-0-1\n2025-04-08,High,North,160,8,USD,7-1-0\n2025-04-08,Low,North,20,2,USD,7-1-1\n2025-04-09,High,North,160,8,USD,7-2-0\n2025-04-09,Low,North,20,2,USD,7-2-1\n2025-04-10,High,North,160,8,USD,7-3-0\n2025-04-10,Low,North,20,2,USD,7-3-1\n2025-04-11,High,North,160,8,USD,7-4-0\n2025-04-11,Low,North,20,2,USD,7-4-1\n2025-04-12,High,North,160,8,USD,7-5-0\n2025-04-12,Low,North,20,2,USD,7-5-1\n2025-04-13,High,North,160,8,USD,7-6-0\n2025-04-13,Low,North,20,2,USD,7-6-1\n2025-04-14,High,North,40,2,USD,14-0-0\n2025-04-14,Low,North,80,8,USD,14-0-1\n2025-04-15,High,North,40,2,USD,14-1-0\n2025-04-15,Low,North,80,8,USD,14-1-1\n2025-04-16,High,North,40,2,USD,14-2-0\n2025-04-16,Low,North,80,8,USD,14-2-1\n2025-04-17,High,North,40,2,USD,14-3-0\n2025-04-17,Low,North,80,8,USD,14-3-1\n2025-04-18,High,North,40,2,USD,14-4-0\n2025-04-18,Low,North,80,8,USD,14-4-1\n2025-04-19,High,North,40,2,USD,14-5-0\n2025-04-19,Low,North,80,8,USD,14-5-1\n2025-04-20,High,North,40,2,USD,14-6-0\n2025-04-20,Low,North,80,8,USD,14-6-1\n",
+  "metrics": [
+    {
+      "name": "Value",
+      "definition": "Sum of approved amounts.",
+      "table": "t0",
+      "column": "c0004",
+      "currency": "USD",
+      "owner": "Reviewer"
+    },
+    {
+      "name": "Quantity",
+      "definition": "Sum of approved quantities.",
+      "table": "t0",
+      "column": "c0005",
+      "owner": "Reviewer"
+    }
+  ],
+  "spec": {
+    "name": "mix_shift",
+    "operation": "comparison",
+    "metric_ids": [
+      "target"
+    ],
+    "date_column": "t0.c0001",
+    "timezone": "UTC",
+    "reference_date": "2025-04-30",
+    "date_format": "ISO",
+    "event_policy": "Source transaction date",
+    "units_statement": "Source currency (confirmed as USD when homogeneous)",
+    "periods": [
+      {
+        "label": "Baseline",
+        "start": "2025-04-07",
+        "end": "2025-04-14"
+      },
+      {
+        "label": "Current",
+        "start": "2025-04-14",
+        "end": "2025-04-21"
+      }
+    ]
+  },
+  "expected": {
+    "change": "-420",
+    "drivers": {
+      "price": "0",
+      "volume": "0",
+      "mix": "-420"
+    },
+    "top": "mix"
+  },
+  "options": {}
+}

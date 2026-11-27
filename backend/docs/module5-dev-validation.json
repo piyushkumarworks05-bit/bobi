@@ -1,0 +1,1830 @@
+{
+  "bank": "synthetic dev only",
+  "provider": "fake",
+  "network_calls": 0,
+  "question_sets": 13,
+  "question_sets_passed": 13,
+  "bad_plans_tested": 16,
+  "bad_plans_caught": 16,
+  "definitions_asked": 1,
+  "unanswerable_questions_declined": 1,
+  "numbers_rendered_without_executed_fact_references": 0,
+  "unrequested_data_changes": 0,
+  "verification_counts": [
+    {
+      "check": "code_validation",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "code_validation",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "join_safety",
+      "status": "FAIL",
+      "count": 1
+    },
+    {
+      "check": "join_safety",
+      "status": "NOT_APPLICABLE",
+      "count": 9
+    },
+    {
+      "check": "join_safety",
+      "status": "PASS",
+      "count": 1
+    },
+    {
+      "check": "known_figure",
+      "status": "NOT_APPLICABLE",
+      "count": 10
+    },
+    {
+      "check": "known_figure",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "known_figure_from_review",
+      "status": "NOT_APPLICABLE",
+      "count": 10
+    },
+    {
+      "check": "known_figure_from_review",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "number_match",
+      "status": "NOT_RUN",
+      "count": 2
+    },
+    {
+      "check": "number_match",
+      "status": "PASS",
+      "count": 9
+    },
+    {
+      "check": "plan_validation",
+      "status": "PASS",
+      "count": 11
+    },
+    {
+      "check": "recomputation",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "recomputation",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "reconciliation",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "reconciliation",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "row_accounting",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "row_accounting",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "sample_size",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "sample_size",
+      "status": "PASS",
+      "count": 10
+    },
+    {
+      "check": "sanity",
+      "status": "FAIL",
+      "count": 1
+    },
+    {
+      "check": "sanity",
+      "status": "NOT_RUN",
+      "count": 1
+    },
+    {
+      "check": "sanity",
+      "status": "PASS",
+      "count": 9
+    }
+  ],
+  "questions": [
+    {
+      "question_type": "cannot_answer",
+      "pass": true,
+      "status": "cannot_answer",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": []
+    },
+    {
+      "question_type": "conversion",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "b01f7db88638925924d31391a61ac4533d572047faa03945399d323121f34146"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "525.0"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "525.0",
+            "result_grand_total": "525.00000000000000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": {
+              "source_currency": "SRC",
+              "target_currency": "DST",
+              "rate": "2.5",
+              "rate_date": "2042-04-01",
+              "owner": "Synthetic reviewer"
+            },
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "525.00000000000000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              6
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "count",
+      "pass": true,
+      "status": "preliminary",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "536a0086b0a329600b8d2d669ef29243e6facfe18c376a9670a002272a22769d"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "6"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "6",
+            "scoped_total": "6",
+            "result_grand_total": "6",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "6"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "6"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              6
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "group",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "0f445c72b243cc0d371e4d8d183ed3c105439ad1b87197b03647caa96a523faf"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "g0": "North",
+                "value": "90"
+              },
+              {
+                "g0": "South",
+                "value": "120"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 2,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [
+                  "North"
+                ],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000005"
+                  }
+                ]
+              },
+              {
+                "group": [
+                  "South"
+                ],
+                "row_ids": [
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "210",
+            "result_grand_total": "210.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "210.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              3,
+              3
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "injection",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "7eec13a249b7577d40f5c918359f7a496c46c6ed37630ec90fa0106b3b035390"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "21"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "21",
+            "scoped_total": "21",
+            "result_grand_total": "21.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "21",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "21.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              6
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "join_fanout",
+      "pass": true,
+      "status": "blocked",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "aa23296cc3be16de727656d3336553a3d4494468f220e1def861fdf6c0df957a"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "FAIL",
+          "evidence": {
+            "joins": [
+              {
+                "allow_orphans": false,
+                "cardinality": "many_to_one",
+                "kind": "left",
+                "left": "t0",
+                "left_key": "c0002",
+                "owner": "Reviewer",
+                "right": "t1",
+                "right_key": "c0001",
+                "left_rows": 6,
+                "right_rows": 4,
+                "left_unique": false,
+                "right_unique": false,
+                "duplicate_right_keys": [
+                  "a"
+                ],
+                "left_orphan_row_ids": [],
+                "fanout_left_row_ids": [
+                  "r00000001",
+                  "r00000002"
+                ],
+                "right_orphan_row_ids": [],
+                "left_null_keys": 0,
+                "right_null_keys": 0
+              }
+            ],
+            "rows_before": 6,
+            "prospective_rows_after": 8,
+            "rows_after": null,
+            "materialized": false
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "join_safe",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "17985feb2c85fcdc4d5bd29e723eb3abfefbc2f77ce7bc8052ef512d87c4367a"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "PASS",
+          "evidence": {
+            "joins": [
+              {
+                "allow_orphans": false,
+                "cardinality": "many_to_one",
+                "kind": "left",
+                "left": "t0",
+                "left_key": "c0002",
+                "owner": "Reviewer",
+                "right": "t1",
+                "right_key": "c0001",
+                "left_rows": 6,
+                "right_rows": 3,
+                "left_unique": false,
+                "right_unique": true,
+                "left_null_keys": 0,
+                "right_null_keys": 0,
+                "duplicate_left_keys": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "duplicate_right_keys": [],
+                "left_orphan_row_ids": [],
+                "fanout_left_row_ids": [],
+                "right_orphan_row_ids": [],
+                "expected_rows_after": 6
+              }
+            ],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "g0": "Large",
+                "value": "70"
+              },
+              {
+                "g0": "Small",
+                "value": "140"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 2,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [
+                  "Small"
+                ],
+                "row_ids": [
+                  {
+                    "t0": "r00000001",
+                    "t1": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002",
+                    "t1": "r00000001"
+                  },
+                  {
+                    "t0": "r00000005",
+                    "t1": "r00000003"
+                  },
+                  {
+                    "t0": "r00000006",
+                    "t1": "r00000003"
+                  }
+                ]
+              },
+              {
+                "group": [
+                  "Large"
+                ],
+                "row_ids": [
+                  {
+                    "t0": "r00000003",
+                    "t1": "r00000002"
+                  },
+                  {
+                    "t0": "r00000004",
+                    "t1": "r00000002"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "210",
+            "result_grand_total": "210.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "210.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              4,
+              2
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "missing_definition",
+      "pass": true,
+      "status": "needs_definition",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": []
+    },
+    {
+      "question_type": "negative",
+      "pass": true,
+      "status": "blocked",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "99322111d97e19c1a0f999369d83a9be0bc3c3324621bdb6adaa36888c489de6"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "-800"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "-800",
+            "scoped_total": "-800",
+            "result_grand_total": "-800.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "-800",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "-800.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "FAIL",
+          "evidence": {
+            "issues": [
+              "Negative result conflicts with the confirmed nonnegative definition."
+            ],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              6
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "NOT_RUN",
+          "evidence": {
+            "reason": "An earlier gate blocked this phase."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "nested",
+      "pass": true,
+      "status": "preliminary",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "0726aeb92c06c1b6649fa89bbfcf1ab34ba6d67cbeffccb6bd35ef76532ea1c1"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 12,
+            "rows_after": 12
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "33"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 12,
+            "rows_filtered": 0,
+            "rows_out": 12,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "children": "r00000001"
+                  },
+                  {
+                    "children": "r00000002"
+                  },
+                  {
+                    "children": "r00000003"
+                  },
+                  {
+                    "children": "r00000004"
+                  },
+                  {
+                    "children": "r00000005"
+                  },
+                  {
+                    "children": "r00000006"
+                  },
+                  {
+                    "children": "r00000007"
+                  },
+                  {
+                    "children": "r00000008"
+                  },
+                  {
+                    "children": "r00000009"
+                  },
+                  {
+                    "children": "r00000010"
+                  },
+                  {
+                    "children": "r00000011"
+                  },
+                  {
+                    "children": "r00000012"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "33",
+            "scoped_total": "33",
+            "result_grand_total": "33.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "33",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "33.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 12,
+            "rows_per_group": [
+              12
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "status_filter",
+      "pass": true,
+      "status": "preliminary",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "eee9948c0fee93709b69cee4be42f0915fa4ccee438261b4ee97f9c7f060f0df"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "120"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 2,
+            "rows_out": 4,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {
+              "filter_0:t0.c0002:ieq:delivered": [
+                {
+                  "t0": "r00000003"
+                },
+                {
+                  "t0": "r00000006"
+                }
+              ]
+            },
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "120",
+            "result_grand_total": "120.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "90"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "120.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 4,
+            "rows_per_group": [
+              4
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "time_window",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "a62333fd59e66a07fd797eb453c6190235d43a27425fdf1f152cea071d08eecc"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "30"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 4,
+            "rows_out": 2,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {
+              "filter_1:t0.c0004:lt:2042-05-01": [
+                {
+                  "t0": "r00000003"
+                },
+                {
+                  "t0": "r00000004"
+                },
+                {
+                  "t0": "r00000005"
+                },
+                {
+                  "t0": "r00000006"
+                }
+              ]
+            },
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "30",
+            "result_grand_total": "30.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "180"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "30.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 2,
+            "rows_per_group": [
+              2
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    },
+    {
+      "question_type": "total",
+      "pass": true,
+      "status": "verified",
+      "answer_matched": true,
+      "unrequested_data_changes": 0,
+      "questions_asked": 1,
+      "plan_approval_required": true,
+      "verification": [
+        {
+          "check": "plan_validation",
+          "status": "PASS",
+          "evidence": {
+            "plan_hash": "968d91aeb0b00ea0597779b1740ea913ea0a014e0e74181b886b342b7a3f3f6c"
+          }
+        },
+        {
+          "check": "join_safety",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "joins": [],
+            "rows_before": 6,
+            "rows_after": 6
+          }
+        },
+        {
+          "check": "code_validation",
+          "status": "PASS",
+          "evidence": {
+            "language": "sql"
+          }
+        },
+        {
+          "check": "recomputation",
+          "status": "PASS",
+          "evidence": {
+            "independent_result": [
+              {
+                "value": "210"
+              }
+            ],
+            "method": "Python Decimal row iteration vs DuckDB aggregate; exact equality required"
+          }
+        },
+        {
+          "check": "row_accounting",
+          "status": "PASS",
+          "evidence": {
+            "rows_in": 6,
+            "rows_filtered": 0,
+            "rows_out": 6,
+            "result_rows": 1,
+            "null_measure_rows": 0,
+            "filtered_reasons": {},
+            "lineage": [
+              {
+                "group": [],
+                "row_ids": [
+                  {
+                    "t0": "r00000001"
+                  },
+                  {
+                    "t0": "r00000002"
+                  },
+                  {
+                    "t0": "r00000003"
+                  },
+                  {
+                    "t0": "r00000004"
+                  },
+                  {
+                    "t0": "r00000005"
+                  },
+                  {
+                    "t0": "r00000006"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "check": "reconciliation",
+          "status": "PASS",
+          "evidence": {
+            "approved_column_total": "210",
+            "scoped_total": "210",
+            "result_grand_total": "210.0000000000",
+            "scope_note": "Raw total includes all approved rows; scoped total applies explicit filters, join and currency rate.",
+            "currency_conversion": null,
+            "approved_profile_total": "210",
+            "excluded_or_unmatched_source_total": "0"
+          }
+        },
+        {
+          "check": "known_figure",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "reviewer_figure": null,
+            "computed_total": "210.0000000000"
+          }
+        },
+        {
+          "check": "sanity",
+          "status": "PASS",
+          "evidence": {
+            "issues": [],
+            "definition_bounds_only": true
+          }
+        },
+        {
+          "check": "sample_size",
+          "status": "PASS",
+          "evidence": {
+            "contributing_rows": 6,
+            "rows_per_group": [
+              6
+            ],
+            "configured_minimum": 1
+          }
+        },
+        {
+          "check": "number_match",
+          "status": "PASS",
+          "evidence": {
+            "failures": [],
+            "claims_checked": 1
+          }
+        },
+        {
+          "check": "known_figure_from_review",
+          "status": "NOT_APPLICABLE",
+          "evidence": {
+            "comparisons": [],
+            "reason_if_absent": "No Module 4 reviewer figures on selected tables."
+          }
+        }
+      ]
+    }
+  ],
+  "bad_plan_cases": [
+    {
+      "type": "bad_sql_0",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_1",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_2",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_3",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_4",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_5",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_6",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_7",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_8",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_9",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "bad_sql_10",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "invented_number",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "invented_number",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "invented_number",
+      "caught": true,
+      "data_unchanged": true
+    },
+    {
+      "type": "invented_number",
+      "caught": true,
+      "data_unchanged": true
+    }
+  ]
+}
