@@ -212,7 +212,8 @@ const mock = {
       case "checking":
       case "applying":
       case "analysing":
-        return pick("status example (checking)");
+        // One recorded in-progress example; keep the store's real stage so the steps line up.
+        return { ...pick<Status>("status example (checking)"), stage: store.stage };
       case "needs_answers":
         return pick("GET /projects/{id}/status (needs_answers)");
       case "ready":

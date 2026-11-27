@@ -234,6 +234,41 @@
   }
 }
 
+/* App motion: toasts rise, the evidence sheet slides from the right. Enter only; exits are instant. */
+.toast {
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.menu {
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+.sheet {
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  @starting-style {
+    transform: translateX(calc(100% + 24px));
+  }
+}
+
+.sheet-scrim {
+  transition: opacity 240ms ease;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
