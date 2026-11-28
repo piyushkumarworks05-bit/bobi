@@ -10,3 +10,12 @@ export const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK !== "false";
 
 /** "Talk to us" on the landing page. Placeholder: replace with your real contact address or booking link. */
 export const CONTACT_HREF = "mailto:hello@example.com";
+
+/**
+ * Real sign-in turns on when a Clerk publishable key is set (NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+ * plus CLERK_SECRET_KEY on the server). Without it the app runs in demo mode behind a cookie.
+ */
+export const AUTH_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+/** "Continue with demo" is offered on mock data, or whenever real sign-in is not set up yet. */
+export const DEMO_ALLOWED = USE_MOCK || !AUTH_CONFIGURED;

@@ -75,3 +75,18 @@ export const demoSteps: DemoStep[] = [
   { question: qDuplicates, kpi: kpiOrders },
   { question: qReturns, kpi: kpiMonth, note: insights.warnings.find((w) => w.includes("excluded")) },
 ];
+
+/** Real questions for the rotating card on /sign-in and /sign-up. Engine strings, untouched. */
+export type AuthQuestion = Pick<Question, "id" | "question" | "why" | "severity" | "recommended_option"> & {
+  n: number;
+  options: { id: string; label: string }[];
+};
+export const authQuestions: AuthQuestion[] = [qReturns, qDuplicates, qBlanks, qRevenue].map((q) => ({
+  id: q.id,
+  n: questionList.questions.indexOf(q) + 1,
+  question: q.question,
+  why: q.why,
+  severity: q.severity,
+  recommended_option: q.recommended_option,
+  options: q.options.map((o) => ({ id: o.id, label: o.label })),
+}));

@@ -11,6 +11,7 @@ import mockData from "@/mocks/api-responses.json";
 
 /* ------------------------------------------------------------------ types */
 
+import { getAuthToken } from "./auth";
 import type { Stage } from "./stage";
 export type { Stage };
 
@@ -125,6 +126,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (method === "POST") headers.set("X-Review-Intent", REVIEW_HEADER["X-Review-Intent"]);
   if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
+  // BUILD_PROMPT.md §4: the session token rides on every call. The backend checks it from Phase 5.
+  const token = await getAuthToken();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
 
   let res: Response;
   try {

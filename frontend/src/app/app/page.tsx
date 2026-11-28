@@ -109,7 +109,7 @@ export default function HomePage() {
           <FileSpreadsheet aria-hidden size={24} strokeWidth={1.5} />
         </span>
         <div>
-          <h2 className="text-h3 font-semibold">No analyses yet</h2>
+          <h2 className="text-h3 font-semibold">Upload your first file</h2>
           <p className="mt-2 text-body text-fg-2">
             Upload a spreadsheet. I&rsquo;ll check it, ask about anything unclear, then show you what matters.
           </p>
@@ -119,7 +119,7 @@ export default function HomePage() {
           className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-body font-medium text-on-ink transition-[opacity,transform] duration-[160ms] hover:opacity-90 active:scale-[0.97]"
         >
           <Plus aria-hidden size={18} strokeWidth={1.75} />
-          Start a new analysis
+          Upload a file
         </Link>
       </section>
     );

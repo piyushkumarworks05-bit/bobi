@@ -24,6 +24,7 @@ import { IconButton } from "@/components/ui/Button";
 import { SearchPill } from "@/components/ui/Form";
 import { CountPill, StagePill } from "@/components/ui/Pill";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { useAuthSession } from "@/components/auth/AuthBridges";
 import { ToastProvider } from "./Toast";
 import { Kbd } from "./parts";
 
@@ -165,6 +166,8 @@ function useDismiss(open: boolean, close: () => void) {
 
 function AccountMenu() {
   const [open, setOpen] = useState(false);
+  const session = useAuthSession();
+  const user = session.user ?? { name: "You", detail: "Local workspace", initial: "Y" };
   const ref = useDismiss(open, () => setOpen(false));
   return (
     <div ref={ref} className="relative">
@@ -177,11 +180,11 @@ function AccountMenu() {
         className="flex h-11 w-full items-center gap-3 rounded-full px-1.5 text-left transition-colors duration-[160ms] hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] max-[1099px]:justify-center"
       >
         <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-meta font-semibold text-on-ink">
-          Y
+          {user.initial}
         </span>
         <span className="min-w-0 max-[1099px]:sr-only">
-          <span className="block truncate text-ui font-medium text-fg">You</span>
-          <span className="block truncate text-meta text-fg-2">Local workspace</span>
+          <span className="block truncate text-ui font-medium text-fg">{user.name}</span>
+          <span className="block truncate text-meta text-fg-2">{user.detail}</span>
         </span>
       </button>
       {open && (
@@ -199,6 +202,14 @@ function AccountMenu() {
               Restart the demo
             </button>
           )}
+          <button
+            role="menuitem"
+            type="button"
+            onClick={() => void session.signOut()}
+            className="flex h-10 w-full items-center rounded-[12px] px-3 text-left text-ui text-fg hover:bg-surface"
+          >
+            {session.kind === "demo" ? "Leave the demo" : "Sign out"}
+          </button>
         </div>
       )}
     </div>
@@ -210,7 +221,7 @@ function Sidebar() {
   const { base, projectItems } = useNav();
   const project = useProject();
   return (
-    <aside className="glass sticky top-6 hidden h-[calc(100dvh-48px)] w-64 shrink-0 flex-col gap-6 rounded-shell p-4 md:flex max-[1099px]:w-[76px] max-[1099px]:px-3">
+    <aside className="glass sticky top-6 z-20 hidden h-[calc(100dvh-48px)] w-64 shrink-0 flex-col gap-6 rounded-shell p-4 md:flex max-[1099px]:w-[76px] max-[1099px]:px-3">
       <div className="px-1 pt-1">
         <Logo />
       </div>
