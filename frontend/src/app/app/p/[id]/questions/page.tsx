@@ -34,6 +34,15 @@ function answerText(q: Question) {
   return q.options.find((o) => o.id === q.answer!.option_id)?.label ?? "Answered";
 }
 
+/** The next unanswered question after `from` (wrapping round), or the review when none are left. */
+function nextOpen(questions: Question[], from: number): number | "summary" {
+  for (let step = 1; step <= questions.length; step++) {
+    const i = (from + step) % questions.length;
+    if (!questions[i].answer) return i;
+  }
+  return "summary";
+}
+
 /* --------------------------------------------------------------- list */
 
 function QuestionNav({
@@ -99,6 +108,7 @@ function QuestionCard({
   applySimilar,
   onApplySimilar,
   saving,
+  lastOpen,
   error,
   onBack,
   onSkip,
@@ -112,6 +122,8 @@ function QuestionCard({
   applySimilar: boolean;
   onApplySimilar: (v: boolean) => void;
   saving: boolean;
+  /** Saving this one leaves nothing unanswered, so the next stop is the review. */
+  lastOpen: boolean;
   error: string | null;
   onBack: () => void;
   onSkip: () => void;
@@ -199,7 +211,7 @@ function QuestionCard({
             Skip
           </Button>
           <Button onClick={onSave} disabled={!selected || saving} iconRight={<CornerDownLeft size={15} strokeWidth={1.75} aria-hidden />}>
-            {saving ? "Saving…" : "Save and next"}
+            {saving ? "Saving…" : lastOpen ? "Save and review" : "Save and next"}
           </Button>
         </div>
       </div>
@@ -343,16 +355,21 @@ export default function QuestionsPage() {
           option_id: optionId,
           apply_to_similar: current.similar_count > 0 && applySimilar,
         });
-        setData((d) => (d ? { ...d, questions: d.questions.map((q) => (q.id === updated.id ? updated : q)) } : d));
+        // "Apply to similar" can answer other questions too, so re-read the list; fall back to the
+        // single updated question if that read fails.
+        const merged = questions.map((q) => (q.id === updated.id ? updated : q));
+        const fresh = await api.getQuestions(id).catch(() => null);
+        const next = fresh ? fresh.questions : merged;
+        setData((d) => (fresh ? fresh : d ? { ...d, questions: merged } : d));
         refresh();
-        goTo(index + 1 < questions.length ? index + 1 : "summary");
+        goTo(nextOpen(next, index));
       } catch (e) {
         setSaveError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
       } finally {
         setSaving(false);
       }
     },
-    [current, index, saving, id, applySimilar, refresh, questions.length],
+    [current, index, saving, id, applySimilar, refresh, questions],
   );
 
   // Keys 1–4 pick an answer; Enter saves and moves on.
@@ -453,6 +470,7 @@ export default function QuestionsPage() {
             applySimilar={applySimilar}
             onApplySimilar={setApplySimilar}
             saving={saving}
+            lastOpen={questions.every((q) => q.id === current.id || !!q.answer)}
             error={saveError}
             onBack={() => goTo(Math.max(0, (index as number) - 1))}
             onSkip={() => submit(null)}
