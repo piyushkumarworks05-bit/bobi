@@ -47,8 +47,21 @@ export function ClerkBridge({ children }: { children: ReactNode }) {
 
   const loadedRef = useRef(isLoaded);
   loadedRef.current = isLoaded;
+  const live = useRef({ isSignedIn, getToken });
+  live.current = { isSignedIn, getToken };
 
   const value = useMemo<AuthProvider>(() => {
+    // Until Clerk has loaded we don't know who is signed in yet: hold API calls rather than send
+    // them without a token, then answer from whatever Clerk settles on.
+    if (!isLoaded && !demo) {
+      return {
+        ...noProvider,
+        getToken: async () => {
+          if (!loadedRef.current) await new Promise<void>((r) => waiting.current.push(r));
+          return live.current.isSignedIn ? live.current.getToken() : null;
+        },
+      };
+    }
     if (isSignedIn) {
       const name = user?.fullName || user?.firstName || user?.primaryEmailAddress?.emailAddress || "Your account";
       const detail = user?.primaryEmailAddress?.emailAddress ?? "Signed in";
@@ -64,7 +77,7 @@ export function ClerkBridge({ children }: { children: ReactNode }) {
     }
     if (demo) return demoProvider;
     return noProvider;
-  }, [isSignedIn, user, demo, getToken, signOut]);
+  }, [isLoaded, isSignedIn, user, demo, getToken, signOut]);
 
   return <Provide value={value}>{children}</Provide>;
 }

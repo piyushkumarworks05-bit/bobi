@@ -6,6 +6,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .errors import ClarificationRequired, Conflict, EngineError
@@ -15,6 +16,9 @@ from .analysis.routes import register_analysis_routes
 from .analysis.investigation_routes import register_investigation_routes
 from .checks import CheckConfig
 from .presentation.routes import register_presentation_routes
+from .product.auth import configured_origins, verifier_from_env
+from .product.routes import register_product_routes
+from .product.store import ProjectStore
 
 
 class StrictModel(BaseModel):
@@ -63,10 +67,15 @@ class FindingAnswerInput(StrictModel):
     reusable: StrictBool = True
 
 
-def create_app(directory="data"):
+def create_app(directory="data", verifier=None):
+    """`verifier` checks /api/v1 session tokens; by default it is read from ANALYST_AUTH_ISSUER."""
+    verifier = verifier if verifier is not None else verifier_from_env()
+    origins = configured_origins()
+
     @asynccontextmanager
     async def lifespan(app):
         app.state.engine = Engine(directory)
+        app.state.projects = ProjectStore(directory)
         saved = app.state.engine.db.execute(
             "SELECT payload FROM analysis_records WHERE id=? AND kind=?",
             ["pilot-settings", "settings"],
@@ -97,7 +106,7 @@ def create_app(directory="data"):
                     status_code=403,
                 )
             origin = request.headers.get("origin")
-            if origin and origin != str(request.base_url).rstrip("/"):
+            if origin and origin != str(request.base_url).rstrip("/") and origin not in origins:
                 return JSONResponse({"error": "Cross-origin writes are disabled."}, status_code=403)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -107,6 +116,16 @@ def create_app(directory="data"):
             "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         )
         return response
+
+    if origins:
+        # Added last so it is the outermost layer: preflights are answered before the guards.
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_headers=["Authorization", "Content-Type", "X-Review-Intent"],
+            max_age=600,
+        )
 
     @app.exception_handler(EngineError)
     async def engine_error(request, exc):
@@ -249,4 +268,5 @@ def create_app(directory="data"):
     register_analysis_routes(app)
     register_investigation_routes(app)
     register_presentation_routes(app)
+    register_product_routes(app, verifier)
     return app

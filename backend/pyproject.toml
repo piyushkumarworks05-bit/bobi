@@ -12,7 +12,7 @@ dependencies = [
   "sqlglot==27.29.0", "httpx==0.28.1",
   "reportlab==4.4.9", "pypdf==6.21.4", "fonttools==4.61.1", "python-pptx==1.0.2",
   "fastapi==0.141.1", "uvicorn==0.52.1", "python-multipart==0.0.32",
-  "lxml==6.1.1", "pydantic==2.13.4", "starlette==1.6.0",
+  "lxml==6.1.1", "pydantic==2.13.4", "starlette==1.6.0", "pyjwt[crypto]==2.10.1",
 ]
 
 [project.optional-dependencies]
