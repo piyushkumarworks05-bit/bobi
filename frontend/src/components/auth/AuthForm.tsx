@@ -19,23 +19,37 @@ const secondary =
   "shadow-[inset_0_0_0_1px_var(--line)] transition-[box-shadow,transform] duration-[160ms] active:scale-[0.97] " +
   "disabled:pointer-events-none disabled:opacity-50";
 
-/** Clerk's widget, restyled to the design tokens (unverified until keys are added). */
+/**
+ * Clerk's widget, restyled to the design tokens. Clerk's own CSS is unlayered, so it beats
+ * Tailwind's layered utilities: overrides go in as style objects, which Clerk applies last.
+ */
+const pill = { height: 48, borderRadius: 9999, fontSize: 16, fontWeight: 500, textTransform: "none" as const };
 const appearance = {
   variables: {
     colorPrimary: "var(--ink)",
-    colorText: "var(--text)",
-    colorBackground: "transparent",
+    colorPrimaryForeground: "var(--on-ink)",
+    colorForeground: "var(--text)",
+    colorMutedForeground: "var(--text-2)",
+    colorBackground: "var(--surface)",
+    colorInput: "var(--surface)",
+    colorInputForeground: "var(--text)",
+    colorNeutral: "var(--text)",
     borderRadius: "14px",
     fontFamily: "var(--font-sans)",
+    fontSize: "16px",
   },
   elements: {
-    rootBox: "w-full",
-    cardBox: "w-full shadow-none",
-    card: "bg-transparent p-0 shadow-none",
-    header: "hidden",
-    socialButtonsBlockButton: secondary,
-    formButtonPrimary: primary,
-    footer: "hidden",
+    rootBox: { width: "100%" },
+    cardBox: { width: "100%", maxWidth: "none", boxShadow: "none", border: "none", background: "transparent", borderRadius: 0 },
+    card: { background: "transparent", boxShadow: "none", border: "none", padding: 0, gap: 24 },
+    header: { display: "none" },
+    footer: { display: "none" },
+    socialButtonsBlockButton: { ...pill, background: "var(--surface)", color: "var(--text)", boxShadow: "inset 0 0 0 1px var(--line)" },
+    formButtonPrimary: { ...pill, background: "var(--ink)", backgroundImage: "none", color: "var(--on-ink)", boxShadow: "none" },
+    formFieldInput: { height: 48, borderRadius: 14, fontSize: 16, background: "var(--surface)", color: "var(--text)", boxShadow: "inset 0 0 0 1px var(--line)" },
+    formFieldLabel: { fontSize: 14, fontWeight: 500, color: "var(--text)" },
+    dividerLine: { background: "var(--line)" },
+    dividerText: { color: "var(--text-2)" },
   },
 };
 
