@@ -1,5 +1,6 @@
 """Display strings for business numbers. The frontend shows these exactly as sent."""
 
+import re
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -84,3 +85,29 @@ def month_key(d: date):
 def chart_number(value):
     """Raw numbers for plotting only."""
     return float(_q(value, 2))
+
+
+def _trim(text):
+    """'₹2.50 L' -> '₹2.5 L', '₹10.00 L' -> '₹10 L'. Axis labels only."""
+    return re.sub(r"\.(\d*?)0+(?=\D*$)", lambda m: "." + m.group(1) if m.group(1) else "", text)
+
+
+def axis_ticks(values, label, *, whole=False, steps=4):
+    """Evenly spaced, round y-axis ticks covering the values, each with its display string."""
+    nums = [Decimal(str(v)) for v in values if v is not None]
+    top, bottom = max([Decimal(0), *nums]), min([Decimal(0), *nums])
+    span = top - bottom
+    if span == 0:
+        return [{"value": 0.0, "label": _trim(label(0))}]
+    raw = span / steps
+    power = Decimal(10) ** (len(str(int(raw))) - 1) if raw >= 1 else Decimal(1).scaleb(raw.adjusted())
+    step = next(m * power for m in (Decimal(1), Decimal(2), Decimal("2.5"), Decimal(5), Decimal(10)) if m * power >= raw)
+    if whole:
+        step = max(step.to_integral_value(rounding="ROUND_CEILING"), Decimal(1))
+    start = (bottom / step).to_integral_value(rounding="ROUND_FLOOR") * step
+    end = (top / step).to_integral_value(rounding="ROUND_CEILING") * step
+    ticks, v = [], start
+    while v <= end:
+        ticks.append({"value": float(v), "label": _trim(label(v))})
+        v += step
+    return ticks

@@ -148,6 +148,13 @@ def test_full_flow_on_messy_ecommerce_orders(local):
     assert charts["ch_rev"]["type"] == "line" and charts["ch_orders"]["type"] == "bar"
     assert len(charts["ch_rev"]["x"]) == len(charts["ch_rev"]["series"][0]["values"])
     assert all(isinstance(v, (int, float)) for v in charts["ch_rev"]["series"][0]["values"])
+    rev = charts["ch_rev"]
+    assert len(rev["series"][0]["labels"]) == len(rev["x"])
+    assert all(label.startswith("₹") for label in rev["series"][0]["labels"])
+    ticks = rev["y_ticks"]
+    assert ticks[0]["value"] == 0 and ticks[-1]["value"] >= max(rev["series"][0]["values"])
+    assert all(t["label"].startswith("₹") for t in ticks)
+    assert all("_" not in c["title"] for c in charts.values())
 
     # Duplicates removed and the 12 inflated values scaled: 2,425 rows remain.
     listed = local.get("/api/v1/projects").json()["projects"]

@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 
 from . import formatting as fmt
-from .columns import Columns, as_date, as_number, today
+from .columns import Columns, as_date, as_number, readable, today
 
 EVIDENCE_ROWS = 50
 
@@ -158,7 +158,7 @@ def compute(table, project_id, *, currency="INR", exclude_status=True):
                 "impact": None, "label": "fact"})
             evidence["f_repeat"] = (
                 [r for r in rows if r[cust] in repeaters],
-                f"Orders from customers with more than one order",
+                "Orders from customers with more than one order",
             )
     if status and excluded_values:
         share = _share(len(table.rows) - len(rows), len(table.rows))
@@ -291,13 +291,18 @@ def compute(table, project_id, *, currency="INR", exclude_status=True):
             parts.append(f["title"][0].upper() + f["title"][1:] + ".")
 
     charts = []
+
+    def chart(cid, title, kind, x, name, raw, label, whole=False):
+        return {"id": cid, "title": title, "type": kind, "x": x,
+                "series": [{"name": name, "values": [fmt.chart_number(v) for v in raw],
+                            "labels": [label(v) for v in raw]}],
+                "y_ticks": fmt.axis_ticks(raw, label, whole=whole)}
+
     x = [fmt.month_label(m) for m in months]
     if months:
         if rev:
-            charts.append({"id": "ch_rev", "title": "Revenue by month", "type": "line", "x": x,
-                           "series": [{"name": "Revenue", "values": [fmt.chart_number(v) for v in rev_series]}]})
-        charts.append({"id": "ch_orders", "title": "Orders by month", "type": "bar", "x": x,
-                       "series": [{"name": "Orders", "values": ord_series}]})
+            charts.append(chart("ch_rev", "Revenue by month", "line", x, "Revenue", rev_series, money))
+        charts.append(chart("ch_orders", "Orders by month", "bar", x, "Orders", ord_series, count, whole=True))
     for cid in cols.categories:
         sums = defaultdict(Decimal)
         for r in rows:
@@ -310,9 +315,8 @@ def compute(table, project_id, *, currency="INR", exclude_status=True):
         if len(top) < 2:
             continue
         measure = "Revenue" if rev else "Rows"
-        charts.append({"id": f"ch_{cid}", "title": f"{measure} by {cols.name[cid]}", "type": "bar",
-                       "x": [k for k, _ in top],
-                       "series": [{"name": measure, "values": [fmt.chart_number(v) for _, v in top]}]})
+        charts.append(chart(f"ch_{cid}", f"{measure} by {readable(cols.name[cid])}", "bar", [k for k, _ in top],
+                            measure, [v for _, v in top], money if rev else count, whole=not rev))
 
     insights = {
         "summary": " ".join(parts),

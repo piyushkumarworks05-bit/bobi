@@ -20,18 +20,37 @@ import { cn } from "@/lib/cn";
 import { DIVERGING, SEQUENTIAL, axisTick, seriesColor, useChartAnimation, useChartTheme } from "./theme";
 
 /*
- * Values are plotted raw and shown raw in tooltips: the frontend never rounds or reformats
- * business numbers. Formatted labels must come from the API.
+ * Values are plotted raw. Display strings (tooltip values, axis ticks) come from the API as
+ * `series.labels` and `y_ticks`; the frontend never rounds or reformats business numbers.
+ * Without them (sample charts), the raw value is shown as-is.
  */
 
-type Series = { name: string; values: number[] };
+type Series = { name: string; values: number[]; labels?: string[] };
+export type AxisTicks = { value: number; label: string }[];
+
+const LABEL = "__label:";
 
 function toRows(x: string[], series: Series[]) {
   return x.map((label, i) => {
     const row: Record<string, string | number> = { x: label };
-    series.forEach((s) => (row[s.name] = s.values[i]));
+    series.forEach((s) => {
+      row[s.name] = s.values[i];
+      if (s.labels?.[i] !== undefined) row[LABEL + s.name] = s.labels[i];
+    });
     return row;
   });
+}
+
+/** Value-axis props: the API's tick positions and their labels, shown exactly as sent. */
+function valueAxis(ticks?: AxisTicks) {
+  if (!ticks?.length) return {};
+  const byValue = new Map(ticks.map((t) => [t.value, t.label]));
+  return {
+    ticks: ticks.map((t) => t.value),
+    domain: [ticks[0].value, ticks[ticks.length - 1].value] as [number, number],
+    interval: 0 as const,
+    tickFormatter: (v: number) => byValue.get(v) ?? String(v),
+  };
 }
 
 /* ---------------------------------------------------------------- tooltip */
@@ -61,7 +80,9 @@ function GlassTooltip({
               <span aria-hidden className="size-2 rounded-full" style={{ background: p.color }} />
               {hideSeriesName ? "Value" : p.name}
             </span>
-            <span className="font-mono font-medium tabular-nums text-fg">{String(p.value)}</span>
+            <span className="font-mono font-medium tabular-nums text-fg">
+              {String(p.payload?.[LABEL + String(p.name)] ?? p.value)}
+            </span>
           </li>
         ))}
       </ul>
@@ -90,12 +111,14 @@ export function AreaTrendChart({
   series,
   height = 260,
   onInk,
+  yTicks,
 }: {
   title: string;
   x: string[];
   series: Series;
   height?: number;
   onInk?: boolean;
+  yTicks?: AxisTicks;
 }) {
   const t = useChartTheme();
   const anim = useChartAnimation();
@@ -122,7 +145,7 @@ export function AreaTrendChart({
         </defs>
         <CartesianGrid vertical={false} stroke={onInk ? t.gridOnInk : t.grid} />
         <XAxis dataKey="x" tickLine={false} axisLine={false} tick={axisTick(onInk ? t.axisOnInk : t.axis)} minTickGap={24} dy={6} />
-        <YAxis tickLine={false} axisLine={false} tick={axisTick(onInk ? t.axisOnInk : t.axis)} width="auto" />
+        <YAxis tickLine={false} axisLine={false} tick={axisTick(onInk ? t.axisOnInk : t.axis)} width="auto" {...valueAxis(yTicks)} />
         <Tooltip content={<GlassTooltip />} cursor={{ stroke: onInk ? t.gridOnInk : t.grid, strokeWidth: 1 }} />
         <Area
           type="monotone"
@@ -142,7 +165,19 @@ export function AreaTrendChart({
 
 /* --------------------------------------------------------- multi-series */
 
-export function MultiLineChart({ title, x, series, height = 260 }: { title: string; x: string[]; series: Series[]; height?: number }) {
+export function MultiLineChart({
+  title,
+  x,
+  series,
+  height = 260,
+  yTicks,
+}: {
+  title: string;
+  x: string[];
+  series: Series[];
+  height?: number;
+  yTicks?: AxisTicks;
+}) {
   const t = useChartTheme();
   const anim = useChartAnimation();
   const data = toRows(x, series);
@@ -151,7 +186,7 @@ export function MultiLineChart({ title, x, series, height = 260 }: { title: stri
       <LineChart data={data} margin={margin}>
         <CartesianGrid vertical={false} stroke={t.grid} />
         <XAxis dataKey="x" tickLine={false} axisLine={false} tick={axisTick(t.axis)} minTickGap={24} dy={6} />
-        <YAxis tickLine={false} axisLine={false} tick={axisTick(t.axis)} width="auto" />
+        <YAxis tickLine={false} axisLine={false} tick={axisTick(t.axis)} width="auto" {...valueAxis(yTicks)} />
         <Tooltip content={<GlassTooltip />} cursor={{ stroke: t.grid }} />
         {series.map((s, i) => (
           <Line
@@ -181,11 +216,14 @@ export function BarChartBasic({
   height = 260,
   horizontal,
   categorical,
+  yTicks,
 }: {
   title: string;
   x: string[];
   series: Series[];
   height?: number;
+  /** Value-axis ticks with display labels, from the API. */
+  yTicks?: AxisTicks;
   /** Horizontal bars for long category names (products, cities). */
   horizontal?: boolean;
   /** Colour each bar by category instead of by series. */
@@ -206,13 +244,13 @@ export function BarChartBasic({
         <CartesianGrid vertical={horizontal} horizontal={!horizontal} stroke={t.grid} />
         {horizontal ? (
           <>
-            <XAxis type="number" tickLine={false} axisLine={false} tick={axisTick(t.axis)} minTickGap={12} />
+            <XAxis type="number" tickLine={false} axisLine={false} tick={axisTick(t.axis)} minTickGap={12} {...valueAxis(yTicks)} />
             <YAxis type="category" dataKey="x" tickLine={false} axisLine={false} tick={axisTick(t.axis)} width="auto" />
           </>
         ) : (
           <>
             <XAxis dataKey="x" tickLine={false} axisLine={false} tick={axisTick(t.axis)} minTickGap={16} dy={6} />
-            <YAxis tickLine={false} axisLine={false} tick={axisTick(t.axis)} width="auto" />
+            <YAxis tickLine={false} axisLine={false} tick={axisTick(t.axis)} width="auto" {...valueAxis(yTicks)} />
           </>
         )}
         <Tooltip content={<GlassTooltip hideSeriesName={single} />} cursor={{ fill: t.cursor }} />

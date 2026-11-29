@@ -53,7 +53,7 @@ cd backend
 .venv\Scripts\python.exe -m pytest
 ```
 
-The analysis workers need Linux with libseccomp. On Windows, run the full suite in WSL2.
+The analysis workers need Linux with libseccomp. On Windows, run the full suite in WSL2. Native Windows can't run the sandboxed workers (`WinError 10038`), so about 115 worker tests fail there. On Linux the full suite passes: 371 passed, and 12 skipped because they need an external grading bank.
 
 ```powershell
 cd frontend
@@ -83,6 +83,23 @@ Never commit `backend/.env` or `frontend/.env.local`.
 | `NEXT_PUBLIC_USE_MOCK` | Yes | `false` uses the real backend. Any other value uses the bundled sample data. |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | For sign-in | Clerk publishable key. If empty, the app runs in demo mode. |
 | `CLERK_SECRET_KEY` | For sign-in | Clerk secret key, used server-side only. |
+
+## Before going live
+
+- **Clerk production keys.** Development keys (`pk_test_…`) load Clerk from a `*.clerk.accounts.dev` domain, which sets a third-party cookie. Lighthouse then scores Best Practices at 77 on the sign-in pages. Create a production instance in the Clerk dashboard on your own domain, and use its `pk_live_…` / `sk_live_…` keys. Then set `ANALYST_AUTH_ISSUER` to the production issuer.
+- **Search engines.** `robots.ts` and `noindex` keep `/app`, `/sign-in`, `/sign-up`, `/privacy`, `/terms` and `/styleguide` out of search results on purpose. Lighthouse's "is-crawlable" check flags those pages for exactly that reason. The landing page is indexable.
+- Set `ANALYST_CORS_ORIGINS` to your real frontend origin.
+
+## Quality checks (Phase 6)
+
+| Budget | Result |
+|---|---|
+| Landing LCP / CLS, mobile on slow 4G | 1.3 s / 0.00 |
+| JS for `/`, gzip, excluding the lazy 3D chunk | ~190 KB |
+| Lighthouse accessibility | 100 on every page |
+| Text contrast in light and dark | ≥ 4.5:1 everywhere |
+| Layout from 375 px to 1440 px | no sideways scrolling |
+| Reduced motion | every animation is turned off or plays once |
 
 ## Try the full flow
 

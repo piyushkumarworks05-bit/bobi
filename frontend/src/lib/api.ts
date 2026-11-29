@@ -89,7 +89,10 @@ export type Chart = {
   title: string;
   type: "line" | "bar";
   x: string[];
-  series: { name: string; values: number[] }[];
+  /** `values` are for plotting; `labels` are the matching display strings. */
+  series: { name: string; values: number[]; labels?: string[] }[];
+  /** Value-axis tick positions with display labels. */
+  y_ticks?: { value: number; label: string }[];
 };
 
 export type Dashboard = { charts: Chart[] };

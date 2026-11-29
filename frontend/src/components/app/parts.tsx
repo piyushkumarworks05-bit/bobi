@@ -53,9 +53,9 @@ const longLabels = (x: string[]) => x.length > 6 || x.some((l) => l.length > 12)
 export function ChartView({ chart, onInk, height = 260 }: { chart: Chart; onInk?: boolean; height?: number }) {
   if (chart.type === "line") {
     return chart.series.length === 1 ? (
-      <AreaTrendChart title={chart.title} x={chart.x} series={chart.series[0]} height={height} onInk={onInk} />
+      <AreaTrendChart title={chart.title} x={chart.x} series={chart.series[0]} height={height} onInk={onInk} yTicks={chart.y_ticks} />
     ) : (
-      <MultiLineChart title={chart.title} x={chart.x} series={chart.series} height={height} />
+      <MultiLineChart title={chart.title} x={chart.x} series={chart.series} height={height} yTicks={chart.y_ticks} />
     );
   }
   const time = /\b(19|20)\d{2}\b/.test(chart.x[0] ?? "");
@@ -68,6 +68,7 @@ export function ChartView({ chart, onInk, height = 260 }: { chart: Chart; onInk?
       height={horizontal ? Math.max(height, chart.x.length * 34 + 24) : height}
       horizontal={horizontal}
       categorical={!time}
+      yTicks={chart.y_ticks}
     />
   );
 }

@@ -121,3 +121,12 @@ class Columns:
 
 def today():
     return date.today()
+
+
+def readable(name):
+    """A column name as people say it, for use mid-sentence: 'product_name' -> 'product name'.
+    Plain names are kept as written."""
+    if not re.search(r"[_\-.]|[a-z][A-Z]", name or ""):
+        return name
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", name)
+    return " ".join(re.sub(r"[_\-.]+", " ", spaced).split()).lower()
