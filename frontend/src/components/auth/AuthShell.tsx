@@ -22,8 +22,7 @@ export function AuthShell({ mode }: { mode: AuthMode }) {
         className="glass order-2 flex flex-col justify-center rounded-shell px-6 py-12 sm:px-12 lg:order-1 lg:py-16"
       >
         <div className="mx-auto w-full max-w-[460px]">
-          <p className="text-meta font-semibold uppercase tracking-[0.12em] text-fg-2">Before any chart</p>
-          <h2 className="mt-3 text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance text-fg sm:text-[40px]">
+          <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance text-fg sm:text-[40px]">
             It asks before it assumes.
           </h2>
           <p className="mt-4 max-w-[44ch] text-body text-fg-2">

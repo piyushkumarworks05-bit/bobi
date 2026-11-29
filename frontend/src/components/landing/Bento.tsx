@@ -66,7 +66,6 @@ export function Bento() {
     <Section id="features" labelledBy="features-title">
       <SectionHead
         id="features-title"
-        eyebrow="What you get"
         title="Everything after the questions is built on data you agreed to."
       />
       <ul className="mt-12 grid gap-4 md:grid-cols-6">

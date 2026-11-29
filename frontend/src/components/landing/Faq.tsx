@@ -36,7 +36,7 @@ export function Faq() {
   return (
     <Section id="faq" labelledBy="faq-title">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <SectionHead id="faq-title" eyebrow="FAQ" title="Questions, answered plainly." />
+        <SectionHead id="faq-title" title="Questions, answered plainly." />
         <div className="reveal flex flex-col">
           {ITEMS.map((it) => (
             <details key={it.q} className="faq group border-b border-line first:border-t">

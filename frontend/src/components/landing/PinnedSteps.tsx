@@ -26,7 +26,11 @@ export function PinnedSteps({ steps }: { steps: Step[] }) {
         const texts = gsap.utils.toArray<HTMLElement>("[data-step]", el);
         const bar = el.querySelector<HTMLElement>("[data-progress]");
         gsap.set(layers.slice(1), { autoAlpha: 0, y: 40, scale: 0.96 });
-        gsap.set(texts.slice(1), { opacity: 0.28 });
+        // Inactive steps stay fully readable (opacity would drop them under 4.5:1); the active one
+        // is marked by its heading colour (globals.css, [data-pinned]).
+        el.dataset.pinned = "";
+        const setActive = (i: number) => texts.forEach((t, j) => t.toggleAttribute("data-active", j === i));
+        setActive(0);
 
         const tl = gsap.timeline({
           defaults: { ease: "power2.inOut", duration: 1 },
@@ -37,16 +41,19 @@ export function PinnedSteps({ steps }: { steps: Step[] }) {
             pin: true,
             scrub: 0.6,
             snap: { snapTo: [0, 0.5, 1], duration: { min: 0.2, max: 0.5 }, ease: "power1.inOut" },
+            onUpdate: (self) => setActive(Math.round(self.progress * (texts.length - 1))),
           },
         });
         if (bar) tl.fromTo(bar, { scaleY: 1 / 3 }, { scaleY: 1, ease: "none", duration: 2 }, 0);
         for (let i = 1; i < layers.length; i++) {
           const at = i - 1;
           tl.to(layers[i - 1], { autoAlpha: 0, y: -40, scale: 0.96 }, at)
-            .to(layers[i], { autoAlpha: 1, y: 0, scale: 1 }, at)
-            .to(texts[i - 1], { opacity: 0.28 }, at)
-            .to(texts[i], { opacity: 1 }, at);
+            .to(layers[i], { autoAlpha: 1, y: 0, scale: 1 }, at);
         }
+        return () => {
+          delete el.dataset.pinned;
+          texts.forEach((t) => t.removeAttribute("data-active"));
+        };
       });
       revert = () => mm.revert();
     });

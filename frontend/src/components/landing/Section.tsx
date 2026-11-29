@@ -21,14 +21,12 @@ export function Section({
 
 export function SectionHead({
   id,
-  eyebrow,
   title,
   lede,
   align = "left",
   className,
 }: {
   id: string;
-  eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
   align?: "left" | "center";
@@ -36,8 +34,7 @@ export function SectionHead({
 }) {
   return (
     <div className={cn("reveal max-w-[760px]", align === "center" && "mx-auto text-center", className)}>
-      <p className="text-meta font-semibold uppercase tracking-[0.12em] text-fg-2">{eyebrow}</p>
-      <h2 id={id} className="mt-4 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-h2 lg:text-[48px]">
+      <h2 id={id} className="text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-h2 lg:text-[48px]">
         {title}
       </h2>
       {lede && <p className={cn("mt-5 max-w-[60ch] text-[18px] leading-[1.55] text-fg-2", align === "center" && "mx-auto")}>{lede}</p>}

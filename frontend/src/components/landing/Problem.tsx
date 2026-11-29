@@ -12,10 +12,9 @@ const CASES = [
 export function Problem() {
   return (
     <Section id="problem" labelledBy="problem-title">
-      <p className="reveal text-meta font-semibold uppercase tracking-[0.12em] text-fg-2">The problem</p>
       <ScrubText
         text="AI analysts guess. Guesses become decisions."
-        className="mt-5 max-w-[16ch] text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[64px] lg:text-[88px]"
+        className="max-w-[16ch] text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[64px] lg:text-[88px]"
       />
       <p className="reveal mt-8 max-w-[58ch] text-[18px] leading-[1.55] text-fg-2">
         Real spreadsheets are full of small traps. A tool that quietly picks an answer for you can be wrong in ways you

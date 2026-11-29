@@ -22,7 +22,7 @@
   --ink-line: rgba(255, 255, 255, 0.12);
   --text: #0d0d0f;
   --text-2: #55595f;
-  --text-3: #8a8e95;
+  --text-3: #65696f; /* brief: #8A8E95, darkened to reach 4.5:1 on canvas, glass and surface */
   --line: #d8dade;
   --focus: #0d0d0f;
 
@@ -47,7 +47,7 @@
   --ink-line: rgba(13, 13, 15, 0.12);
   --text: #f5f5f6;
   --text-2: #a3a7ae;
-  --text-3: #6c7077;
+  --text-3: #808389; /* brief: #6C7077, lightened to reach 4.5:1 on canvas, glass and surface */
   --line: #26282c;
   --focus: #f5f5f6;
 
@@ -282,6 +282,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    /* Without this, infinite loops (pulse, spinners) replay every frame and flicker. */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -459,5 +461,12 @@ html.lenis body {
   .js .hiw-layer:not(:first-child) {
     opacity: 0;
     visibility: hidden;
+  }
+  /* The step being shown keeps the ink heading; the others step down to --text-2 (still ≥ 4.5:1). */
+  [data-step] h3 {
+    transition: color 200ms var(--ease);
+  }
+  [data-pinned] [data-step]:not([data-active]) h3 {
+    color: var(--text-2);
   }
 }

@@ -7,7 +7,6 @@ export function DemoSection() {
     <Section id="demo" labelledBy="demo-title">
       <SectionHead
         id="demo-title"
-        eyebrow="Try it"
         title="Answer three questions. Watch the numbers appear."
         lede="This is the real question screen, running on a sample store's orders. Nothing is calculated until you answer."
       />

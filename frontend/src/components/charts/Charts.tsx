@@ -382,6 +382,7 @@ export function Heatmap({
               {cols.map((c, ci) => (
                 <td key={c} className="p-0">
                   <span
+                    role="img"
                     title={`${r} ${c}: ${valueLabels[ri][ci]}`}
                     aria-label={`${r} ${c}: ${valueLabels[ri][ci]}`}
                     className="block h-8 min-w-8 rounded-[6px]"

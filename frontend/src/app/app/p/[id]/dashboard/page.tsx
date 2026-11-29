@@ -30,7 +30,7 @@ export default function DashboardPage() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <section aria-labelledby={`c-${hero.id}`} className="ink rise flex flex-col gap-5 rounded-card p-6 sm:p-8 lg:col-span-2">
+      <section aria-labelledby={`c-${hero.id}`} className="ink rise flex min-w-0 flex-col gap-5 rounded-card p-6 sm:p-8 lg:col-span-2">
         <h2 id={`c-${hero.id}`} className="text-h4 font-semibold text-on-ink">
           {hero.title}
         </h2>

@@ -33,7 +33,7 @@ const themes: Record<Theme, ChartTheme> = {
     down: "#DC2626",
     grid: "rgba(216,218,222,0.6)",
     gridOnInk: "rgba(255,255,255,0.10)",
-    axis: "#8A8E95",
+    axis: "#65696F",
     axisOnInk: "rgba(255,255,255,0.55)",
     cursor: "rgba(13,13,15,0.06)",
   },
@@ -45,8 +45,8 @@ const themes: Record<Theme, ChartTheme> = {
     down: "#F87171",
     grid: "rgba(38,40,44,0.6)",
     gridOnInk: "rgba(13,13,15,0.10)",
-    axis: "#6C7077",
-    axisOnInk: "rgba(13,13,15,0.55)",
+    axis: "#808389",
+    axisOnInk: "rgba(13,13,15,0.62)", // 0.55 was 4.2:1 on the light ink card; 0.62 reaches 5.3:1
     cursor: "rgba(245,245,246,0.06)",
   },
 };

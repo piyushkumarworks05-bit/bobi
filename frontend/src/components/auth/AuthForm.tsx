@@ -130,11 +130,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   }
   return (
     <div className="flex flex-col gap-6">
-      {mode === "sign-in" ? (
-        <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" fallbackRedirectUrl="/app" appearance={appearance} />
-      ) : (
-        <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" forceRedirectUrl="/app" appearance={appearance} />
-      )}
+      {/* Clerk mounts after its script loads; reserve its height so the page doesn't jump (CLS). */}
+      <div className={mode === "sign-in" ? "min-h-[261px]" : "min-h-[348px]"}>
+        {mode === "sign-in" ? (
+          <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" fallbackRedirectUrl="/app" appearance={appearance} />
+        ) : (
+          <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" forceRedirectUrl="/app" appearance={appearance} />
+        )}
+      </div>
       {DEMO_ALLOWED && (
         <>
           <Divider>or</Divider>

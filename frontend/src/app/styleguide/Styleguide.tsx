@@ -87,8 +87,7 @@ export function Styleguide() {
 
         <main className="flex min-w-0 flex-col gap-20">
           <div className="rise max-w-2xl">
-            <p className="text-meta font-medium uppercase tracking-[0.08em] text-fg-2">Phase 1 · Foundation</p>
-            <h1 className="mt-3 text-h2 sm:text-h1">Monochrome glass. Colour only for data.</h1>
+            <h1 className="text-h2 sm:text-h1">Monochrome glass. Colour only for data.</h1>
             <p className="mt-4 text-body text-fg-2">
               Every token, component and chart the app is built from, in one place. Switch the theme at the top right; the
               “Both themes” section shows them side by side.
@@ -157,7 +156,7 @@ const tokenHex: Record<Theme, Record<string, string>> = {
     "--on-ink": "#FFFFFF",
     "--text": "#0D0D0F",
     "--text-2": "#55595F",
-    "--text-3": "#8A8E95",
+    "--text-3": "#65696F",
     "--line": "#D8DADE",
   },
   dark: {
@@ -168,7 +167,7 @@ const tokenHex: Record<Theme, Record<string, string>> = {
     "--on-ink": "#0D0D0F",
     "--text": "#F5F5F6",
     "--text-2": "#A3A7AE",
-    "--text-3": "#6C7077",
+    "--text-3": "#808389",
     "--line": "#26282C",
   },
 };
@@ -539,8 +538,8 @@ function DataSection() {
   return (
     <Section id="data" title="Data tables" intro="Cells the engine is unsure about get an amber 18% fill and a 2px amber left edge. Tables scroll inside their card.">
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card tone="surface" className="p-0">
-          <div className="overflow-x-auto">
+        <Card tone="surface" className="min-w-0 p-0">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Rows for this question">
             <table className="w-full text-ui">
               <thead>
                 <tr className="text-left text-meta text-fg-2">
@@ -567,9 +566,9 @@ function DataSection() {
           <p className="border-t border-line px-4 py-3 text-meta text-fg-2">+{p.more_rows} more rows</p>
         </Card>
 
-        <Card tone="surface" className="p-0">
+        <Card tone="surface" className="min-w-0 p-0">
           <p className="px-4 pt-4 text-meta text-fg-2">Evidence · {ev.note || "Rows behind this finding"}</p>
-          <div className="mt-2 max-h-72 overflow-auto">
+          <div className="mt-2 max-h-72 overflow-auto" tabIndex={0} role="region" aria-label="Evidence rows">
             <table className="w-full whitespace-nowrap text-ui">
               <thead className="sticky top-0 bg-surface">
                 <tr className="text-left text-meta text-fg-2">
@@ -661,7 +660,7 @@ function ChartsSection() {
       title="Charts"
       intro="Horizontal gridlines only, 12px axis text, glass tooltips with tabular numbers, 6px bar tops, a single 600ms entrance. Hover or tap a chart."
     >
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Card tone="ink" className="lg:col-span-2">
           <CardHeader eyebrow="Primary series on ink" title={rev.title} />
           <AreaTrendChart title={rev.title} x={rev.x} series={rev.series[0]} onInk height={280} />

@@ -141,7 +141,6 @@ export function HowItWorks() {
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:pt-32">
         <SectionHead
           id="how-title"
-          eyebrow="How it works"
           title="Upload. Confirm. Understand."
           lede="Three steps, and you stay in charge of the one that matters: deciding what your data means."
         />

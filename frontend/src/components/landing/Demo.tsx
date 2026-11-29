@@ -127,7 +127,7 @@ export function Demo({ steps }: { steps: DemoStep[] }) {
         {steps.map((s, i) => (
           <ResultTile key={s.kpi.label} step={s} choice={choices[i]} />
         ))}
-        <div className={cn("surface mt-auto rounded-card p-5 transition-opacity duration-300", done ? "opacity-100" : "opacity-60")}>
+        <div className="surface mt-auto rounded-card p-5">
           <p className="text-ui font-semibold text-fg">
             {done ? "That's the whole idea." : "Answer all three to finish."}
           </p>

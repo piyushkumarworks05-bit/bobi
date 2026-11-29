@@ -33,7 +33,6 @@ export function BuiltFor() {
     <Section id="built-for" labelledBy="built-for-title">
       <SectionHead
         id="built-for-title"
-        eyebrow="Built for"
         title="For people whose numbers end up in decisions."
         lede="If you export orders, sales or payouts and then have to explain them, BOBI is for you."
       />

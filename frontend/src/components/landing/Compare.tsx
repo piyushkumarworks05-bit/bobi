@@ -70,7 +70,6 @@ export function Compare() {
     <Section id="different" labelledBy="different-title">
       <SectionHead
         id="different-title"
-        eyebrow="Why it's different"
         title="Other tools answer fast. BOBI checks first."
         lede="A quick answer built on a wrong assumption costs more than a slow one. Here is where the approaches differ."
       />

@@ -30,7 +30,6 @@ export function Trust() {
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <SectionHead
           id="security-title"
-          eyebrow="Security"
           title="Your data stays yours, and so does the file."
           lede="Trust comes from knowing exactly what happens to your data. Here is all of it."
         />

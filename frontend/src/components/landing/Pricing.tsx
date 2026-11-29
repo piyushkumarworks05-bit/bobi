@@ -17,7 +17,6 @@ export function Pricing() {
     <Section id="pricing" labelledBy="pricing-title">
       <SectionHead
         id="pricing-title"
-        eyebrow="Pricing"
         title="Free while we're in early access."
         lede="No card, no trial clock. We'll tell you well before anything changes."
         align="center"
