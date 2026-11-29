@@ -1,0 +1,11 @@
+# Local test only (see DEPLOY.md): sign-in off, Caddy on plain HTTP at 127.0.0.1:8088.
+# Never use this on a public server.
+services:
+  analyst:
+    environment:
+      ANALYST_AUTH_ISSUER: ""
+  caddy:
+    environment:
+      API_DOMAIN: ":80"
+    ports: !override
+      - "127.0.0.1:8088:80"

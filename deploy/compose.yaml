@@ -1,0 +1,56 @@
+# Production stack for the BOBI backend: the engine plus Caddy for HTTPS.
+# Run from this folder on a Linux server with Docker:  docker compose up -d --build
+# Settings come from deploy/.env (copy .env.example). Never commit the filled-in file.
+name: bobi
+
+services:
+  analyst:
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      ANALYST_DATA_DIR: /data
+      ANALYST_AUTH_ISSUER: ${ANALYST_AUTH_ISSUER:?Set ANALYST_AUTH_ISSUER in deploy/.env}
+      ANALYST_CORS_ORIGINS: ${ANALYST_CORS_ORIGINS:?Set ANALYST_CORS_ORIGINS in deploy/.env}
+      ANALYST_AUTH_JWKS_URL: ${ANALYST_AUTH_JWKS_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    # Not published to the host: only Caddy can reach it.
+    expose:
+      - "8000"
+    volumes:
+      - analyst_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 2g
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - analyst
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set API_DOMAIN in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  analyst_data:   # every user's projects and files: back this up
+  caddy_data:     # HTTPS certificates
+  caddy_config:

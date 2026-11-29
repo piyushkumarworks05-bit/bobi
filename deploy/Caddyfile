@@ -1,0 +1,16 @@
+# HTTPS in front of the engine. Caddy gets and renews the certificate for API_DOMAIN itself;
+# the domain's DNS A record must point at this server and ports 80 and 443 must be open.
+{$API_DOMAIN} {
+	encode gzip
+
+	# Uploads: allow sales files up to 100 MB through the proxy.
+	request_body {
+		max_size 100MB
+	}
+
+	reverse_proxy analyst:8000 {
+		# The engine only accepts requests addressed to localhost (TrustedHostMiddleware).
+		# It is reachable only through this proxy, so present every request as localhost.
+		header_up Host localhost
+	}
+}

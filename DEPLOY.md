@@ -1,0 +1,152 @@
+# Going live
+
+BOBI runs in two parts:
+
+- **Frontend** (Next.js) on Vercel at, for example, `https://bobi.example.com`.
+- **Backend** (the analysis engine) on a Linux server with Docker at, for example, `https://api.example.com`. [Caddy](https://caddyserver.com) sits in front of it and handles HTTPS on its own.
+
+The backend can't run on serverless hosting, for two reasons:
+
+- It stores every project on disk.
+- Its analysis workers need Linux with libseccomp.
+
+Replace `example.com` with your own domain throughout.
+
+## What you need
+
+| Item | Notes |
+|---|---|
+| A domain | You must be able to edit its DNS records. |
+| A Linux server | Ubuntu 22.04 or later with 2 vCPU, 4 GB RAM and a 40 GB disk. The engine container is capped at 2 GB. |
+| A Clerk account | You'll create a **production** instance in step 1. |
+| A GitHub repository | Vercel and the server both pull the code from it. |
+| A Vercel account | The free tier is enough to start. |
+
+## 1. Clerk production instance
+
+1. In the Clerk dashboard, switch the application to **Production**, then enter your domain (`example.com`).
+2. Add the DNS records Clerk lists, then wait until Clerk shows them as verified.
+3. Copy these three values:
+   - **Publishable key**, which starts `pk_live_`, for Vercel.
+   - **Secret key**, which starts `sk_live_`, for Vercel.
+   - **Frontend API URL**, for example `https://clerk.example.com`, for the server's `ANALYST_AUTH_ISSUER`.
+4. Under **Domains → Allowed origins**, or the equivalent setting, make sure `https://bobi.example.com` is allowed.
+5. If you use Google or another social sign-in, production needs **your own OAuth credentials** for each provider. Clerk's shared development credentials don't work in production.
+
+## 2. Backend server
+
+1. Create a DNS **A record** for `api.example.com` that points at the server's IP.
+2. On the server:
+
+   ```bash
+   # Docker (official convenience script)
+   curl -fsSL https://get.docker.com | sudo sh
+   sudo usermod -aG docker $USER && newgrp docker
+
+   # Firewall: SSH plus web traffic only
+   sudo ufw allow OpenSSH && sudo ufw allow 80 && sudo ufw allow 443 && sudo ufw enable
+
+   # Code and settings
+   git clone https://github.com/<you>/<repo>.git bobi
+   cd bobi/deploy
+   cp .env.example .env
+   nano .env        # fill in API_DOMAIN, ANALYST_AUTH_ISSUER, ANALYST_CORS_ORIGINS
+   chmod 600 .env
+
+   docker compose up -d --build
+   ```
+
+3. Check that it's up. The first certificate can take a minute.
+
+   ```bash
+   curl https://api.example.com/api/v1/health      # → {"status":"ok"}
+   docker compose ps                                 # analyst should be "healthy"
+   ```
+
+`compose.yaml` won't start unless `ANALYST_AUTH_ISSUER` and `ANALYST_CORS_ORIGINS` are set. Without an issuer, the API would run as a single shared user with no sign-in check.
+
+## 3. Frontend on Vercel
+
+1. In Vercel, choose **Add New → Project**, import the repository, and set **Root Directory** to `frontend`.
+2. Add these environment variables (Production):
+
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_API_BASE_URL` | `https://api.example.com` |
+   | `NEXT_PUBLIC_USE_MOCK` | `false` |
+   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` |
+   | `CLERK_SECRET_KEY` | `sk_live_…` |
+
+3. Deploy. Then go to **Settings → Domains**, add `bobi.example.com`, and create the DNS record Vercel shows.
+
+`NEXT_PUBLIC_*` values are built into the app. If you change one, redeploy.
+
+## 4. Check the live site
+
+1. Open `https://bobi.example.com` and sign up.
+2. Create a project, then upload `backend/tests/fixtures/ecommerce_orders_messy.csv`.
+3. Answer the questions, confirm, and check the insights, a finding's evidence, and the dashboard.
+4. Sign in as a second user and make sure they can't see the first user's project.
+
+If a call fails, the browser console and `docker compose logs analyst` show why. The common causes are:
+
+| Symptom | Fix |
+|---|---|
+| "Can't reach the engine" | Wrong `NEXT_PUBLIC_API_BASE_URL`, or DNS/HTTPS not ready yet. |
+| CORS error in the console | `ANALYST_CORS_ORIGINS` must match the site's address exactly: `https://`, no trailing slash. |
+| 401 "Sign in again" | `ANALYST_AUTH_ISSUER` isn't the production Frontend API URL. |
+| "Cross-origin writes are disabled." | Same as the CORS fix. |
+
+## Running it
+
+**Logs:** `docker compose logs -f analyst`
+
+**Update to the latest code:**
+
+```bash
+cd ~/bobi && git pull && cd deploy && docker compose up -d --build
+```
+
+Vercel redeploys the frontend on every push.
+
+**Backups.** Every user's projects and files live in the `bobi_analyst_data` Docker volume. Back it up daily, and keep copies off the server.
+
+```bash
+docker run --rm -v bobi_analyst_data:/data:ro -v "$PWD":/backup alpine \
+  tar czf /backup/bobi-$(date +%F).tgz -C /data .
+```
+
+Restore into a stopped stack:
+
+```bash
+docker compose down
+docker run --rm -v bobi_analyst_data:/data -v "$PWD":/backup alpine \
+  sh -c "rm -rf /data/* && tar xzf /backup/bobi-YYYY-MM-DD.tgz -C /data"
+docker compose up -d
+```
+
+`docker compose down -v` **deletes all data**. Never pass `-v` unless that's what you mean to do.
+
+**Monitoring.** Point an uptime checker, such as UptimeRobot or Better Stack, at `https://api.example.com/api/v1/health`.
+
+## Limits to know
+
+- The engine runs **one worker process on one server**. That suits a pilot or early users. Analyses queue behind each other, so heavy concurrent use needs a bigger server or more work on the engine.
+- The largest upload is set by the engine's own limit. Caddy also caps request bodies at 100 MB (see `deploy/Caddyfile`).
+- `/styleguide` is public and kept out of search results. Remove the `frontend/src/app/styleguide` folder if you don't want it online.
+- Read the Privacy and Terms pages and make sure they fit your business before inviting users, because people upload real sales data.
+
+## Test the stack before deploying (optional)
+
+You can run the same containers on your own machine with Docker Desktop:
+
+```bash
+cd deploy
+# Sign-in off and plain HTTP on :8088, for a local test only
+ANALYST_AUTH_ISSUER=x ANALYST_CORS_ORIGINS=http://localhost:3000 API_DOMAIN=:80 \
+  docker compose -p bobi-test -f compose.yaml -f compose.local-test.yaml up -d --build
+python smoke_test.py http://localhost:8088
+docker compose -p bobi-test down -v
+```
+
+`smoke_test.py` runs the whole flow through the API: create, upload, answer, confirm, then read the insights and dashboard. Against a live server with sign-in on, pass a session token with `--token`.

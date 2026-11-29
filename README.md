@@ -86,6 +86,8 @@ Never commit `backend/.env` or `frontend/.env.local`.
 
 ## Before going live
 
+The full step-by-step deployment (server, HTTPS, Vercel, Clerk, backups) is in [DEPLOY.md](DEPLOY.md). The production Docker setup lives in [`deploy/`](deploy/).
+
 - **Clerk production keys.** Development keys (`pk_test_…`) load Clerk from a `*.clerk.accounts.dev` domain, which sets a third-party cookie. Lighthouse then scores Best Practices at 77 on the sign-in pages. Create a production instance in the Clerk dashboard on your own domain, and use its `pk_live_…` / `sk_live_…` keys. Then set `ANALYST_AUTH_ISSUER` to the production issuer.
 - **Search engines.** `robots.ts` and `noindex` keep `/app`, `/sign-in`, `/sign-up`, `/privacy`, `/terms` and `/styleguide` out of search results on purpose. Lighthouse's "is-crawlable" check flags those pages for exactly that reason. The landing page is indexable.
 - Set `ANALYST_CORS_ORIGINS` to your real frontend origin.
