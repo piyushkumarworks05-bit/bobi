@@ -35,7 +35,8 @@ services:
       retries: 3
 
   caddy:
-    image: caddy:2
+    # Stock Caddy plus the rate-limit module; see caddy/Dockerfile.
+    build: ./caddy
     restart: unless-stopped
     depends_on:
       - analyst

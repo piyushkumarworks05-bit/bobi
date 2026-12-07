@@ -1,16 +1,86 @@
 # HTTPS in front of the engine. Caddy gets and renews the certificate for API_DOMAIN itself;
 # the domain's DNS A record must point at this server and ports 80 and 443 must be open.
+{
+	# rate_limit comes from a plugin, so Caddy needs to be told where it runs.
+	order rate_limit before basic_auth
+}
+
 {$API_DOMAIN} {
 	encode gzip
 
-	# Uploads: allow sales files up to 100 MB through the proxy.
-	request_body {
-		max_size 100MB
+	# Only the product API (/api/v1) is public. It checks sign-in and keeps each user's projects
+	# separate. The engine's older internal routes (/api/import, /api/analysis, ...) do neither,
+	# so they must never be reachable from the internet.
+	@outside not path /api/v1 /api/v1/*
+	handle @outside {
+		header Content-Type application/json
+		respond `{"error":"Not found."}` 404
 	}
 
-	reverse_proxy analyst:8000 {
-		# The engine only accepts requests addressed to localhost (TrustedHostMiddleware).
-		# It is reachable only through this proxy, so present every request as localhost.
-		header_up Host localhost
+	handle {
+		# The engine refuses files over 25 MB with its own message. Allow a little more here so
+		# that message reaches the user; anything bigger is stopped at the proxy (413).
+		request_body {
+			max_size 26MB
+		}
+
+		# Limits per visitor IP. The app polls about once every 1.5 s while a file is processed,
+		# roughly 40 requests a minute per open tab, so the general limit leaves plenty of room.
+		rate_limit {
+			zone uploads {
+				match {
+					method POST
+					path_regexp ^/api/v1/projects/[^/]+/files$
+				}
+				key {client_ip}
+				events 20
+				window 10m
+			}
+			zone new_projects {
+				match {
+					method POST
+					path /api/v1/projects
+				}
+				key {client_ip}
+				events 30
+				window 10m
+			}
+			zone writes {
+				match {
+					not method GET HEAD OPTIONS
+				}
+				key {client_ip}
+				events 120
+				window 1m
+			}
+			zone all {
+				key {client_ip}
+				events 600
+				window 1m
+			}
+		}
+
+		reverse_proxy analyst:8000 {
+			# The engine only accepts requests addressed to localhost (TrustedHostMiddleware).
+			# It is reachable only through this proxy, so present every request as localhost.
+			header_up Host localhost
+		}
+	}
+
+	# Errors raised by Caddy itself get the same {"error": "..."} shape as the engine's, so the
+	# app can show the message instead of "Something went wrong". The site runs on another
+	# domain, so the browser only lets it read these replies with a CORS header. The bodies are
+	# fixed text with no user data, so echoing the caller's origin is safe.
+	handle_errors 429 {
+		header Content-Type application/json
+		header Access-Control-Allow-Origin {http.request.header.Origin}
+		header Vary Origin
+		respond `{"error":"Too many requests. Please wait a minute and try again."}` 429
+	}
+	handle_errors 413 {
+		header Content-Type application/json
+		header Access-Control-Allow-Origin {http.request.header.Origin}
+		header Vary Origin
+		respond `{"error":"This file is over 25 MB. Please upload a smaller file."}` 413
 	}
 }

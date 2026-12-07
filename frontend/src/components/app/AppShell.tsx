@@ -28,7 +28,7 @@ import { useAuthSession } from "@/components/auth/AuthBridges";
 import { ToastProvider } from "./Toast";
 import { Kbd } from "./parts";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean; count?: number };
+type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean; count?: number; soon?: boolean };
 
 function useNav() {
   const project = useProject();
@@ -44,7 +44,7 @@ function useNav() {
     { href: `${p}/questions`, label: "Questions", icon: ClipboardList, count: open },
     { href: `${p}/insights`, label: "Insights", icon: Lightbulb },
     { href: `${p}/dashboard`, label: "Dashboard", icon: BarChart3 },
-    { href: `${p}/ask`, label: "Ask your data", icon: MessageSquare },
+    { href: `${p}/ask`, label: "Ask your data", icon: MessageSquare, soon: true },
     { href: `${p}/changes`, label: "Changes", icon: History },
   ];
   return { base, projectItems };
@@ -86,6 +86,12 @@ function Logo({ compact }: { compact?: boolean }) {
   );
 }
 
+function SoonTag({ className }: { className?: string }) {
+  return (
+    <span className={cn("rounded-full border border-line px-2 py-0.5 text-meta font-medium text-fg-3", className)}>Soon</span>
+  );
+}
+
 function SideLink({ item, pathname }: { item: NavItem; pathname: string }) {
   const active = isActive(pathname, item);
   const Icon = item.icon;
@@ -105,6 +111,7 @@ function SideLink({ item, pathname }: { item: NavItem; pathname: string }) {
     >
       <Icon aria-hidden size={18} strokeWidth={1.6} className="shrink-0" />
       <span className="truncate max-[1099px]:sr-only">{item.label}</span>
+      {item.soon && <SoonTag className="ml-auto max-[1099px]:hidden" />}
       {!!item.count && (
         <CountPill className="ml-auto max-[1099px]:absolute max-[1099px]:top-0.5 max-[1099px]:right-1.5">
           {item.count}
@@ -403,6 +410,7 @@ function MobileTabs() {
                       >
                         <Icon aria-hidden size={18} strokeWidth={1.6} />
                         {i.label}
+                        {i.soon && <SoonTag className="ml-auto" />}
                       </Link>
                     );
                   })}

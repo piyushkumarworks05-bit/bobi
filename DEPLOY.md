@@ -96,6 +96,7 @@ If a call fails, the browser console and `docker compose logs analyst` show why.
 | CORS error in the console | `ANALYST_CORS_ORIGINS` must match the site's address exactly: `https://`, no trailing slash. |
 | 401 "Sign in again" | `ANALYST_AUTH_ISSUER` isn't the production Frontend API URL. |
 | "Cross-origin writes are disabled." | Same as the CORS fix. |
+| "Too many requests…" | The visitor hit a rate limit. It clears within the window (1 to 10 minutes). Raise the `events` numbers in `deploy/Caddyfile` if real users hit it. |
 
 ## Running it
 
@@ -132,7 +133,10 @@ docker compose up -d
 ## Limits to know
 
 - The engine runs **one worker process on one server**. That suits a pilot or early users. Analyses queue behind each other, so heavy concurrent use needs a bigger server or more work on the engine.
-- The largest upload is set by the engine's own limit. Caddy also caps request bodies at 100 MB (see `deploy/Caddyfile`).
+- **Uploads:** up to 25 MB per file, 100,000 rows and 500 columns. The app checks file size before uploading, and Caddy stops anything over 26 MB at the proxy.
+- **Rate limits per visitor IP** (in `deploy/Caddyfile`): 20 uploads and 30 new projects per 10 minutes, 120 changes a minute, 600 requests a minute in total. The app polls every 1.5 s while a file is processed, about 40 requests a minute, so normal use stays well under the limits. Over a limit, people see "Too many requests. Please wait a minute and try again." If the server sits behind another proxy or CDN (for example Cloudflare), every visitor shares the CDN's IP. In that case, set Caddy's `trusted_proxies` server option first (the limits key on `{client_ip}`), or these limits will block everyone together.
+- **Only `/api/v1` is public.** The engine also has older internal routes that don't check sign-in. Caddy answers 404 for anything outside `/api/v1`. Never publish port 8000 or remove that rule.
+- **Ask your data** isn't live yet. The page says it's coming soon and points to Insights and Dashboard.
 - `/styleguide` is public and kept out of search results. Remove the `frontend/src/app/styleguide` folder if you don't want it online.
 - Read the Privacy and Terms pages and make sure they fit your business before inviting users, because people upload real sales data.
 
