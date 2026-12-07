@@ -8,8 +8,11 @@ export const API_BASE_URL =
 /** Demo mode: answer every call from src/mocks/api-responses.json. */
 export const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK !== "false";
 
-/** "Talk to us" on the landing page. Placeholder: replace with your real contact address or booking link. */
-export const CONTACT_HREF = "mailto:hello@example.com";
+/**
+ * "Talk to us", "Contact" and the Privacy and Terms pages link here. Set NEXT_PUBLIC_CONTACT_HREF to your real
+ * address (mailto:you@yourdomain.com) or a booking link. The example.com default is a placeholder.
+ */
+export const CONTACT_HREF = process.env.NEXT_PUBLIC_CONTACT_HREF || "mailto:hello@example.com";
 
 /**
  * Real sign-in turns on when a Clerk publishable key is set (NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,

@@ -231,7 +231,7 @@ def create_app(directory="data", require_login=None, verifier=None):
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
-            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
             allow_headers=["Authorization", "Content-Type", "X-Review-Intent"],
             max_age=600,
         )

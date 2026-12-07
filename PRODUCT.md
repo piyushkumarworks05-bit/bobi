@@ -44,7 +44,8 @@ file is never edited; every change is versioned and logged.
   Only chart arrays are raw numbers, used for plotting.
 - Plain language only; never show internal ids.
 - Ask your data is live (needs an AI key on the server). Reports & slides, Forecasts: coming soon.
-- Backend does not check users yet (Phase 5). Do not invite real customers before then.
+- The backend verifies Clerk session tokens and keeps each user's projects separate. Users can delete a project,
+  which removes its file, versions, answers and insights from the server.
 
 ## Brand Commitments
 

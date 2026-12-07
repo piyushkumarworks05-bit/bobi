@@ -1,15 +1,84 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { APP_NAME, CONTACT_HREF } from "@/config";
+import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy", robots: { index: false } };
+export const metadata: Metadata = { title: "Privacy" };
 
-/** Placeholder: the privacy policy has not been written yet. */
+/*
+ * Written to match how the product actually works (see DEPLOY.md). It is not legal advice:
+ * the operator should add their legal entity, have it reviewed for their business and the laws
+ * where they sell, and update it if they change providers.
+ */
 export default function Privacy() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[68ch] flex-col justify-center gap-5 px-6">
-      <h1 className="text-h2 font-semibold text-fg">Privacy policy</h1>
-      <p className="text-body text-fg-2">This page is a placeholder. The full privacy policy will be published before general release.</p>
-      <Link href="/" className="text-ui font-medium text-fg underline underline-offset-4">Back to the home page</Link>
-    </main>
+    <LegalPage title="Privacy policy" updated="7 December 2026">
+      <section>
+        <p>
+          {APP_NAME} turns the spreadsheets you upload into checked insights. This page explains what we keep, where it
+          goes and how to delete it. We don&rsquo;t sell your data or share it with advertisers.
+        </p>
+      </section>
+
+      <section>
+        <h2>What we store</h2>
+        <ul>
+          <li>
+            <strong className="text-fg">Your account.</strong> Sign-in is handled by Clerk, which stores your name, email
+            address and sign-in details. We keep only your Clerk user ID, to know which projects are yours.
+          </li>
+          <li>
+            <strong className="text-fg">Your projects.</strong> Each project&rsquo;s name, business type and goal, the file
+            you upload, every cleaned version of it, your answers to our questions, the changes we made, and the
+            insights and dashboard built from it.
+          </li>
+          <li>
+            <strong className="text-fg">Technical records.</strong> Our server sees your IP address, which we use to
+            apply rate limits and keep the service running. Your browser keeps your sign-in session and your light or
+            dark theme choice. We don&rsquo;t use advertising or analytics trackers.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Where it lives</h2>
+        <p>
+          Project data is stored on our own server and is never shown to other users: each account can reach only its
+          own projects. Traffic between your browser and the service is encrypted (HTTPS).
+        </p>
+      </section>
+
+      <section>
+        <h2>Ask your data and AI providers</h2>
+        <p>
+          When you ask a question in Ask, we send your question, your column names, a short profile of the data and a
+          few sample rows to our AI provider (Google Gemini or OpenAI). The AI reads the question and words the answer;
+          every number is computed and checked on our server. Nothing goes to an AI provider unless you use Ask.
+        </p>
+      </section>
+
+      <section>
+        <h2>How long we keep it, and deleting it</h2>
+        <p>
+          We keep a project until you delete it. Open the project, choose the options button next to its name, then{" "}
+          <em>Delete project</em>. That removes the file, every version, your answers and the insights from our server
+          straight away. Copies in our server backups disappear as old backups are replaced. To close your account and
+          remove everything, <a href={CONTACT_HREF}>contact us</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Your rights</h2>
+        <p>
+          You can ask for a copy of your data, a correction or deletion at any time by{" "}
+          <a href={CONTACT_HREF}>contacting us</a>. Depending on where you live, you may also be able to complain to
+          your data protection authority.
+        </p>
+      </section>
+
+      <section>
+        <h2>Changes to this policy</h2>
+        <p>If we change what we collect or who we share it with, we&rsquo;ll update this page and its date first.</p>
+      </section>
+    </LegalPage>
   );
 }

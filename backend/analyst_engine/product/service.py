@@ -66,6 +66,22 @@ class ProductService:
             })
         return {"projects": out}
 
+    def delete(self, project_id, owner):
+        """Delete a project for good: its file, every version, answers, insights and Ask history."""
+        with project_lock(project_id):
+            p = self._get(project_id, owner)
+            analysis = (p.get("analysis") or {}).get("project")
+            if analysis:
+                self.engine.purge_project(analysis)
+            ids = list(dict.fromkeys(p.get("dataset_ids") or [])) or [p.get("dataset_id")]
+            for dataset in ids:
+                if dataset:
+                    self.engine.purge_dataset(dataset)
+            self.store.delete(project_id, owner)
+        with _locks_guard:
+            _locks.pop(project_id, None)
+        return {"deleted": True}
+
     def status(self, project_id, owner):
         p = self._get(project_id, owner)
         return {"stage": p["stage"], "progress": p.get("progress", 0), "message": p.get("message", ""),
@@ -98,6 +114,8 @@ class ProductService:
             try:
                 result = self._ingest(data, filename)
                 dataset = result["datasets"][0]
+                # Every table the file produced (one per sheet), so deleting removes them all.
+                p["dataset_ids"] = [d["dataset_id"] for d in result["datasets"]]
                 table = self.engine.read_table(dataset["dataset_id"], dataset["version_id"])
                 p.update(dataset_id=dataset["dataset_id"], original_version=dataset["version_id"],
                          rows=len(table.rows), disabled_changes=[])

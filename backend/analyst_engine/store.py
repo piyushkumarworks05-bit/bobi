@@ -181,6 +181,44 @@ class Engine:
                     ids.append({"dataset_id": dataset, "version_id": version, "table": table.name})
             return {"filename": bundle.filename, "source_sha256": bundle.sha256, "datasets": ids}
 
+    def purge_dataset(self, dataset):
+        """Permanently delete a dataset: every version table, proposal and audit row.
+
+        The original file is removed too unless another dataset was imported from the same
+        bytes. This is the one operation that rewrites history, so it is only for a person
+        deleting their own data. Returns False when the dataset is already gone.
+        """
+        with self.lock:
+            row = self.db.execute(
+                "SELECT source_hash FROM datasets WHERE id = ?", [dataset]
+            ).fetchone()
+            if row is None:
+                return False
+            tables = [
+                r[0]
+                for r in self.db.execute(
+                    "SELECT storage_table FROM versions WHERE dataset_id = ?", [dataset]
+                ).fetchall()
+            ]
+            with self._transaction():
+                self._purge_rows(dataset)
+                for table in tables:
+                    if not re.fullmatch(r"v_[A-Za-z0-9_-]+", table or ""):
+                        raise EngineError("Unexpected version table name.")
+                    self.db.execute(f"DROP TABLE IF EXISTS {_quote(table)}")
+                for name in ("versions", "proposals", "audit"):
+                    self.db.execute(f"DELETE FROM {name} WHERE dataset_id = ?", [dataset])
+                self.db.execute("DELETE FROM datasets WHERE id = ?", [dataset])
+            shared = self.db.execute(
+                "SELECT 1 FROM datasets WHERE source_hash = ? LIMIT 1", [row[0]]
+            ).fetchone()
+            if not shared and row[0]:
+                self._source_path(row[0]).unlink(missing_ok=True)
+            return True
+
+    def _purge_rows(self, dataset):
+        """Hook for subclasses that keep their own per-dataset rows (runs inside the purge)."""
+
     def _dataset(self, dataset):
         row = self.db.execute("SELECT * FROM datasets WHERE id = ?", [dataset]).fetchone()
         if row is None:

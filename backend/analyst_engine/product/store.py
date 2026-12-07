@@ -60,6 +60,14 @@ class ProjectStore:
             os.replace(tmp, path)
         return project
 
+    def delete(self, project_id, owner):
+        path = self._path(project_id)
+        with self.lock:
+            if self.get(project_id, owner) is None:
+                return False
+            path.unlink(missing_ok=True)
+        return True
+
     def list(self, owner):
         with self.lock:
             items = [json.loads(p.read_text(encoding="utf-8")) for p in self.root.glob("p_*.json")]

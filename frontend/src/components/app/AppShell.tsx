@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useParams, usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3,
   ClipboardList,
@@ -14,18 +14,19 @@ import {
   MessageSquare,
   MoreHorizontal,
   Plus,
+  Search,
+  Trash2,
   type LucideIcon,
 } from "lucide-react";
 import { APP_NAME, USE_MOCK } from "@/config";
-import { api } from "@/lib/api";
+import { api, ApiError, type ProjectSummary } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { ProjectProvider, useProject } from "@/lib/project";
-import { IconButton } from "@/components/ui/Button";
-import { SearchPill } from "@/components/ui/Form";
+import { isBusy, ProjectProvider, useProject } from "@/lib/project";
+import { Button, IconButton } from "@/components/ui/Button";
 import { CountPill, StagePill } from "@/components/ui/Pill";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuthSession } from "@/components/auth/AuthBridges";
-import { ToastProvider } from "./Toast";
+import { ToastProvider, useToast } from "./Toast";
 import { Kbd } from "./parts";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean; count?: number; soon?: boolean };
@@ -296,12 +297,241 @@ function ShortcutsButton() {
             </dt>
             <dd>Close a panel or menu</dd>
             <dt>
+              <Kbd>/</Kbd>
+            </dt>
+            <dd>Search your projects</dd>
+            <dt>
               <Kbd>Tab</Kbd>
             </dt>
             <dd>Move between controls</dd>
           </dl>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Top-bar search: finds a project by name or file name and opens it. Press "/" to focus. */
+function ProjectSearch() {
+  const router = useRouter();
+  const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [projects, setProjects] = useState<ProjectSummary[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  function load() {
+    setOpen(true);
+    setFailed(false);
+    api
+      .listProjects()
+      .then((r) => setProjects(r.projects))
+      .catch(() => setFailed(true));
+  }
+
+  const q = query.trim().toLowerCase();
+  const matches = (projects ?? [])
+    .filter((p) => !q || p.name.toLowerCase().includes(q) || p.filename.toLowerCase().includes(q))
+    .slice(0, 6);
+  const show = open && (q !== "" || matches.length > 0 || failed);
+
+  function go(p: ProjectSummary) {
+    setOpen(false);
+    setQuery("");
+    inputRef.current?.blur();
+    router.push(`/app/p/${p.project_id}`);
+  }
+
+  function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setOpen(true);
+      if (matches.length) setActive((a) => (a + (e.key === "ArrowDown" ? 1 : matches.length - 1)) % matches.length);
+    } else if (e.key === "Enter" && matches[active]) {
+      e.preventDefault();
+      go(matches[active]);
+    }
+  }
+
+  return (
+    <div ref={ref} className="relative w-56 max-lg:hidden">
+      <label className="glass flex h-10 items-center gap-2 rounded-full px-4 text-ui text-fg-2">
+        <Search aria-hidden size={16} strokeWidth={1.5} />
+        <span className="sr-only">Search your projects</span>
+        <input
+          ref={inputRef}
+          type="search"
+          role="combobox"
+          aria-expanded={show}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={show && matches[active] ? `${listId}-${active}` : undefined}
+          placeholder="Search projects"
+          value={query}
+          onFocus={load}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setActive(0);
+            setOpen(true);
+          }}
+          onKeyDown={onKeyDown}
+          className="w-full min-w-0 bg-transparent text-fg placeholder:text-fg-3 focus-visible:outline-none"
+        />
+      </label>
+      {show && (
+        <div className="menu surface shadow-[0_0_0_1px_var(--line),0_20px_50px_-16px_rgba(0,0,0,0.35)] absolute top-[calc(100%+8px)] right-0 z-30 w-80 rounded-[18px] p-1.5">
+          {failed ? (
+            <p className="px-3 py-2.5 text-ui text-fg-2">Couldn&apos;t load your projects. Try again in a moment.</p>
+          ) : projects === null ? (
+            <p className="px-3 py-2.5 text-ui text-fg-2">Loading your projects…</p>
+          ) : matches.length === 0 ? (
+            <p className="px-3 py-2.5 text-ui text-fg-2">No projects match “{query.trim()}”.</p>
+          ) : (
+            <ul id={listId} role="listbox" aria-label="Projects">
+              {matches.map((p, i) => (
+                <li
+                  key={p.project_id}
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => go(p)}
+                  onPointerEnter={() => setActive(i)}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5",
+                    i === active && "bg-[color-mix(in_srgb,var(--text)_6%,transparent)]",
+                  )}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-ui font-medium text-fg">{p.name}</span>
+                    {p.filename && <span className="block truncate text-meta text-fg-2">{p.filename}</span>}
+                  </span>
+                  <StagePill stage={p.stage} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Project actions next to the project name. Today: delete the project for good. */
+function ProjectMenu({ id, name, busy }: { id: string; name: string; busy: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const ref = useDismiss(open, () => setOpen(false));
+  const dialog = useRef<HTMLDialogElement>(null);
+  const router = useRouter();
+  const toast = useToast();
+  const titleId = useId();
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (confirming && !d.open) d.showModal();
+    if (!confirming && d.open) d.close();
+  }, [confirming]);
+
+  function ask() {
+    setOpen(false);
+    setError(null);
+    setConfirming(true);
+  }
+
+  async function remove() {
+    setDeleting(true);
+    setError(null);
+    try {
+      await api.deleteProject(id);
+      setConfirming(false);
+      toast.show(`Deleted “${name}”.`);
+      router.push("/app");
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Couldn't delete the project. Please try again.");
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Project options"
+        title="Project options"
+        onClick={() => setOpen((o) => !o)}
+        className="relative inline-flex size-8 items-center justify-center rounded-full text-fg-2 transition-colors duration-[160ms] after:absolute after:-inset-1.5 after:content-[''] hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] hover:text-fg"
+      >
+        <MoreHorizontal aria-hidden size={18} strokeWidth={1.75} />
+      </button>
+      {open && (
+        <div role="menu" className="menu surface shadow-[0_0_0_1px_var(--line),0_20px_50px_-16px_rgba(0,0,0,0.35)] absolute top-[calc(100%+6px)] left-0 z-30 w-60 rounded-[18px] p-1.5">
+          <button
+            role="menuitem"
+            type="button"
+            disabled={busy}
+            onClick={ask}
+            title={busy ? "Wait until the current step finishes" : undefined}
+            className="flex h-10 w-full items-center gap-2.5 rounded-[12px] px-3 text-left text-ui text-fg hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] disabled:pointer-events-none disabled:opacity-45"
+          >
+            <Trash2 aria-hidden size={16} strokeWidth={1.75} />
+            Delete project&hellip;
+          </button>
+        </div>
+      )}
+      <dialog
+        ref={dialog}
+        aria-labelledby={titleId}
+        onCancel={(e) => {
+          if (deleting) e.preventDefault();
+          else setConfirming(false);
+        }}
+        onClose={() => setConfirming(false)}
+        className="surface m-auto w-[min(440px,calc(100vw-32px))] rounded-card p-6 text-fg shadow-[0_0_0_1px_var(--line),0_30px_80px_-20px_rgba(0,0,0,0.45)] backdrop:bg-black/40"
+      >
+        <h2 id={titleId} className="text-h3 font-semibold">
+          Delete &ldquo;{name}&rdquo;?
+        </h2>
+        <p className="mt-2 text-body text-fg-2">
+          This removes the uploaded file, every cleaned version, your answers and the insights from the
+          server. It can&rsquo;t be undone.
+        </p>
+        {error && (
+          <p role="alert" className="mt-3 text-ui text-fg">
+            {error}
+          </p>
+        )}
+        <div className="mt-6 flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" onClick={() => setConfirming(false)} disabled={deleting} autoFocus>
+            Keep project
+          </Button>
+          <Button onClick={() => void remove()} disabled={deleting} aria-busy={deleting}>
+            {deleting ? "Deleting…" : "Delete for good"}
+          </Button>
+        </div>
+      </dialog>
     </div>
   );
 }
@@ -319,11 +549,14 @@ function TopBar() {
           <div className="mt-2 flex min-w-0 items-center gap-2.5">
             <span className="truncate text-ui text-fg-2">{project.project?.name ?? " "}</span>
             {project.status && <StagePill stage={project.status.stage} />}
+            {project.project && (
+              <ProjectMenu id={project.id} name={project.project.name} busy={isBusy(project.status?.stage)} />
+            )}
           </div>
         )}
       </div>
       <div className="flex items-center gap-2">
-        <SearchPill placeholder="Search" className="w-56 max-lg:hidden" />
+        <ProjectSearch />
         <ShortcutsButton />
         <Link
           href="/app/new"

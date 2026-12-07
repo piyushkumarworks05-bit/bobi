@@ -28,7 +28,7 @@ export function Field({ label, hint, htmlFor, children }: { label: string; hint?
   );
 }
 
-/** Search pill (UI only in the app top bar). */
+/** Search pill (visual only; the app top bar uses its own project search). */
 export function SearchPill({ placeholder = "Search", className }: { placeholder?: string; className?: string }) {
   return (
     <label className={cn("glass flex h-10 items-center gap-2 rounded-full px-4 text-ui text-fg-2", className)}>

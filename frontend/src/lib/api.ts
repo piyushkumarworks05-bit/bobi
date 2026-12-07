@@ -172,6 +172,7 @@ function freshStore(stage: Stage = "needs_answers"): MockStore {
 }
 
 let store = freshStore();
+const deletedIds = new Set<string>();
 
 const MOCK = mockData as unknown as Record<string, unknown>;
 const pick = <T,>(key: string): T => clone(MOCK[key]) as T;
@@ -192,7 +193,7 @@ const mock = {
     await mockDelay();
     const list = pick<{ projects: ProjectSummary[] }>("GET /projects");
     const open = store.questions.questions.filter((q) => !q.answer).length;
-    list.projects = list.projects.map((p) => ({
+    list.projects = list.projects.filter((p) => !deletedIds.has(p.project_id)).map((p) => ({
       ...p,
       stage: store.stage,
       questions_open: store.stage === "needs_answers" ? open : 0,
@@ -204,6 +205,12 @@ const mock = {
     await mockDelay();
     store = freshStore("empty");
     return pick("POST /projects");
+  },
+
+  async deleteProject(id: string): Promise<{ deleted: boolean }> {
+    await mockDelay();
+    deletedIds.add(id);
+    return { deleted: true };
   },
 
   async uploadFile(_id: string, _file: File): Promise<{ file_id: string; status: Stage; error?: string }> {
@@ -319,6 +326,8 @@ export const api = USE_MOCK
       health: () => request<{ status: string }>("/health"),
       listProjects: () => request<{ projects: ProjectSummary[] }>("/projects"),
       createProject: (body: NewProject) => request<{ project_id: string }>("/projects", json(body)),
+      /** Deletes the project for good: its file, every version, answers, insights and Ask history. */
+      deleteProject: (id: string) => request<{ deleted: boolean }>(`/projects/${id}`, { method: "DELETE" }),
       uploadFile: (id: string, file: File) => {
         const form = new FormData();
         form.append("file", file);

@@ -28,6 +28,15 @@ class ReviewEngine(Engine):
                 note VARCHAR, proposal_id VARCHAR, reusable BOOLEAN, reused_from VARCHAR);
         """)
 
+    def _purge_rows(self, dataset):
+        super()._purge_rows(dataset)
+        self.db.execute(
+            "DELETE FROM finding_answers WHERE run_id IN "
+            "(SELECT id FROM finding_runs WHERE dataset_id = ?)",
+            [dataset],
+        )
+        self.db.execute("DELETE FROM finding_runs WHERE dataset_id = ?", [dataset])
+
     def _schema(self, table, config):
         return digest(
             {

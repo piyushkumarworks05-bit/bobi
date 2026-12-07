@@ -125,6 +125,10 @@ def register_product_routes(app: FastAPI, verifier):
         return await run_in_threadpool(
             service(request).create, who, body["name"], body.get("business_type", ""), body.get("goal", ""))
 
+    @app.delete(PREFIX + "/projects/{project_id}")
+    async def delete_project(request: Request, project_id: str):
+        return await call(request, service(request).delete, project_id)
+
     @app.post(PREFIX + "/projects/{project_id}/files")
     async def upload(project_id: str, request: Request):
         who = await run_in_threadpool(owner, request)

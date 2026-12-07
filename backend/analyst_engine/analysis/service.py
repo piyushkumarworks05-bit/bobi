@@ -81,6 +81,11 @@ class AnalysisEngine(ReviewEngine):
         )
         return value
 
+    def purge_project(self, project):
+        """Permanently delete an analysis project and every record filed under it."""
+        with self.lock:
+            self.db.execute("DELETE FROM analysis_records WHERE project_id = ?", [project])
+
     def _get(self, key, kind=None):
         row = self.db.execute(
             "SELECT kind,payload FROM analysis_records WHERE id=?", [key]

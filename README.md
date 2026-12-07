@@ -84,6 +84,7 @@ Never commit `backend/.env` or `frontend/.env.local`.
 | `NEXT_PUBLIC_API_BASE_URL` | Yes | Backend address, e.g. `http://localhost:8000`. |
 | `NEXT_PUBLIC_USE_MOCK` | Yes | `false` uses the real backend. Any other value uses the bundled sample data. |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | For sign-in | Clerk publishable key. If empty, the app runs in demo mode. |
+| `NEXT_PUBLIC_CONTACT_HREF` | Before launch | Where Contact, Talk to us, Privacy and Terms point, e.g. `mailto:you@yourdomain.com`. Defaults to a placeholder. |
 | `CLERK_SECRET_KEY` | For sign-in | Clerk secret key, used server-side only. |
 
 ## Before going live
@@ -113,5 +114,7 @@ The full step-by-step deployment (server, HTTPS, Vercel, Clerk, backups) is in [
 4. Answer the questions (you can undo an automatic fix on the Changes page before confirming).
 5. Confirm, then read the insights, open a finding's evidence and view the dashboard.
 6. With an AI key set, open Ask your data and try a starter question, for example "What is the total revenue by channel?". The reply shows a table, a chart when the answer is split into groups, and the rows behind it.
+
+`DELETE /api/v1/projects/{id}` deletes a project for good: its project file, the uploaded original (unless another project uses the same file), every version, answers and analysis records. Other users get 404.
 
 Ask uses `GET /api/v1/projects/{id}/chat/suggestions` (starter questions built from the file's columns) and `POST /api/v1/projects/{id}/chat` with `{"message": "..."}`. Both answer 409 until the project is ready.

@@ -76,6 +76,7 @@ Replace `example.com` with your own domain throughout.
    | `NEXT_PUBLIC_USE_MOCK` | `false` |
    | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` |
    | `CLERK_SECRET_KEY` | `sk_live_…` |
+   | `NEXT_PUBLIC_CONTACT_HREF` | `mailto:you@yourdomain.com` |
 
 3. Deploy. Then go to **Settings → Domains**, add `bobi.example.com`, and create the DNS record Vercel shows.
 
@@ -142,9 +143,10 @@ docker compose up -d
   - The first question confirms the project's starter metrics (total revenue, row count). That step is recorded in the project's audit log.
   - The AI never computes a number. The engine runs the query and checks the result. Groups with fewer than 5 rows are refused rather than guessed. If a check fails, the reply says so and gives no number.
   - Questions go through the same work gate as uploads and confirms.
-  - Each question sends the column names, a small profile and a few sample rows to your AI provider. Mention this in your Privacy page.
+  - Each question sends the column names, a small profile and a few sample rows to your AI provider. The Privacy page says so. Use a paid API plan: on some free plans the provider may use what it receives to improve its models.
 - `/styleguide` is public and kept out of search results. Remove the `frontend/src/app/styleguide` folder if you don't want it online.
-- Read the Privacy and Terms pages and make sure they fit your business before inviting users, because people upload real sales data.
+- **Deleting a project** (options button next to the project name) removes its file, every version, answers and analysis from the server at once. Copies stay in your backups until they rotate; the Privacy page says so.
+- The Privacy and Terms pages describe how the product really works, but they are drafts, not legal advice. Add your business name and governing law, set `NEXT_PUBLIC_CONTACT_HREF`, and have them reviewed before inviting users, because people upload real sales data.
 
 ## Test the stack before deploying (optional)
 
