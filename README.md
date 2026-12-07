@@ -2,6 +2,8 @@
 
 BOBI reads a sales file and asks plain questions about anything unclear. It then shows insights with evidence for every number.
 
+**Live demo:** [bobi-app.netlify.app](https://bobi-app.netlify.app). Choose "Continue with demo" to try it with sample data. The demo runs the frontend only, so uploads and AI answers need the full deploy described in [DEPLOY.md](DEPLOY.md). It is hosted on Netlify from `frontend/netlify.toml`.
+
 - `frontend/`: the Next.js app, covering the landing page, sign-in, projects, questions, insights, dashboard and changes.
 - `backend/`: the Python analysis engine (FastAPI). Its product API lives under `/api/v1`. See [backend/README.md](backend/README.md) for the engine itself.
 
