@@ -27,7 +27,7 @@ function action(p: ProjectSummary): { label: string; href: string } {
   return map[p.stage];
 }
 
-const dateFmt = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 function updated(iso: string) {
   const d = new Date(iso);
