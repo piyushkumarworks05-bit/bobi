@@ -1,6 +1,8 @@
 # Review First — data analysis engine
 
-**New: [guided local pilot and launch instructions](PILOT.md).**
+**New in 0.4.0 (hardened in 0.4.1): [accounts and per-user data](docs/ACCOUNTS.md), [quick start definitions](docs/QUICKSTART.md),
+[more file formats and configurable limits](docs/LIMITS.md), a second AI provider, and large speed-ups.
+See [CHANGES](docs/CHANGES.md).** [Guided local pilot and launch instructions](PILOT.md).
 
 **Implemented: modules 1–8 with tests, a local review/analysis UI, FastAPI API and CLI.**
 Module 4 remains deterministic detection and review. Module 5 adds Gemini/Fake provider planning,
@@ -67,7 +69,7 @@ Back up the **whole directory** with the server stopped. Do not put it in a publ
 
 ## Review flow
 
-1. Upload CSV, TSV, JSON, XLSX or XLSM. For CSV/Excel, explicitly select whether the first
+1. Upload CSV, TSV, JSON, JSONL/NDJSON, XLSX, XLSM, XLS or Parquet. For CSV/Excel, explicitly select whether the first
    selected record is a header. Leave it undecided to see a structural clarification and preview.
    Alternate encodings, delimiters, preamble rows and JSON record paths are configurable.
 2. Inspect each column, raw records, observed flags, interpretations and provisional arithmetic.
@@ -350,19 +352,21 @@ lacks exhaustive positive/negative annotations; no precision number is fabricate
 
 ## Boundaries and next work
 
-- This release is a **local single-user foundation**. The reviewer name is an audit label, not an
-  authenticated identity. There is no multi-tenant authorization, encryption/key management,
-  retention policy, tamper-proof audit service, malware scanning, or production deployment.
+- The default is a **local single-user foundation**. With `--require-login` it adds accounts and
+  per-user data directories (docs/ACCOUNTS.md), but the reviewer name typed into forms is still
+  an audit label, and there is no encryption at rest, retention policy, tamper-proof audit
+  service, malware scanning, or production deployment.
   Use one process per data directory. DuckDB provides file locking; thread access is serialized.
-- CSV/JSON/Excel parsing handles supported formats conservatively. Legacy binary `.xls` and
-  JSONL are not supported in this version. Convert to `.xlsx` or JSON respectively.
-  CSV delimiter detection is heuristic and disclosed; use an override if the source is uncertain.
+- CSV/JSON/JSONL/Excel/Parquet parsing handles supported formats conservatively; legacy `.xls`
+  gives stored values only (no formulas). CSV delimiter detection is heuristic and disclosed;
+  use an override if the source is uncertain.
 - XLSX/XLSM formulas are retained as formula text and flagged; they are never evaluated or
   replaced with possibly stale cached values. Macros do not execute. Merged cells are not filled
   down. Numeric cell display formats are disclosed rather than applied. Excel's stored numeric
   precision cannot be reconstructed if the workbook already rounded the source value.
-- Default caps: 25 MB uploaded bytes, 150 MB expanded workbook, 100,000 records per table,
-  500 columns and JSON nesting depth 40. Full snapshots and exact audit diffs prioritize traceability
+- Default caps: 100 MB uploaded bytes, 400 MB expanded workbook, 500,000 records and
+  4,000,000 cells per table, 1,000 columns and JSON nesting depth 40; all configurable
+  (docs/LIMITS.md). Full snapshots and exact audit diffs prioritize traceability
   over storage efficiency; representative workload/resource testing is still needed before production.
 - Module 4 detects and asks. It cannot confirm business semantics or guarantee that a scale cluster
   is a denomination error. The following detection limits are explicit in `docs/validation.md`.

@@ -18,6 +18,7 @@ import duckdb
 from .cleaning import preview_steps
 from .errors import Conflict, EngineError
 from .ingestion import ImportOptions, RawTable, ingest_bytes
+from .ingestion import require_rows as _require_rows
 from .profiling import metrics, profile
 
 
@@ -114,10 +115,18 @@ class Engine:
             + ")"
         )
         if table.rows:
-            self.db.executemany(
-                f"INSERT INTO {_quote(storage)} VALUES (" + ",".join("?" for _ in fields) + ")",
-                [[r[c] for c in fields] for r in table.rows],
+            # Bulk load: row-by-row executemany was ~100x slower on large files. dtype=object keeps
+            # every cell exactly as parsed (text or genuine null); nothing is coerced.
+            import pandas as pd
+
+            frame = pd.DataFrame(
+                [[r[c] for c in fields] for r in table.rows], columns=fields, dtype=object
             )
+            self.db.register("_bulk_rows", frame)
+            try:
+                self.db.execute(f"INSERT INTO {_quote(storage)} SELECT * FROM _bulk_rows")
+            finally:
+                self.db.unregister("_bulk_rows")
         metadata = asdict(table)
         del metadata["rows"]
         self.db.execute(
@@ -126,8 +135,18 @@ class Engine:
         )
         return version
 
-    def ingest(self, data: bytes, filename: str, options: ImportOptions | None = None):
+    def ingest(
+        self,
+        data: bytes,
+        filename: str,
+        options: ImportOptions | None = None,
+        require_rows: bool = False,
+    ):
+        if require_rows and not data.replace(b"\xef\xbb\xbf", b"").strip():
+            _require_rows(None)  # nothing but whitespace: same plain refusal
         bundle = ingest_bytes(data, filename, options)
+        if require_rows:
+            _require_rows(bundle)
         with self.lock:
             self._save_original(data, bundle.sha256)
             ids = []

@@ -1266,11 +1266,83 @@
   "note": "Sample of the rows behind: channel 'Paid Search' explains 90% of the Aug 2026 change (first 50 shown)"
  },
  "POST /projects/{id}/chat": {
-  "text": "Chat with your data is coming in the next update. For now, see Insights and Dashboard; every number there is computed from your verified data.",
-  "table": null,
-  "chart": null,
-  "label": null,
-  "evidence_url": null
+  "text": "Organic: 6,84,210.\n\nHow I read your question: Total revenue, split by channel.",
+  "table": {
+   "columns": [
+    "channel",
+    "Total revenue"
+   ],
+   "rows": [
+    [
+     "Organic",
+     "6,84,210"
+    ],
+    [
+     "Email",
+     "4,12,880"
+    ],
+    [
+     "Paid social",
+     "2,95,400"
+    ],
+    [
+     "Referral",
+     "1,08,330"
+    ]
+   ]
+  },
+  "chart": {
+   "id": "ask_demo",
+   "title": "Total revenue by channel",
+   "type": "bar",
+   "x": [
+    "Organic",
+    "Email",
+    "Paid social",
+    "Referral"
+   ],
+   "series": [
+    {
+     "name": "Total revenue",
+     "values": [
+      684210,
+      412880,
+      295400,
+      108330
+     ],
+     "labels": [
+      "6,84,210",
+      "4,12,880",
+      "2,95,400",
+      "1,08,330"
+     ]
+    }
+   ],
+   "y_ticks": [
+    {
+     "value": 0,
+     "label": "0"
+    },
+    {
+     "value": 200000,
+     "label": "2,00,000"
+    },
+    {
+     "value": 400000,
+     "label": "4,00,000"
+    },
+    {
+     "value": 600000,
+     "label": "6,00,000"
+    },
+    {
+     "value": 800000,
+     "label": "8,00,000"
+    }
+   ]
+  },
+  "label": "fact",
+  "evidence_url": "/api/v1/projects/p_demo/evidence/ask_demo"
  },
  "GET /projects": {
   "projects": [
@@ -1307,5 +1379,13 @@
    "Received data.xlsx"
   ],
   "error": "I couldn't read this file: the workbook appears to be damaged."
+ },
+ "GET /projects/{id}/chat/suggestions": {
+  "suggestions": [
+   "What is the total revenue?",
+   "What is the total revenue by channel?",
+   "What is the total revenue by city?",
+   "How did total revenue change by month?"
+  ]
  }
 }

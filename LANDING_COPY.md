@@ -233,7 +233,7 @@ H2: **Everything between "here's my export" and "here's what to do".**
 - **"What drove it" breakdowns**: split a change into number of orders vs order value, and by
   segment.
 - **Dashboards**: revenue, orders and the segments that matter, built automatically.
-- **Ask your data** `Coming soon`: questions in plain English, with checked answers.
+- **Ask your data**: questions in plain English, with checked answers.
 - **Reports & slides** `Coming soon`: share the findings in one click.
 - **Forecasts** `Coming soon`: always shown as a range, never a single magic number.
 

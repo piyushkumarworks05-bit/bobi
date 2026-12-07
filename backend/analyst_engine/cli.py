@@ -8,13 +8,59 @@ from .ingestion import ImportOptions
 from .review import ReviewEngine as Engine
 
 
+def _accounts(args):
+    import getpass
+    import os
+
+    from .accounts import AccountStore
+
+    store = AccountStore(args.data_dir)
+    try:
+        if args.command == "list-users":
+            print(json.dumps(store.list_users(), indent=2))
+        elif args.command == "delete-user":
+            store.delete_user(args.username, purge=args.purge)
+            print("Deleted account" + (" and its data." if args.purge else "; its data was kept."))
+        else:
+            password = os.getenv("ANALYST_NEW_PASSWORD") or getpass.getpass("Password: ")
+            if args.command == "create-user":
+                print(json.dumps(store.create_user(args.username, password), indent=2))
+            else:
+                store.set_password(args.username, password)
+                print("Password updated; existing sessions ended.")
+    except EngineError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
+    finally:
+        store.close()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Review-first analyst engine, modules 1–3")
     parser.add_argument("--data-dir", default="data", help="Persistent local data directory")
     sub = parser.add_subparsers(dest="command", required=True)
     serve = sub.add_parser("serve", help="Start the local review UI and API")
     serve.add_argument("--port", type=int, default=8000)
-    serve.add_argument("--host", choices=["127.0.0.1", "localhost", "::1"], default="127.0.0.1")
+    serve.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Loopback only unless --require-login is set (then any interface; use HTTPS in front)",
+    )
+    serve.add_argument(
+        "--require-login",
+        action="store_true",
+        help="Require an account; each user gets a private data directory under users/",
+    )
+    for name, helptext in (
+        ("create-user", "Create an account (password from ANALYST_NEW_PASSWORD or a prompt)"),
+        ("set-password", "Replace an account's password and end its sessions"),
+        ("delete-user", "Delete an account; add --purge to erase its data"),
+    ):
+        p = sub.add_parser(name, help=helptext)
+        p.add_argument("username")
+        if name == "delete-user":
+            p.add_argument("--purge", action="store_true")
+    sub.add_parser("list-users", help="List accounts")
     serve.add_argument("--strictPort", action="store_true", help=argparse.SUPPRESS)
     imp = sub.add_parser("ingest")
     imp.add_argument("path")
@@ -46,11 +92,26 @@ def main(argv=None):
     p.add_argument("--reason", required=True)
     p.add_argument("--confirm", action="store_true")
     args = parser.parse_args(argv)
+    if args.command in ("create-user", "set-password", "delete-user", "list-users"):
+        return _accounts(args)
     if args.command == "serve":
         import uvicorn
         from .api import create_app
 
-        uvicorn.run(create_app(args.data_dir), host=args.host, port=args.port)
+        loopback = args.host in ("127.0.0.1", "localhost", "::1")
+        if not loopback and not args.require_login:
+            parser.error("--host other than loopback requires --require-login")
+        if not loopback:
+            print(
+                "WARNING: serving beyond this machine. Put an HTTPS reverse proxy in front, "
+                "set ANALYST_ALLOWED_HOSTS and ANALYST_COOKIE_SECURE=1.",
+                file=sys.stderr,
+            )
+        uvicorn.run(
+            create_app(args.data_dir, require_login=args.require_login or None),
+            host=args.host,
+            port=args.port,
+        )
         return
     engine = Engine(args.data_dir)
     try:

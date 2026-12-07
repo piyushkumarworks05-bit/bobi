@@ -43,7 +43,7 @@ file is never edited; every change is versioned and logged.
 - The frontend never computes, rounds or reformats business numbers; it shows API strings as-is.
   Only chart arrays are raw numbers, used for plotting.
 - Plain language only; never show internal ids.
-- Ask your data, Reports & slides, Forecasts: coming soon.
+- Ask your data is live (needs an AI key on the server). Reports & slides, Forecasts: coming soon.
 - Backend does not check users yet (Phase 5). Do not invite real customers before then.
 
 ## Brand Commitments

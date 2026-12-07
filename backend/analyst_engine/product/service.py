@@ -10,15 +10,12 @@ import threading
 from ..checks import CheckConfig
 from ..errors import ClarificationRequired, EngineError
 from ..ingestion import ImportOptions
+from . import ask
 from . import formatting as fmt
 from . import insights as insight_engine
 from . import questions as qb
 
 NOT_READY = "Your analysis isn't ready yet. Answer the open questions and confirm first."
-CHAT_REPLY = (
-    "Chat with your data is coming in the next update. For now, see Insights and Dashboard; "
-    "every number there is computed from your verified data."
-)
 STEP_LIMIT = 50
 
 
@@ -84,11 +81,11 @@ class ProductService:
 
     def _ingest(self, data, filename):
         try:
-            return self.engine.ingest(data, filename, ImportOptions())
+            return self.engine.ingest(data, filename, ImportOptions(), require_rows=True)
         except ClarificationRequired as exc:
             # A first row of column names is the normal case; anything else needs the user.
             if exc.details.get("question") == "header":
-                return self.engine.ingest(data, filename, ImportOptions(header=True))
+                return self.engine.ingest(data, filename, ImportOptions(header=True), require_rows=True)
             raise
 
     def upload(self, project_id, owner, data, filename):
@@ -109,7 +106,7 @@ class ProductService:
                 self._say(p, "checking", 35, "Checking spacing, labels, duplicates, blanks, units and dates")
                 self._prepare(p)
             except EngineError as exc:
-                p["error"] = f"I couldn't read this file: {_sentence(str(exc))}"
+                p["error"] = f"I couldn't read this file: {_reason(exc)}"
                 self._say(p, "failed", 5, p["error"], log=False)
                 return {"file_id": p.get("dataset_id") or "", "status": "failed", "error": p["error"]}
             n = len(p["questions"])
@@ -281,9 +278,43 @@ class ProductService:
             raise ApiFailure(404, "There is no evidence with that name.")
         return p["evidence"][item]
 
-    def chat(self, project_id, owner, message):
-        self._get(project_id, owner)
-        return {"text": CHAT_REPLY, "table": None, "chart": None, "label": None, "evidence_url": None}
+    # ------------------------------------------------------------------ ask
+
+    def suggestions(self, project_id, owner):
+        with project_lock(project_id):
+            p = self._ready(project_id, owner)
+            fresh = "ask_suggestions" not in p
+            found = ask.suggestions(self.engine, p)
+            if fresh:
+                self.store.save(p)
+            return {"suggestions": found}
+
+    def chat(self, project_id, owner, message, providers):
+        """Answer one question through the engine's checked question path (see ask.py)."""
+        with project_lock(project_id):
+            p = self._ready(project_id, owner)
+            try:
+                provider = providers()
+            except EngineError as exc:
+                return ask.failure(exc)
+            if getattr(provider, "key", "set") in (None, ""):
+                return ask.reply(ask.ASK_OFF)
+            actor = owner_actor(owner)
+            try:
+                project = ask.link(self.engine, p, actor)
+            except EngineError as exc:
+                self.store.save(p)
+                raise ApiFailure(422, f"{ask.SET_UP_FAILED}: {_sentence(str(exc))}") from exc
+            self.store.save(p)
+            try:
+                record = self.engine.ask(project, message, actor, provider)
+                if record["status"] == "awaiting_plan_approval":
+                    record = self.engine.execute(record["id"], actor, True, providers())
+            except EngineError as exc:
+                return ask.failure(exc)
+            result = ask.answer(self.engine, p, record)
+            self.store.save(p)
+            return result
 
 
 def owner_actor(owner):
@@ -296,6 +327,17 @@ def _change(c):
 
 def _chunks(steps):
     return [steps[i : i + STEP_LIMIT] for i in range(0, len(steps), STEP_LIMIT)]
+
+
+SIZE_LIMITS = ("Cell limit exceeded", "Row limit exceeded", "Column limit exceeded")
+TOO_BIG = ("it has more rows or columns than I can analyse at once. "
+           "Upload a smaller file, or remove columns you don't need.")
+
+
+def _reason(exc):
+    """The engine's limit messages are written for whoever runs the server; say it plainly."""
+    text = str(exc).strip()
+    return TOO_BIG if text.startswith(SIZE_LIMITS) else _sentence(text)
 
 
 def _sentence(text):

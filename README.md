@@ -72,8 +72,10 @@ Never commit `backend/.env` or `frontend/.env.local`.
 | `ANALYST_AUTH_ISSUER` | Yes, for sign-in | The Clerk issuer URL. When set, every `/api/v1` call (except `health`) needs a valid `Authorization: Bearer` token, and users only see their own projects. When empty, the API runs as a single local user. |
 | `ANALYST_AUTH_JWKS_URL` | No | Overrides the signing-key URL. Defaults to `<issuer>/.well-known/jwks.json`. |
 | `ANALYST_DATA_DIR` | No | Where projects and data are stored (pilot launcher only). Defaults to `data`. |
-| `GEMINI_API_KEY` | No | Only the engine's live-question features use it. The product flow does not need it. |
+| `ANALYST_PROVIDER` | No | AI provider for Ask your data: `gemini` (default) or `openai`. |
+| `GEMINI_API_KEY` | For Ask | Turns on Ask your data with Gemini. Without a key, Ask replies that it isn't switched on; uploads, questions, insights and the dashboard don't need it. |
 | `GEMINI_MODEL` | No | Overrides the default Gemini model. |
+| `OPENAI_API_KEY` | For Ask | Turns on Ask your data when `ANALYST_PROVIDER=openai`. `OPENAI_MODEL` and `OPENAI_BASE_URL` (any OpenAI-compatible host) are optional. |
 
 ### Frontend (`frontend/.env.local`)
 
@@ -110,3 +112,6 @@ The full step-by-step deployment (server, HTTPS, Vercel, Clerk, backups) is in [
 3. Upload `backend/tests/fixtures/ecommerce_orders_messy.csv`.
 4. Answer the questions (you can undo an automatic fix on the Changes page before confirming).
 5. Confirm, then read the insights, open a finding's evidence and view the dashboard.
+6. With an AI key set, open Ask your data and try a starter question, for example "What is the total revenue by channel?". The reply shows a table, a chart when the answer is split into groups, and the rows behind it.
+
+Ask uses `GET /api/v1/projects/{id}/chat/suggestions` (starter questions built from the file's columns) and `POST /api/v1/projects/{id}/chat` with `{"message": "..."}`. Both answer 409 until the project is ready.

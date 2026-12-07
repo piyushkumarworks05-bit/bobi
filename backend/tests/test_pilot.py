@@ -62,3 +62,13 @@ def test_history_is_project_scoped_and_reopening_preserves_audit(tmp_path):
         assert c.get("/api/analysis/projects/missing/questions").status_code == 422
         reopened = c.get("/api/analysis/questions/" + q["id"]).json()
         assert reopened["status"] == "needs_definition" and len(reopened["provider_requests"]) == 1
+
+
+def test_readiness_reports_the_selected_provider(tmp_path, monkeypatch):
+    monkeypatch.setenv("ANALYST_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-private-sentinel")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with TestClient(create_app(tmp_path / "state")) as c:
+        r = c.get("/api/pilot/readiness").json()
+        assert r["provider"] == "openai-compatible" and r["key_configured"] is True
+        assert "test-private-sentinel" not in str(r)

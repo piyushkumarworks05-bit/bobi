@@ -1,16 +1,34 @@
 """/api/v1: the product API the BOBI frontend calls. Errors are always {"error": "..."}."""
 
 import json
+import os
 
 from fastapi import FastAPI, Request, UploadFile
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
+from ..analysis.providers import default_provider
+from ..gate import Busy
 from ..ingestion import Limits
 from .auth import LOCAL_OWNER, Unauthorized
 from .service import ApiFailure, ProductService
 
 PREFIX = "/api/v1"
+
+# BOBI's upload cap. The engine's own default is 100 MB; BOBI keeps 25 MB (Caddy enforces
+# 26 MB in front). ANALYST_MAX_BYTES overrides both this and the engine's import check.
+DEFAULT_MAX_BYTES = 25_000_000
+
+
+def upload_limit() -> int:
+    if os.getenv("ANALYST_MAX_BYTES", "").strip():
+        return Limits.from_env().max_bytes
+    return DEFAULT_MAX_BYTES
+
+
+def _megabytes(n: int) -> str:
+    mb = n / 1_000_000
+    return f"{mb:g}" if mb >= 1 else f"{mb:.2g}"
 
 
 async def _body(request, fields):
@@ -67,6 +85,25 @@ def register_product_routes(app: FastAPI, verifier):
     async def unauthorized(request, exc):
         return JSONResponse({"error": str(exc)}, status_code=401, headers={"WWW-Authenticate": "Bearer"})
 
+    @app.exception_handler(Busy)
+    async def busy(request, exc):
+        return JSONResponse({"error": str(exc)}, status_code=429,
+                            headers={"Retry-After": str(exc.retry_after)})
+
+    async def heavy(request, who, fn, *args):
+        """Run CPU- and memory-heavy engine work through the engine's admission gate.
+
+        The gate limits how many imports and analyses run at once, queues the rest briefly,
+        and caps each signed-in user at a few running jobs; when full it answers 429.
+        """
+        gate = request.app.state.gate
+
+        def run():
+            with gate.slot(who):
+                return fn(*args)
+
+        return await run_in_threadpool(run)
+
     async def call(request, fn, *args):
         """Run fn(*args, owner) off the event loop: the engine and the token check both block."""
         who = await run_in_threadpool(owner, request)
@@ -98,17 +135,17 @@ def register_product_routes(app: FastAPI, verifier):
         file = form.get("file")
         if not isinstance(file, UploadFile) and not hasattr(file, "read"):
             raise ApiFailure(422, "Choose a file to upload.")
-        limit = Limits().max_bytes
+        limit = upload_limit()
         try:
             data = await file.read(limit + 1)
         finally:
             await file.close()
         if len(data) > limit:
-            raise ApiFailure(413, "This file is larger than 25 MB. Upload a smaller file.")
+            raise ApiFailure(413, f"This file is larger than {_megabytes(limit)} MB. Upload a smaller file.")
         if not data:
             raise ApiFailure(422, "This file is empty.")
         name = (getattr(file, "filename", None) or "upload").replace("\\", "/").rsplit("/", 1)[-1][:200]
-        return await run_in_threadpool(service(request).upload, project_id, who, data, name)
+        return await heavy(request, who, service(request).upload, project_id, who, data, name)
 
     @app.get(PREFIX + "/projects/{project_id}/status")
     async def status(project_id: str, request: Request):
@@ -127,7 +164,8 @@ def register_product_routes(app: FastAPI, verifier):
 
     @app.post(PREFIX + "/projects/{project_id}/confirm")
     async def confirm(project_id: str, request: Request):
-        return await call(request, service(request).confirm, project_id)
+        who = await run_in_threadpool(owner, request)
+        return await heavy(request, who, service(request).confirm, project_id, who)
 
     @app.get(PREFIX + "/projects/{project_id}/changes")
     async def changes(project_id: str, request: Request):
@@ -136,7 +174,7 @@ def register_product_routes(app: FastAPI, verifier):
     @app.post(PREFIX + "/projects/{project_id}/changes/{change_id}/undo")
     async def undo(project_id: str, change_id: str, request: Request):
         who = await run_in_threadpool(owner, request)
-        return await run_in_threadpool(service(request).undo, project_id, who, change_id)
+        return await heavy(request, who, service(request).undo, project_id, who, change_id)
 
     @app.get(PREFIX + "/projects/{project_id}/insights")
     async def insights(project_id: str, request: Request):
@@ -151,8 +189,18 @@ def register_product_routes(app: FastAPI, verifier):
         who = await run_in_threadpool(owner, request)
         return await run_in_threadpool(service(request).evidence, project_id, who, item)
 
+    def providers(request):
+        """The AI provider for one question; tests swap in a scripted one."""
+        return getattr(request.app.state, "analysis_provider_factory", None) or default_provider
+
+    @app.get(PREFIX + "/projects/{project_id}/chat/suggestions")
+    async def chat_suggestions(project_id: str, request: Request):
+        who = await run_in_threadpool(owner, request)
+        return await heavy(request, who, service(request).suggestions, project_id, who)
+
     @app.post(PREFIX + "/projects/{project_id}/chat")
     async def chat(project_id: str, request: Request):
         who = await run_in_threadpool(owner, request)
         body = await _body(request, {"message": ("text", True)})
-        return await run_in_threadpool(service(request).chat, project_id, who, body["message"])
+        return await heavy(request, who, service(request).chat, project_id, who, body["message"],
+                           providers(request))

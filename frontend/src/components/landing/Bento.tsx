@@ -165,7 +165,6 @@ export function Bento() {
           icon={<MessagesSquare {...ic} />}
           title="Ask your data"
           body="Type a question in plain words and get an answer traced to its rows."
-          soon
         />
         <Tile
           i={6}

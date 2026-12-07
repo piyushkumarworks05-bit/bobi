@@ -44,7 +44,7 @@ function useNav() {
     { href: `${p}/questions`, label: "Questions", icon: ClipboardList, count: open },
     { href: `${p}/insights`, label: "Insights", icon: Lightbulb },
     { href: `${p}/dashboard`, label: "Dashboard", icon: BarChart3 },
-    { href: `${p}/ask`, label: "Ask your data", icon: MessageSquare, soon: true },
+    { href: `${p}/ask`, label: "Ask your data", icon: MessageSquare },
     { href: `${p}/changes`, label: "Changes", icon: History },
   ];
   return { base, projectItems };

@@ -5,7 +5,14 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANALYST_PROVIDER: ${ANALYST_PROVIDER:-gemini}
       ANALYST_DATA_DIR: /data
+      # Set to 1 for accounts and per-user data (see docs/ACCOUNTS.md). Create users with:
+      #   docker compose exec analyst analyst-engine --data-dir /data create-user NAME
+      ANALYST_REQUIRE_LOGIN: ${ANALYST_REQUIRE_LOGIN:-0}
+      # Sized for mem_limit 2g (about 1.1 GB measured at 2.4 M cells). See docs/LIMITS.md.
+      ANALYST_MAX_CELLS: ${ANALYST_MAX_CELLS:-2000000}
     volumes:
       - analyst_data:/data
     read_only: true
@@ -19,7 +26,7 @@ services:
     mem_limit: 2g
     stop_grace_period: 30s
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/pilot/readiness', timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/auth/status', timeout=3)"]
       interval: 30s
       timeout: 5s
       retries: 3

@@ -1,14 +1,21 @@
 """Local review and verified analysis API; no authentication or public deployment."""
 
+import contextvars
+import hashlib
+import os
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .accounts import SESSION_SECONDS, AccountStore
+from .gate import Busy, HeavyGate, is_heavy
 from .errors import ClarificationRequired, Conflict, EngineError
 from .ingestion import ImportOptions, Limits
 from .analysis import AnalysisEngine as Engine
@@ -67,35 +74,137 @@ class FindingAnswerInput(StrictModel):
     reusable: StrictBool = True
 
 
-def create_app(directory="data", verifier=None):
+SESSION_COOKIE = "analyst_session"
+_current_user = contextvars.ContextVar("analyst_current_user", default=None)
+
+
+class LoginInput(StrictModel):
+    username: str = Field(max_length=100)
+    password: str = Field(max_length=200)
+
+
+def _open_engine(path):
+    """Open an engine and restore its saved analysis settings."""
+    engine = Engine(path)
+    saved = engine.db.execute(
+        "SELECT payload FROM analysis_records WHERE id=? AND kind=?",
+        ["pilot-settings", "settings"],
+    ).fetchone()
+    if saved:
+        import json
+        from .analysis.contracts import AnalysisConfig
+
+        engine.analysis_config = AnalysisConfig.model_validate(json.loads(saved[0])["config"])
+    return engine
+
+
+class EngineRouter:
+    """Stands in for ``app.state.engine`` in login mode: each call goes to the signed-in user's
+    own engine, so every route keeps working unchanged and no route can reach another user's data.
+    """
+
+    def __init__(self, accounts):
+        object.__setattr__(self, "_accounts", accounts)
+        object.__setattr__(self, "_engines", {})
+        object.__setattr__(self, "_guard", threading.Lock())
+
+    def _engine(self):
+        user = _current_user.get()
+        if user is None:
+            raise EngineError("Sign in required.")
+        with self._guard:
+            if user["id"] not in self._engines:
+                self._engines[user["id"]] = _open_engine(self._accounts.data_dir(user["id"]))
+            return self._engines[user["id"]]
+
+    def __getattr__(self, name):
+        return getattr(self._engine(), name)
+
+    def __setattr__(self, name, value):
+        setattr(self._engine(), name, value)
+
+    def close(self):
+        with self._guard:
+            for engine in self._engines.values():
+                engine.close()
+            self._engines.clear()
+
+
+def create_app(directory="data", require_login=None, verifier=None):
     """`verifier` checks /api/v1 session tokens; by default it is read from ANALYST_AUTH_ISSUER."""
     verifier = verifier if verifier is not None else verifier_from_env()
     origins = configured_origins()
+    if require_login is None:
+        require_login = os.getenv("ANALYST_REQUIRE_LOGIN", "").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+        )
 
     @asynccontextmanager
     async def lifespan(app):
-        app.state.engine = Engine(directory)
+        if require_login:
+            app.state.accounts = AccountStore(directory)
+            app.state.engine = EngineRouter(app.state.accounts)
+        else:
+            app.state.accounts = None
+            app.state.engine = _open_engine(directory)
         app.state.projects = ProjectStore(directory)
-        saved = app.state.engine.db.execute(
-            "SELECT payload FROM analysis_records WHERE id=? AND kind=?",
-            ["pilot-settings", "settings"],
-        ).fetchone()
-        if saved:
-            import json
-            from .analysis.contracts import AnalysisConfig
-
-            app.state.engine.analysis_config = AnalysisConfig.model_validate(
-                json.loads(saved[0])["config"]
-            )
         yield
         app.state.engine.close()
+        if app.state.accounts:
+            app.state.accounts.close()
 
     app = FastAPI(
         title="Review-first analyst · Modules 1–8", lifespan=lifespan, docs_url=None, redoc_url=None
     )
-    app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", "[::1]"]
-    )
+    hosts = ["localhost", "127.0.0.1", "testserver", "[::1]"]
+    hosts += [h.strip() for h in os.getenv("ANALYST_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+
+    def _secure_cookie(request):
+        return os.getenv("ANALYST_COOKIE_SECURE", "") == "1" or request.url.scheme == "https"
+
+    gate = HeavyGate()
+    app.state.gate = gate
+
+    @app.middleware("http")
+    async def heavy_gate(request: Request, call_next):
+        if not is_heavy(request.method, request.url.path):
+            return await call_next(request)
+        who = request.cookies.get(SESSION_COOKIE) or (request.client.host if request.client else "")
+        who = hashlib.sha256(who.encode()).hexdigest()[:16]
+        manager = gate.slot(who)
+        try:
+            await run_in_threadpool(manager.__enter__)
+        except Busy as exc:
+            return JSONResponse(
+                {"error": str(exc), "busy": True},
+                status_code=429,
+                headers={"Retry-After": str(exc.retry_after)},
+            )
+        try:
+            return await call_next(request)
+        finally:
+            manager.__exit__(None, None, None)
+
+    if require_login:
+
+        @app.middleware("http")
+        async def require_session(request: Request, call_next):
+            path = request.url.path
+            if path == "/" or path.endswith(".js") or path.startswith("/api/auth/"):
+                return await call_next(request)
+            user = request.app.state.accounts.resolve(request.cookies.get(SESSION_COOKIE))
+            if user is None:
+                return JSONResponse(
+                    {"error": "Sign in required.", "login_required": True}, status_code=401
+                )
+            marker = _current_user.set(user)
+            try:
+                return await call_next(request)
+            finally:
+                _current_user.reset(marker)
 
     @app.middleware("http")
     async def local_mutations(request: Request, call_next):
@@ -159,13 +268,20 @@ def create_app(directory="data", verifier=None):
             parsed = ParseOptions.model_validate_json(options)
         except ValueError as exc:
             raise EngineError("Invalid import options.", details={"validation": str(exc)}) from exc
-        limit = Limits().max_bytes
+        limit = Limits.from_env().max_bytes
         data = await file.read(limit + 1)
         if len(data) > limit:
-            raise EngineError("File exceeds the 25 MB upload limit.")
+            raise EngineError(
+                f"File exceeds the {limit // 1_000_000} MB upload limit "
+                "(raise it with ANALYST_MAX_BYTES)."
+            )
         try:
-            return request.app.state.engine.ingest(
-                data, file.filename or "upload", ImportOptions(**parsed.model_dump())
+            return await run_in_threadpool(
+                request.app.state.engine.ingest,
+                data,
+                file.filename or "upload",
+                ImportOptions(**parsed.model_dump()),
+                True,  # require_rows: refuse files with no data rows
             )
         finally:
             await file.close()
@@ -264,6 +380,66 @@ def create_app(directory="data", verifier=None):
             body.note,
             body.reusable,
         )
+
+    @app.get("/auth.js")
+    def auth_script():
+        return FileResponse(
+            Path(__file__).parent / "static" / "auth.js", media_type="text/javascript"
+        )
+
+    @app.get("/api/auth/status")
+    def auth_status(request: Request):
+        accounts = request.app.state.accounts
+        user = accounts.resolve(request.cookies.get(SESSION_COOKIE)) if accounts else None
+        return {
+            "login_required": accounts is not None,
+            "user": user,
+            "signup_open": accounts is not None and os.getenv("ANALYST_ALLOW_SIGNUP", "") == "1",
+        }
+
+    def _start_session(request, token, user):
+        response = JSONResponse({"ok": True, "user": user})
+        response.set_cookie(
+            SESSION_COOKIE,
+            token,
+            max_age=SESSION_SECONDS,
+            httponly=True,
+            samesite="strict",
+            secure=_secure_cookie(request),
+            path="/",
+        )
+        return response
+
+    @app.post("/api/auth/login")
+    def auth_login(body: LoginInput, request: Request):
+        accounts = request.app.state.accounts
+        if accounts is None:
+            raise EngineError("Login is not enabled on this server.")
+        client = request.client.host if request.client else ""
+        token, user = accounts.login(body.username, body.password, client)
+        return _start_session(request, token, user)
+
+    @app.post("/api/auth/register")
+    def auth_register(body: LoginInput, request: Request):
+        accounts = request.app.state.accounts
+        if accounts is None or os.getenv("ANALYST_ALLOW_SIGNUP", "") != "1":
+            return JSONResponse(
+                {"error": "Self-service sign-up is off. Ask the operator to create your account."},
+                status_code=403,
+            )
+        accounts.create_user(body.username, body.password)
+        client = request.client.host if request.client else ""
+        token, user = accounts.login(body.username, body.password, client)
+        return _start_session(request, token, user)
+
+    @app.post("/api/auth/logout")
+    def auth_logout(request: Request):
+        accounts = request.app.state.accounts
+        if accounts is not None:
+            accounts.logout(request.cookies.get(SESSION_COOKIE))
+        response = JSONResponse({"ok": True})
+        response.delete_cookie(SESSION_COOKIE, path="/")
+        return response
 
     register_analysis_routes(app)
     register_investigation_routes(app)

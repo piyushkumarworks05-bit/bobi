@@ -6,7 +6,7 @@ from ..errors import EngineError, Conflict
 from ..store import _json, _now
 from .service import AnalysisEngine as BaseEngine, digest, actor_name, parse, SYSTEM
 from .contracts import Contract, Plan, Explanation
-from .providers import GeminiProvider
+from .providers import default_provider
 from .broad_contracts import BroadPlan, BroadDefinition
 from . import broad_compute as compute
 from .sandbox import execute_sql
@@ -362,7 +362,7 @@ class AnalysisEngine(BaseEngine):
             )
             if signature != r["signature"] or approvals:
                 raise Conflict("Data or definitions changed; ask again.")
-            provider = provider or GeminiProvider()
+            provider = provider or default_provider()
             plan = BroadPlan.model_validate(r["plan"])
             spec = plan.broad_spec
             r.update(result=[], claims=[], verification=[], chart=None, cache_used=False)

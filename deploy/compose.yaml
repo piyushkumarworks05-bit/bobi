@@ -12,7 +12,19 @@ services:
       ANALYST_AUTH_ISSUER: ${ANALYST_AUTH_ISSUER:?Set ANALYST_AUTH_ISSUER in deploy/.env}
       ANALYST_CORS_ORIGINS: ${ANALYST_CORS_ORIGINS:?Set ANALYST_CORS_ORIGINS in deploy/.env}
       ANALYST_AUTH_JWKS_URL: ${ANALYST_AUTH_JWKS_URL:-}
+      # Ask your data. With no key the Ask page says it isn't switched on; everything else works.
+      ANALYST_PROVIDER: ${ANALYST_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      # Import limits. 25 MB matches Caddy's 26 MB body cap and the app's check before upload;
+      # 2 M cells fits mem_limit 2g (about 1.1 GB measured at 2.4 M). See backend/docs/LIMITS.md.
+      ANALYST_MAX_BYTES: ${ANALYST_MAX_BYTES:-25000000}
+      ANALYST_MAX_ROWS: ${ANALYST_MAX_ROWS:-100000}
+      ANALYST_MAX_COLUMNS: ${ANALYST_MAX_COLUMNS:-500}
+      ANALYST_MAX_CELLS: ${ANALYST_MAX_CELLS:-2000000}
+      # The engine's own cookie login must stay off: BOBI signs people in with Clerk on /api/v1.
+      ANALYST_REQUIRE_LOGIN: "0"
     # Not published to the host: only Caddy can reach it.
     expose:
       - "8000"

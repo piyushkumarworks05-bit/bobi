@@ -1,5 +1,6 @@
 """Deterministic observations, never business definitions or automatic correction."""
 
+import functools
 from collections import Counter, defaultdict
 from datetime import datetime
 import re
@@ -10,8 +11,16 @@ from .numbers import NUMBER, exact_sum, number, render
 
 
 def _date_formats(value):
+    return list(_date_formats_cached(value))
+
+
+@functools.lru_cache(maxsize=65536)
+def _date_formats_cached(value):
     formats = []
     for fmt in ("%d/%m/%Y", "%m/%d/%Y", "%Y-%m-%d"):
+        # Each pattern contains a literal separator; skip the slow parse when it cannot match.
+        if ("/" if "/" in fmt else "-") not in value:
+            continue
         try:
             datetime.strptime(value, fmt)
             formats.append(fmt)
@@ -23,7 +32,7 @@ def _date_formats(value):
             formats.append("ISO datetime (timezone retained if present)")
     except ValueError:
         pass
-    return formats
+    return tuple(formats)
 
 
 def _flag(code, column, ids, message, suggested_default="leave unchanged; ask the source owner"):

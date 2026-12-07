@@ -15,7 +15,7 @@ from ..store import _id, _json, _now
 from ..ingestion import ImportOptions
 from ..profiling import profile
 from .contracts import AnalysisConfig, Plan, Metric, Join, GeneratedCode, Explanation
-from .providers import GeminiProvider
+from .providers import default_provider
 from .sql import compile_plan, validate_sql, ref, numeric
 from .sandbox import execute_sql, execute_python
 from .verify import independent, verify_result, fact_catalog, validate_explanation, check
@@ -393,7 +393,7 @@ class AnalysisEngine(ReviewEngine):
             p, tables, versions, schemas, definitions, joins, signature, approvals = self._snapshot(
                 project
             )
-            provider = provider or GeminiProvider()
+            provider = provider or default_provider()
             record = self._put(
                 "question",
                 project,
@@ -632,7 +632,7 @@ class AnalysisEngine(ReviewEngine):
             chosen = {t: tables[t] for t in plan.tables}
             if sum(len(t.rows) for t in chosen.values()) > self.analysis_config.max_source_rows:
                 raise EngineError("Analysis exceeds the configured local source row limit.")
-            provider = provider or GeminiProvider()
+            provider = provider or default_provider()
             record.update(
                 provider=provider.name,
                 model=provider.model,

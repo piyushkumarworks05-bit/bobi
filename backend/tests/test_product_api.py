@@ -29,7 +29,8 @@ SMALL = (
 
 @pytest.fixture(autouse=True)
 def no_auth_env(monkeypatch):
-    for name in ("ANALYST_AUTH_ISSUER", "ANALYST_AUTH_JWKS_URL", "ANALYST_CORS_ORIGINS"):
+    for name in ("ANALYST_AUTH_ISSUER", "ANALYST_AUTH_JWKS_URL", "ANALYST_CORS_ORIGINS",
+                 "GEMINI_API_KEY", "OPENAI_API_KEY", "ANALYST_PROVIDER"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -168,7 +169,8 @@ def test_full_flow_on_messy_ecommerce_orders(local):
     assert undo.status_code == 409 and undo.json() == {"error": "Changes can't be undone after you confirm."}
 
     chat = local.post(f"/api/v1/projects/{pid}/chat", json={"message": "Why did revenue grow?"}, headers=H)
-    assert chat.status_code == 200 and chat.json()["text"].startswith("Chat with your data is coming")
+    # No AI key in tests: Ask says so instead of failing (answers are covered in test_product_ask).
+    assert chat.status_code == 200 and chat.json()["text"].startswith("Ask isn't switched on yet")
 
 
 def test_undo_restores_spaces_and_asks_instead(local):
@@ -292,3 +294,67 @@ def test_without_configured_origins_cross_origin_writes_stay_blocked(local):
     r = local.post("/api/v1/projects", json={"name": "x"}, headers={**H, "Origin": "http://localhost:3000"})
     assert r.status_code == 403 and r.json() == {"error": "Cross-origin writes are disabled."}
     assert "access-control-allow-origin" not in r.headers
+
+
+# ------------------------------------------- engine 0.4.1: gate, size, cells, empty files
+
+
+def test_heavy_work_goes_through_the_gate_and_busy_reads_plainly(local):
+    from analyst_engine.gate import HeavyGate
+    from analyst_engine.product.auth import LOCAL_OWNER
+
+    gate = HeavyGate(slots=1, queue=1, per_user=1, wait_seconds=1)
+    local.app.state.gate = gate
+    pid = new_project(local)
+    # This user already has a job running: refused at once, with a plain sentence.
+    with gate.slot(LOCAL_OWNER):
+        r = send(local, pid, SMALL)
+    assert r.status_code == 429 and r.headers["retry-after"] == "10"
+    assert r.json() == {"error": "You already have analyses running. Wait for one to finish, then try again."}
+    # Someone else holds the only slot: this request waits, then gives up plainly.
+    with gate.slot("someone-else"):
+        r = send(local, pid, SMALL)
+    assert r.status_code == 429 and "Try again in a minute" in r.json()["error"]
+    # Nothing was imported by the refused requests, and no slot is left held.
+    assert local.get(f"/api/v1/projects/{pid}/status").json()["stage"] == "empty"
+    assert gate.status() == {"running": 0, "waiting": 0, "slots": 1}
+    r = send(local, pid, SMALL)
+    assert r.status_code == 200 and r.json()["status"] == "needs_answers"
+    assert local.post(f"/api/v1/projects/{pid}/confirm", headers=H).status_code == 200
+    assert gate.status()["running"] == 0
+
+
+def test_upload_cap_is_25_mb_unless_configured(local, monkeypatch):
+    from analyst_engine.product.routes import upload_limit
+
+    monkeypatch.delenv("ANALYST_MAX_BYTES", raising=False)
+    assert upload_limit() == 25_000_000  # the engine's own default is 100 MB; BOBI keeps 25
+    monkeypatch.setenv("ANALYST_MAX_BYTES", "2000000")
+    assert upload_limit() == 2_000_000
+    pid = new_project(local)
+    r = send(local, pid, b"a,b\n" + b"1,2\n" * 500_000)  # 2,000,004 bytes
+    assert r.status_code == 413
+    assert r.json() == {"error": "This file is larger than 2 MB. Upload a smaller file."}
+
+
+def test_cell_limit_from_settings_applies_to_uploads(local, monkeypatch):
+    monkeypatch.setenv("ANALYST_MAX_CELLS", "20")  # SMALL is 8 rows x 6 columns = 48 cells
+    pid = new_project(local)
+    r = send(local, pid, SMALL)
+    assert r.status_code == 200 and r.json()["status"] == "failed"
+    assert r.json()["error"] == (
+        "I couldn't read this file: it has more rows or columns than I can analyse at once. "
+        "Upload a smaller file, or remove columns you don't need."
+    )
+    assert "ANALYST_" not in r.json()["error"]  # no server settings shown to users
+
+
+@pytest.mark.parametrize("content", [b"order_id,revenue\n", b"\xef\xbb\xbforder_id,revenue\r\n", b"  \n\n "])
+def test_file_with_no_data_rows_is_refused_plainly(local, content):
+    pid = new_project(local)
+    r = send(local, pid, content)
+    assert r.status_code == 200 and r.json()["status"] == "failed"
+    assert r.json()["error"] == (
+        "I couldn't read this file: the file has no data rows. "
+        "Upload a file with column names and at least one row of data."
+    )

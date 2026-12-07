@@ -18,3 +18,10 @@ tests/holdout/
 fresh_bank/
 answer_key*.json
 *.zip
+
+# generated outputs and caches (regenerate; do not commit)
+.ruff_cache/
+validation/module8b/preview/
+validation/module8b/*.pdf
+validation/module8b/*.pptx
+validation/module8b/*.html

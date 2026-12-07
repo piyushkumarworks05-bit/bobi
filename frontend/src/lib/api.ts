@@ -298,8 +298,15 @@ const mock = {
     return pick("GET /projects/{id}/evidence/{id}");
   },
 
+  async chatSuggestions(_id: string): Promise<{ suggestions: string[] }> {
+    await mockDelay();
+    if (store.stage !== "ready") notReady();
+    return pick("GET /projects/{id}/chat/suggestions");
+  },
+
   async chat(_id: string, _message: string): Promise<ChatReply> {
     await wait(600);
+    if (store.stage !== "ready") notReady();
     return pick("POST /projects/{id}/chat");
   },
 };
@@ -332,6 +339,8 @@ export const api = USE_MOCK
       getDashboard: (id: string) => request<Dashboard>(`/projects/${id}/dashboard`),
       /** `url` is a finding's evidence_url, e.g. "/api/v1/projects/{id}/evidence/{fid}". */
       getEvidence: (url: string) => request<Evidence>(url.replace(/^\/api\/v1/, "")),
+      /** Starter questions built from the project's own columns. */
+      chatSuggestions: (id: string) => request<{ suggestions: string[] }>(`/projects/${id}/chat/suggestions`),
       chat: (id: string, message: string) => request<ChatReply>(`/projects/${id}/chat`, json({ message })),
     };
 

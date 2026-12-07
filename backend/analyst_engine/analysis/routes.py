@@ -53,6 +53,13 @@ class ReplayBody(Body):
     actor: str
 
 
+class QuickApplyBody(Body):
+    actor: str
+    confirmed: StrictBool = False
+    item_ids: list[str] | None = Field(default=None, max_length=200)
+    approve_versions: StrictBool = False
+
+
 def register_analysis_routes(app):
     def engine(request):
         return request.app.state.engine
@@ -73,10 +80,12 @@ def register_analysis_routes(app):
         import sys
         import ctypes.util
 
+        chosen = os.environ.get("ANALYST_PROVIDER", "gemini").strip().lower() or "gemini"
+        key_name = "OPENAI_API_KEY" if chosen.startswith("openai") else "GEMINI_API_KEY"
         return {
             "mode": "local_single_user",
-            "provider": "gemini",
-            "key_configured": bool(os.environ.get("GEMINI_API_KEY")),
+            "provider": "openai-compatible" if chosen.startswith("openai") else "gemini",
+            "key_configured": bool(os.environ.get(key_name)),
             "live_provider_verified": False,
             "sandbox_platform_available": sys.platform == "linux"
             and bool(ctypes.util.find_library("seccomp")),
@@ -98,7 +107,9 @@ def register_analysis_routes(app):
 
     @app.get("/module6.js")
     def broader_script():
-        return FileResponse(Path(__file__).parents[1] / "static" / "module6.js", media_type="text/javascript")
+        return FileResponse(
+            Path(__file__).parents[1] / "static" / "module6.js", media_type="text/javascript"
+        )
 
     @app.get("/module5.js")
     def script():
@@ -123,6 +134,31 @@ def register_analysis_routes(app):
     @app.get("/api/analysis/projects/{project}/definitions")
     def definitions(project: str, request: Request):
         return engine(request).definitions(project)
+
+    @app.get("/quick.js")
+    def quick_script():
+        return FileResponse(
+            Path(__file__).parents[1] / "static" / "quick.js", media_type="text/javascript"
+        )
+
+    @app.get("/api/analysis/projects/{project}/quick-start")
+    def quick_suggestions(project: str, request: Request):
+        from .quick import suggest
+
+        return suggest(engine(request), project)
+
+    @app.post("/api/analysis/projects/{project}/quick-start/apply")
+    def quick_apply(project: str, body: QuickApplyBody, request: Request):
+        from .quick import apply
+
+        return apply(
+            engine(request),
+            project,
+            body.actor,
+            body.confirmed,
+            body.item_ids,
+            body.approve_versions,
+        )
 
     @app.get("/api/analysis/definitions/{record}")
     def definition(record: str, request: Request):

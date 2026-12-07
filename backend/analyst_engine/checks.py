@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import functools
 import math
 import re
 from bisect import bisect_left
@@ -86,6 +87,15 @@ def quantile(values, numerator, denominator=4):
     )
 
 
+def _log10(value):
+    """Base-10 log of a positive Decimal for clustering heuristics only (never reported)."""
+    f = float(value)
+    if 1e-300 < f < 1e300:
+        return math.log10(f)
+    return float(value.log10())
+
+
+@functools.lru_cache(maxsize=8192)
 def _label(name):
     expanded = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name or "")
     return re.sub(r"[^a-z0-9]+", "_", expanded.casefold()).strip("_")
@@ -210,6 +220,12 @@ class Context:
     def role(self, cid):
         if cid in self.config.roles:
             return self.config.roles[cid]
+        cache = self.__dict__.setdefault("_role_cache", {})
+        if cid not in cache:
+            cache[cid] = self._derive_role(cid)
+        return cache[cid]
+
+    def _derive_role(self, cid):
         words = set(_label(self.names[cid]).split("_"))
         if _label(self.names[cid]) in {"customer", "account", "user"}:
             return "identifier"
@@ -302,8 +318,15 @@ class Context:
             "requires": requires or [],
         }
 
+    def abs_total(self, cid):
+        cache = self.__dict__.setdefault("_abs_total_cache", {})
+        if cid not in cache:
+            cache[cid] = exact_sum(abs(v) for _, v in self.numeric[cid])
+        return cache[cid]
+
     def finding(self, check, pattern, columns, ids, evidence, question, options, severity="medium"):
         ids = sorted(set(ids))
+        id_set = set(ids)
         pending = self.option("ask_senior", "Ask my senior; keep this open", ids)
         options = [*options, pending]
         if not 2 <= len(options) <= 4:
@@ -316,15 +339,15 @@ class Context:
                     continue
                 denom = max(
                     abs(self.total[cid]),
-                    exact_sum(abs(v) for _, v in self.numeric[cid]) * Decimal("0.01"),
+                    self.abs_total(cid) * Decimal("0.01"),
                     Decimal("0.000001"),
                 )
                 impact = max(impact, divide(abs(Decimal(delta)), denom))
         # Unknown corrections are ranked by exposed mass, not an invented correction.
         for cid in columns:
             if cid in self.numeric_columns:
-                exposed = exact_sum(abs(v) for rid, v in self.numeric[cid] if rid in ids)
-                denom = max(exact_sum(abs(v) for _, v in self.numeric[cid]), Decimal("0.000001"))
+                exposed = exact_sum(abs(v) for rid, v in self.numeric[cid] if rid in id_set)
+                denom = max(self.abs_total(cid), Decimal("0.000001"))
                 impact = max(impact, divide(exposed, denom))
         return {
             "id": digest([signature, ids, evidence])[:24],
@@ -502,7 +525,7 @@ def check_unit_scale(ctx):
         pairs = sorted([(rid, v) for rid, v in ctx.numeric[cid] if v > 0], key=lambda p: p[1])
         if len(pairs) < 6:
             continue
-        logs = [float(v.log10()) for _, v in pairs]
+        logs = [_log10(v) for _, v in pairs]
         log_center = float(median([Decimal(str(y)) for y in logs]))
         baseline = sum(abs(x - log_center) for x in logs)
         candidates = []

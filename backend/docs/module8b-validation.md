@@ -49,7 +49,7 @@ in `validation/module8b/`.
 
 LibreOffice Impress 26.8 development build opened and exported the three
 PPTX decks. Poppler rendered all **137 slides** and all **42 report pages**.
-Contact sheets and detailed PNGs are in `validation/module8b/preview/`. Text
+Contact sheets and detailed PNGs were produced during validation but are no longer stored in the repository; regenerate them by exporting the synthetic records in `tests/test_module8b.py`. The machine-readable results (`file-checks.json`, `rendering-checks.json`, `test-results.xml`) remain in `validation/module8b/`. Text
 bounding-box checks found zero words outside page or slide bounds. Visual spot
 checks included negative segment bars, a waterfall crossing zero, labelled
 timeline points, chart captions, and report data and provenance. The first

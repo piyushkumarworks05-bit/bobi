@@ -12,7 +12,7 @@ from .broad_contracts import BroadDefinition
 from .broad_service import AnalysisEngine as BaseEngine
 from .contracts import Metric
 from .investigation_contracts import Annotation, ExplanationPlan, Hypotheses, InvestigationPlan
-from .providers import GeminiProvider
+from .providers import default_provider
 from .service import actor_name, digest, parse
 from .sql import ref
 from . import investigation_compute as calc
@@ -429,7 +429,7 @@ class AnalysisEngine(BaseEngine):
             if item.get("annotation"):
                 descriptor["annotation"] = item["annotation"]
             compact.append(descriptor)
-        provider = provider or (None if scripts else GeminiProvider())
+        provider = provider or (None if scripts else default_provider())
         response = self._model(
             record,
             provider,
@@ -507,7 +507,7 @@ class AnalysisEngine(BaseEngine):
         }
         for k in ranked:
             allowed[k] = [k + ".evidence_for", k + ".evidence_against", k + ".share_pct"]
-        provider = provider or (None if scripts else GeminiProvider())
+        provider = provider or (None if scripts else default_provider())
         response = self._model(
             record,
             provider,
