@@ -106,6 +106,10 @@ HEAVY_PATTERNS = (
     ("POST", "/ask"),
     ("POST", "/expansions"),
     ("POST", "/quick-start/apply"),
+    ("POST", "/briefing/run"),
+    ("POST", "/briefing/narrative"),
+    ("POST", "/api/import-url"),
+    ("POST", "/refresh"),
 )
 
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "review-first-analyst-engine"
-version = "0.4.1"
+version = "0.7.1"
 description = "Review-first data preparation with deterministic checks and clarification questions"
 requires-python = ">=3.11"
 dependencies = [

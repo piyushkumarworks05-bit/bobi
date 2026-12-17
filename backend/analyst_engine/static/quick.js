@@ -4,6 +4,7 @@
   if (!card || typeof api !== "function") return;
   const box = document.createElement("details");
   box.className = "topgap";
+  box.id = "quickBox";
   box.open = true;
   const summary = document.createElement("summary");
   summary.textContent = "Quick start: suggest definitions for me";

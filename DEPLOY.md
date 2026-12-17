@@ -101,7 +101,7 @@ If a call fails, the browser console and `docker compose logs analyst` show why.
 
 ## Running it
 
-**Logs:** `docker compose logs -f analyst`
+**Logs:** `docker compose logs -f analyst`. Each request is one JSON line with its `id`, `path`, `status` and `ms`. Every API reply carries the same id in its `X-Request-ID` header, and an unexpected error also shows it as `request_id`.
 
 **Update to the latest code:**
 
@@ -136,7 +136,8 @@ docker compose up -d
 - The engine runs **one worker process on one server**. That suits a pilot or early users. Uploads, confirms and undos go through the engine's work gate: on a 2 GB server one runs at a time, up to 8 wait in line (for at most 5 minutes), and each person can have 2 running or waiting. When it's full, people see "The analyst is busy right now. Try again in a minute." Heavier concurrent use needs a bigger server; tune with `ANALYST_MAX_HEAVY`, `ANALYST_MAX_QUEUE` and `ANALYST_MAX_PER_USER` (see `backend/docs/LIMITS.md`).
 - **Uploads:** up to 25 MB per file, 100,000 rows, 500 columns and 2,000,000 cells (rows × columns), set in `deploy/compose.yaml`. The app checks file size before uploading, and Caddy stops anything over 26 MB at the proxy. To raise the size cap, change `ANALYST_MAX_BYTES`, the `request_body max_size` in `deploy/Caddyfile` and the frontend's check together. Raise the cell cap only with more server memory. Files with column names but no rows are refused with a plain message.
 - **Rate limits per visitor IP** (in `deploy/Caddyfile`): 20 uploads and 30 new projects per 10 minutes, 120 changes a minute, 600 requests a minute in total. The app polls every 1.5 s while a file is processed, about 40 requests a minute, so normal use stays well under the limits. Over a limit, people see "Too many requests. Please wait a minute and try again." If the server sits behind another proxy or CDN (for example Cloudflare), every visitor shares the CDN's IP. In that case, set Caddy's `trusted_proxies` server option first (the limits key on `{client_ip}`), or these limits will block everyone together.
-- **Only `/api/v1` is public.** The engine also has older internal routes that don't check sign-in. Caddy answers 404 for anything outside `/api/v1`. Never publish port 8000 or remove that rule.
+- **One server per data folder.** A second engine process on the same data refuses to start, so stop the old container before starting another one on the same volume.
+- **Only `/api/v1` is public.** The engine also has internal routes that don't check sign-in, including the business briefing, importing from a web link, and the `/healthz` and `/readyz` checks. Caddy answers 404 for anything outside `/api/v1`. Never publish port 8000 or remove that rule.
 - **Ask your data** needs an AI key in `deploy/.env`: `GEMINI_API_KEY`, or `ANALYST_PROVIDER=openai` with `OPENAI_API_KEY`. Without one, the page says Ask isn't switched on and everything else works. How it behaves:
   - It opens once a project is ready (questions answered and confirmed).
   - Asking a question counts as approving the plan, and the reply says how the question was read.
@@ -162,3 +163,19 @@ docker compose -p bobi-test down -v
 ```
 
 `smoke_test.py` runs the whole flow through the API: create, upload, answer, confirm, then read the insights and dashboard. Against a live server with sign-in on, pass a session token with `--token`.
+
+## Single Linux server option
+
+For a fresh deployment, run both services on one VM instead of using Vercel.
+Point APP_DOMAIN and API_DOMAIN (bare hostnames) at the VM with DNS A records.
+Complete Clerk production DNS verification first. Follow the server setup above,
+then set the extra fields in deploy/.env from the example. Set ANALYST_CORS_ORIGINS
+to https:// followed by APP_DOMAIN. Use a mailto: link for NEXT_PUBLIC_CONTACT_HREF.
+Keep all keys on the server. Use GEMINI_API_KEY for Gemini.
+
+From deploy/ run:
+
+    docker compose -f compose.yaml -f compose.single.yaml up -d --build
+
+Check both the homepage and API health over HTTPS, then follow the live checks above.
+Use both -f options for subsequent Compose commands. Rebuild after changing public settings.

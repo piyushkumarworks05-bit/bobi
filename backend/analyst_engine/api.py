@@ -1,9 +1,12 @@
 """Local review and verified analysis API; no authentication or public deployment."""
 
 import contextvars
+import logging
 import hashlib
 import os
 import threading
+import time
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -16,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .accounts import SESSION_SECONDS, AccountStore
 from .gate import Busy, HeavyGate, is_heavy
+from . import __version__, ops
 from .errors import ClarificationRequired, Conflict, EngineError
 from .ingestion import ImportOptions, Limits
 from .analysis import AnalysisEngine as Engine
@@ -23,6 +27,7 @@ from .analysis.routes import register_analysis_routes
 from .analysis.investigation_routes import register_investigation_routes
 from .checks import CheckConfig
 from .presentation.routes import register_presentation_routes
+from .consult.routes import register_consult_routes
 from .product.auth import configured_origins, verifier_from_env
 from .product.routes import register_product_routes
 from .product.store import ProjectStore
@@ -76,6 +81,18 @@ class FindingAnswerInput(StrictModel):
 
 SESSION_COOKIE = "analyst_session"
 _current_user = contextvars.ContextVar("analyst_current_user", default=None)
+
+
+class ImportUrlInput(StrictModel):
+    url: str = Field(max_length=2000)
+    options: dict = Field(default_factory=dict)
+    remember: bool = False
+
+
+class ReplaceTableInput(StrictModel):
+    dataset_id: str
+    actor: str = Field(min_length=1, max_length=80)
+    confirmed: bool = False
 
 
 class LoginInput(StrictModel):
@@ -143,6 +160,8 @@ def create_app(directory="data", require_login=None, verifier=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        ops.configure_logging()
+        app.state.data_lock = ops.DataLock(directory).acquire()
         if require_login:
             app.state.accounts = AccountStore(directory)
             app.state.engine = EngineRouter(app.state.accounts)
@@ -150,10 +169,13 @@ def create_app(directory="data", require_login=None, verifier=None):
             app.state.accounts = None
             app.state.engine = _open_engine(directory)
         app.state.projects = ProjectStore(directory)
-        yield
-        app.state.engine.close()
-        if app.state.accounts:
-            app.state.accounts.close()
+        try:
+            yield
+        finally:
+            app.state.engine.close()
+            if app.state.accounts:
+                app.state.accounts.close()
+            app.state.data_lock.release()
 
     app = FastAPI(
         title="Review-first analyst · Modules 1–8", lifespan=lifespan, docs_url=None, redoc_url=None
@@ -193,7 +215,11 @@ def create_app(directory="data", require_login=None, verifier=None):
         @app.middleware("http")
         async def require_session(request: Request, call_next):
             path = request.url.path
-            if path == "/" or path.endswith(".js") or path.startswith("/api/auth/"):
+            if (
+                path in ("/", "/healthz", "/readyz")
+                or path.endswith(".js")
+                or path.startswith("/api/auth/")
+            ):
                 return await call_next(request)
             user = request.app.state.accounts.resolve(request.cookies.get(SESSION_COOKIE))
             if user is None:
@@ -220,14 +246,51 @@ def create_app(directory="data", require_login=None, verifier=None):
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Cache-Control"] = "no-store"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        if _secure_cookie(request):
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
             "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         )
         return response
 
+    @app.middleware("http")
+    async def access_and_errors(request: Request, call_next):
+        supplied = request.headers.get("x-request-id", "")
+        rid = supplied if 8 <= len(supplied) <= 64 and supplied.isalnum() else uuid.uuid4().hex[:16]
+        started = time.monotonic()
+        try:
+            response = await call_next(request)
+        except Exception:  # noqa: BLE001 - last line of defence; details go to the log only
+            ops.app_log.exception("unhandled error request_id=%s path=%s", rid, request.url.path)
+            response = JSONResponse(
+                {
+                    "error": "Something went wrong on our side. Try again; if it keeps "
+                    "happening, quote this request id.",
+                    "request_id": rid,
+                },
+                status_code=500,
+            )
+        response.headers["X-Request-ID"] = rid
+        if request.url.path not in ("/healthz", "/readyz"):
+            cookie = request.cookies.get(SESSION_COOKIE)
+            ops.log_line(
+                ops.access_log,
+                logging.INFO,
+                id=rid,
+                method=request.method,
+                path=request.url.path,
+                status=response.status_code,
+                ms=round((time.monotonic() - started) * 1000),
+                who=hashlib.sha256(cookie.encode()).hexdigest()[:10] if cookie else None,
+            )
+        return response
+
     if origins:
-        # Added last so it is the outermost layer: preflights are answered before the guards.
+        # Added last so it is the outermost layer: preflights are answered before the guards,
+        # and the generic 500 above still carries the CORS header the app needs to read it.
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
@@ -235,6 +298,21 @@ def create_app(directory="data", require_login=None, verifier=None):
             allow_headers=["Authorization", "Content-Type", "X-Review-Intent"],
             max_age=600,
         )
+
+    @app.get("/healthz")
+    def healthz():
+        return {"status": "alive", "version": __version__}
+
+    @app.get("/readyz")
+    def readyz(request: Request):
+        def probe():
+            if require_login:
+                request.app.state.accounts.list_users()
+            else:
+                request.app.state.engine.list_datasets()
+
+        ok, body = ops.readiness(directory, probe, request.app.state.gate, __version__)
+        return JSONResponse(body, status_code=200 if ok else 503)
 
     @app.exception_handler(EngineError)
     async def engine_error(request, exc):
@@ -285,6 +363,36 @@ def create_app(directory="data", require_login=None, verifier=None):
             )
         finally:
             await file.close()
+
+    @app.post("/api/import-url")
+    async def import_from_link(request: Request, body: ImportUrlInput):
+        from . import sources
+
+        try:
+            parsed = ParseOptions.model_validate(body.options)
+        except ValueError as exc:
+            raise EngineError("Invalid import options.", details={"validation": str(exc)}) from exc
+        return await run_in_threadpool(
+            sources.import_url,
+            request.app.state.engine,
+            body.url,
+            ImportOptions(**parsed.model_dump()),
+            body.remember,
+        )
+
+    @app.post("/api/datasets/{dataset}/refresh")
+    async def refresh_from_link(dataset: str, request: Request):
+        from . import sources
+
+        return await run_in_threadpool(sources.refresh, request.app.state.engine, dataset)
+
+    @app.post("/api/analysis/projects/{project}/tables/{alias}/replace")
+    def replace_project_table(project: str, alias: str, body: ReplaceTableInput, request: Request):
+        from . import sources
+
+        return sources.replace_table(
+            request.app.state.engine, project, alias, body.dataset_id, body.actor, body.confirmed
+        )
 
     @app.get("/api/datasets/{dataset}/profile")
     def get_profile(dataset: str, request: Request, version: str | None = None):
@@ -444,5 +552,6 @@ def create_app(directory="data", require_login=None, verifier=None):
     register_analysis_routes(app)
     register_investigation_routes(app)
     register_presentation_routes(app)
+    register_consult_routes(app)
     register_product_routes(app, verifier)
     return app

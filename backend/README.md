@@ -1,5 +1,9 @@
 # Review First — data analysis engine
 
+**New in 0.7.0: trend, customers, web-link import, optional AI summary (see docs/BRIEFING.md).**
+
+**New in 0.5.0: [business briefing](docs/BRIEFING.md) and [launch checklist](docs/LAUNCH.md).**
+
 **New in 0.4.0 (hardened in 0.4.1): [accounts and per-user data](docs/ACCOUNTS.md), [quick start definitions](docs/QUICKSTART.md),
 [more file formats and configurable limits](docs/LIMITS.md), a second AI provider, and large speed-ups.
 See [CHANGES](docs/CHANGES.md).** [Guided local pilot and launch instructions](PILOT.md).

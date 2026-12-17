@@ -61,6 +61,11 @@ def main(argv=None):
         if name == "delete-user":
             p.add_argument("--purge", action="store_true")
     sub.add_parser("list-users", help="List accounts")
+    p = sub.add_parser("backup", help="Write a verified backup of the data folder (server stopped)")
+    p.add_argument("--out", required=True, help="Backup file to write, e.g. backup.tar.gz")
+    p = sub.add_parser("restore-backup", help="Restore a backup into the data folder")
+    p.add_argument("archive")
+    p.add_argument("--force", action="store_true", help="Move a non-empty data folder aside first")
     serve.add_argument("--strictPort", action="store_true", help=argparse.SUPPRESS)
     imp = sub.add_parser("ingest")
     imp.add_argument("path")
@@ -94,6 +99,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command in ("create-user", "set-password", "delete-user", "list-users"):
         return _accounts(args)
+    if args.command in ("backup", "restore-backup"):
+        from . import ops
+
+        try:
+            if args.command == "backup":
+                print(json.dumps(ops.backup(args.data_dir, args.out), indent=2))
+            else:
+                print(json.dumps(ops.restore_backup(args.archive, args.data_dir, args.force), indent=2))
+        except EngineError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            raise SystemExit(1) from exc
+        return
     if args.command == "serve":
         import uvicorn
         from .api import create_app

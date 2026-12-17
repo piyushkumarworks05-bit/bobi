@@ -78,3 +78,22 @@ def test_only_the_owner_can_delete(secured, keys):
 
     assert secured.delete(f"/api/v1/projects/{pid}", headers=alice).json() == {"deleted": True}
     assert secured.get("/api/v1/projects", headers=alice).json() == {"projects": []}
+
+
+def test_purging_a_dataset_forgets_its_web_link_and_keeps_other_links(local, monkeypatch):
+    from analyst_engine import remote
+
+    engine = local.app.state.engine
+    files = iter([b"a,b\n1,2\n3,4\n", b"a,b\n5,6\n7,8\n"])
+    monkeypatch.setattr(remote, "fetch", lambda url, limit: (next(files), "orders.csv"))
+    ids = []
+    for name in ("one", "two"):
+        r = local.post("/api/import-url", headers=H, json={
+            "url": f"https://example.com/{name}.csv", "options": {"header": True}, "remember": True,
+        })
+        assert r.status_code == 200, r.text
+        ids.append(r.json()["datasets"][0]["dataset_id"])
+
+    assert engine.purge_dataset(ids[0]) is True
+    left = engine.db.execute("SELECT project_id FROM analysis_records WHERE kind = 'source_link'").fetchall()
+    assert left == [(ids[1],)]

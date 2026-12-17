@@ -55,7 +55,7 @@ cd backend
 .venv\Scripts\python.exe -m pytest
 ```
 
-The analysis workers need Linux with libseccomp. On Windows, run the full suite in WSL2. Native Windows can't run the sandboxed workers (`WinError 10038`), so about 115 worker tests fail there. On Linux the full suite passes: 371 passed, and 12 skipped because they need an external grading bank.
+The analysis workers need Linux with libseccomp. On Windows, run the full suite in WSL2. Native Windows can't run the sandboxed workers (`WinError 10038`), so about 120 worker tests fail there. On Linux the full suite should pass, with 12 skipped because they need an external grading bank. Run it there after changing the engine.
 
 ```powershell
 cd frontend

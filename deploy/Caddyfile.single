@@ -1,0 +1,6 @@
+import /etc/caddy/api.caddy
+
+{$APP_DOMAIN} {
+    encode gzip
+    reverse_proxy frontend:3000
+}

@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir . && useradd --uid 10001 --create-home analyst &&
 ENV ANALYST_DATA_DIR=/data PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=1
 USER analyst
 EXPOSE 8000
-CMD ["uvicorn", "analyst_engine.pilot:create_pilot_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["uvicorn", "analyst_engine.pilot:create_pilot_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-access-log", "--timeout-graceful-shutdown", "25"]

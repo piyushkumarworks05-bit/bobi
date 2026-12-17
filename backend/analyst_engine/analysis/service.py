@@ -86,6 +86,11 @@ class AnalysisEngine(ReviewEngine):
         with self.lock:
             self.db.execute("DELETE FROM analysis_records WHERE project_id = ?", [project])
 
+    def _purge_rows(self, dataset):
+        # A remembered web link is filed under the dataset itself, not under a project.
+        super()._purge_rows(dataset)
+        self.db.execute("DELETE FROM analysis_records WHERE project_id = ?", [dataset])
+
     def _get(self, key, kind=None):
         row = self.db.execute(
             "SELECT kind,payload FROM analysis_records WHERE id=?", [key]

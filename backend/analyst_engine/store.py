@@ -213,7 +213,10 @@ class Engine:
                 "SELECT 1 FROM datasets WHERE source_hash = ? LIMIT 1", [row[0]]
             ).fetchone()
             if not shared and row[0]:
-                self._source_path(row[0]).unlink(missing_ok=True)
+                original = self._source_path(row[0])
+                if original.exists():
+                    original.chmod(0o600)  # originals are read-only; Windows won't delete those
+                    original.unlink()
             return True
 
     def _purge_rows(self, dataset):
