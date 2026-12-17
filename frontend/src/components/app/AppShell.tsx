@@ -124,9 +124,10 @@ function SideLink({ item, pathname }: { item: NavItem; pathname: string }) {
 }
 
 function useHealth() {
-  const [state, setState] = useState<"demo" | "checking" | "ok" | "down">(USE_MOCK ? "demo" : "checking");
+  const demo = useAuthSession().kind === "demo" || USE_MOCK;
+  const [state, setState] = useState<"demo" | "checking" | "ok" | "down">(demo ? "demo" : "checking");
   useEffect(() => {
-    if (USE_MOCK) return;
+    if (demo) return;
     api
       .health()
       .then(() => setState("ok"))
@@ -200,7 +201,7 @@ function AccountMenu() {
           <Link role="menuitem" href="/styleguide" className="flex h-10 items-center rounded-[12px] px-3 text-ui text-fg hover:bg-surface">
             Styleguide
           </Link>
-          {USE_MOCK && (
+          {session.kind === "demo" && (
             <button
               role="menuitem"
               type="button"

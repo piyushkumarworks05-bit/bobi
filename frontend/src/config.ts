@@ -6,7 +6,10 @@ export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
 /** Demo mode: answer every call from src/mocks/api-responses.json. */
-export const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK !== "false";
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
+export const HOSTED = Boolean(SUPABASE_URL && SUPABASE_KEY && process.env.NEXT_PUBLIC_API_BASE_URL);
+export const USE_MOCK = !HOSTED && process.env.NEXT_PUBLIC_USE_MOCK !== "false";
 
 /**
  * "Talk to us", "Contact" and the Privacy and Terms pages link here. Set NEXT_PUBLIC_CONTACT_HREF to your real

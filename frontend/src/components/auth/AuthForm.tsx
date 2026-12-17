@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { SignIn, SignUp } from "@clerk/nextjs";
-import { AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
+import { getClient } from "@/lib/supabase";
+import { endDemo } from "@/lib/auth";
+import { HOSTED, AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
 import { safeReturnPath, startDemo } from "@/lib/auth";
 import { Field, Input } from "@/components/ui/Form";
 
@@ -75,7 +77,7 @@ function Divider({ children }: { children: string }) {
 }
 
 function DemoButton({ prominent }: { prominent: boolean }) {
-  const router = useRouter();
+
   const params = useSearchParams();
   const [busy, setBusy] = useState(false);
   return (
@@ -85,7 +87,7 @@ function DemoButton({ prominent }: { prominent: boolean }) {
       onClick={() => {
         setBusy(true);
         startDemo();
-        router.push(safeReturnPath(params.get("redirect_url")));
+        window.location.assign(safeReturnPath(params.get("redirect_url")));
       }}
       className={prominent ? primary : secondary}
     >
@@ -118,7 +120,53 @@ function NotConfigured({ mode }: { mode: AuthMode }) {
   );
 }
 
+function EmailAccount({ mode }: { mode: AuthMode }) {
+  const signup = mode === "sign-up";
+  const params = useSearchParams();
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const next = safeReturnPath(params.get("redirect_url"));
+  useEffect(() => {
+    const client = getClient();
+    if (window.location.hash.includes("error=")) setNotice("This link is invalid or expired. Request another confirmation email.");
+    const { data } = client.auth.onAuthStateChange((_, session) => {
+      if (session) {
+        endDemo();
+        window.location.replace(next);
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, [next]);
+  return <div className="flex flex-col gap-5">
+    <form className="flex flex-col gap-4" onSubmit={async e => {
+      e.preventDefault();
+      const form = new FormData(e.currentTarget);
+      const credentials = { email: String(form.get("email")).trim(), password: String(form.get("password")) };
+      setBusy(true);
+      setNotice("");
+      try {
+        const auth = getClient().auth;
+        const {data, error} = signup ? await auth.signUp(credentials) : await auth.signInWithPassword(credentials);
+        if (error) setNotice(error.message);
+        else if (!data.session) setNotice("Check your email for a confirmation link, then sign in.");
+      } catch {
+        setNotice("Could not connect. Please try again.");
+      } finally { setBusy(false); }
+    }}>
+      <Field label="Email" htmlFor="email"><Input id="email" name="email" type="email" required autoComplete="email" /></Field>
+      <Field label="Password" htmlFor="password" hint={signup ? "At least 8 characters" : undefined}>
+        <Input id="password" name="password" type="password" minLength={signup ? 8 : undefined} required autoComplete={signup ? "new-password" : "current-password"} />
+      </Field>
+      {notice && <p role="status" className="text-ui text-fg-2">{notice}</p>}
+      <button type="submit" disabled={busy} className={primary}>{busy ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
+    </form>
+    <Divider>or</Divider>
+    <DemoButton prominent={false} />
+  </div>;
+}
+
 export function AuthForm({ mode }: { mode: AuthMode }) {
+  if (HOSTED) return <EmailAccount mode={mode} />;
   if (!AUTH_CONFIGURED) {
     return (
       <div className="flex flex-col gap-6">

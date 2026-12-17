@@ -6,6 +6,8 @@
  */
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useAuth, useUser } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
+import { getClient } from "@/lib/supabase";
 import { DEMO_ALLOWED } from "@/config";
 import { demoProvider, hasDemoCookie, noProvider, registerAuthProvider, type AuthProvider } from "@/lib/auth";
 
@@ -31,6 +33,38 @@ function useDemoCookie() {
 export function DemoBridge({ children }: { children: ReactNode }) {
   const demo = useDemoCookie();
   return <Provide value={demo ? demoProvider : noProvider}>{children}</Provide>;
+}
+
+export function SupabaseBridge({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const [session, setSession] = useState<AuthProvider | null>(null);
+  const inApp = path === "/app" || path.startsWith("/app/");
+  useEffect(() => {
+    if (!inApp) return;
+    if (hasDemoCookie()) {
+      setSession(demoProvider);
+      return;
+    }
+    const client = getClient();
+    const { data } = client.auth.onAuthStateChange((event, current) => {
+      if (!current) {
+        setSession(null);
+        window.location.replace(event === "SIGNED_OUT" ? "/" : "/sign-in?redirect_url=" + encodeURIComponent(path));
+        return;
+      }
+      const email = current.user.email || "Account";
+      setSession({
+        kind: "supabase",
+        user: { name: email.split("@")[0], detail: email, initial: email[0].toUpperCase() },
+        getToken: async () => (await client.auth.getSession()).data.session?.access_token ?? null,
+        signOut: async () => { await client.auth.signOut({ scope: "local" }); },
+      });
+    });
+    return () => data.subscription.unsubscribe();
+  }, [inApp, path]);
+  if (!inApp) return <>{children}</>;
+  if (!session) return <p role="status" className="p-8">Checking your session…</p>;
+  return <Provide value={session}>{children}</Provide>;
 }
 
 export function ClerkBridge({ children }: { children: ReactNode }) {

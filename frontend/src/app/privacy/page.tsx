@@ -23,8 +23,8 @@ export default function Privacy() {
         <h2>What we store</h2>
         <ul>
           <li>
-            <strong className="text-fg">Your account.</strong> Sign-in is handled by Clerk, which stores your name, email
-            address and sign-in details. We keep only your Clerk user ID, to know which projects are yours.
+            <strong className="text-fg">Your account.</strong> Sign-in is handled by Supabase, which stores your email
+            address and sign-in details. We keep only your Supabase user ID, to know which projects are yours.
           </li>
           <li>
             <strong className="text-fg">Your projects.</strong> Each project&rsquo;s name, business type and goal, the file
@@ -42,7 +42,7 @@ export default function Privacy() {
       <section>
         <h2>Where it lives</h2>
         <p>
-          Project data is stored on our own server and is never shown to other users: each account can reach only its
+          Project data is processed on Render and stored encrypted in Supabase and is never shown to other users: each account can reach only its
           own projects. Traffic between your browser and the service is encrypted (HTTPS).
         </p>
       </section>
@@ -51,7 +51,7 @@ export default function Privacy() {
         <h2>Ask your data and AI providers</h2>
         <p>
           When you ask a question in Ask, we send your question, your column names, a short profile of the data and a
-          few sample rows to our AI provider (Google Gemini or OpenAI). The AI reads the question and words the answer;
+          few sample rows to our AI provider (Google Gemini). The AI reads the question and words the answer;
           every number is computed and checked on our server. Nothing goes to an AI provider unless you use Ask.
         </p>
       </section>

@@ -1,6 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
+import { HOSTED, AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
 import { DEMO_COOKIE } from "@/lib/auth";
 
 /**
@@ -22,6 +22,7 @@ const clerk = AUTH_CONFIGURED
   : null;
 
 export function proxy(req: NextRequest, event: NextFetchEvent) {
+  if (HOSTED) return NextResponse.next(); // Private data requires a verified API token.
   if (clerk) return clerk(req, event);
   if (isApp(req) && !hasDemo(req)) {
     const url = new URL("/sign-in", req.url);

@@ -11,7 +11,7 @@
 export type AuthUser = { name: string; detail: string; initial: string };
 
 export interface AuthProvider {
-  kind: "clerk" | "demo" | "none";
+  kind: "supabase" | "clerk" | "demo" | "none";
   user: AuthUser | null;
   /** Session token for `Authorization: Bearer`, or null when there is none (demo mode). */
   getToken(): Promise<string | null>;

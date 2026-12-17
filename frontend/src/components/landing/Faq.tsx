@@ -8,7 +8,7 @@ const ITEMS = [
   },
   {
     q: "How big can a file be?",
-    a: "Up to 25 MB per file during early access. If you need more, talk to us.",
+    a: "Up to 2 MB per file during early access. If you need more, talk to us.",
   },
   {
     q: "Is my data safe?",

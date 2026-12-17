@@ -6,12 +6,12 @@
  * Business numbers arrive as display strings ("₹1.24 Cr", "+3.4%") and are shown as-is.
  * Only chart arrays (series.values, trend) are raw numbers, for plotting.
  */
-import { API_BASE_URL, USE_MOCK } from "@/config";
+import { HOSTED, API_BASE_URL, USE_MOCK } from "@/config";
 import mockData from "@/mocks/api-responses.json";
 
 /* ------------------------------------------------------------------ types */
 
-import { getAuthToken } from "./auth";
+import { hasDemoCookie, getAuthToken } from "./auth";
 import type { Stage } from "./stage";
 export type { Stage };
 
@@ -320,7 +320,7 @@ const mock = {
 
 /* ------------------------------------------------------------- public API */
 
-export const api = USE_MOCK
+export const api = USE_MOCK || (HOSTED && hasDemoCookie())
   ? mock
   : {
       health: () => request<{ status: string }>("/health"),

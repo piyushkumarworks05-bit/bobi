@@ -12,7 +12,7 @@ import { ProgressView } from "./ProgressView";
 import { FailedView } from "./FailedView";
 
 const ACCEPT = [".csv", ".tsv", ".xlsx", ".json", ".jsonl"];
-const MAX_BYTES = 25 * 1024 * 1024;
+const MAX_BYTES = 2_000_000;
 const BUSINESS_TYPES = [
   { value: "ecommerce", label: "Ecommerce" },
   { value: "retail", label: "Retail" },
@@ -26,7 +26,7 @@ function checkFile(f: File): string | null {
   if (!ACCEPT.some((ext) => name.endsWith(ext))) {
     return "I can read .csv, .tsv, .xlsx, .json and .jsonl files. Please choose one of those.";
   }
-  if (f.size > MAX_BYTES) return "This file is over 25 MB. Please upload a smaller file.";
+  if (f.size > MAX_BYTES) return "This file is over 2 MB. Please upload a smaller file.";
   if (f.size === 0) return "This file is empty. Please choose another one.";
   return null;
 }
@@ -177,7 +177,7 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
             </>
           )}
           <span id={`${dropId}-hint`} className="text-meta text-fg-3">
-            CSV, TSV, Excel or JSON · up to 25 MB
+            CSV, TSV, Excel or JSON · up to 2 MB
           </span>
         </label>
         {fileError && (

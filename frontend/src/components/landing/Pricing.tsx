@@ -5,7 +5,7 @@ import { ctaPrimary, ctaSecondary } from "./cta";
 import { Section, SectionHead } from "./Section";
 
 const INCLUDED = [
-  "Upload CSV, Excel or JSON files up to 25 MB",
+  "Upload CSV, Excel or JSON files up to 2 MB",
   "Question cards with the rows behind each one",
   "Verified dataset with full change history",
   "Insights labelled Fact, Correlation or Hypothesis",
