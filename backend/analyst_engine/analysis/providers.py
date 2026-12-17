@@ -12,6 +12,10 @@ import httpx
 from ..errors import EngineError
 
 
+class ProviderUnavailable(EngineError):
+    """Only transport and provider availability errors can trigger a fallback."""
+
+
 class Provider(Protocol):
     name: str
     model: str
@@ -133,7 +137,7 @@ class GeminiProvider:
                     self.cost_remaining -= maximum_cost
                 remaining_time = deadline - time.monotonic()
                 if remaining_time <= 0:
-                    raise EngineError("Gemini request timed out; no result was committed.")
+                    raise ProviderUnavailable("Gemini request timed out; no result was committed.")
                 try:
                     response = client.post(
                         f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
@@ -142,17 +146,19 @@ class GeminiProvider:
                         timeout=remaining_time,
                     )
                 except httpx.HTTPError as exc:
-                    raise EngineError(
+                    raise ProviderUnavailable(
                         "Gemini network or timeout error; retry explicitly. No result was committed."
                     ) from exc
                 if response.status_code in (429, 503):
                     delay = min(2**attempt, 8)
                     if attempt == self.retries or time.monotonic() + delay >= deadline:
-                        raise EngineError(
+                        raise ProviderUnavailable(
                             "Gemini is rate limited or unavailable; retry later. Data is unchanged."
                         )
                     self.sleep(delay)
                     continue
+                if response.status_code in (408, 500, 502, 504):
+                    raise ProviderUnavailable(f"Provider returned HTTP {response.status_code}.")
                 if response.status_code != 200:
                     # Never include response text: upstream errors may echo keys or sensitive requests.
                     raise EngineError(
@@ -195,6 +201,7 @@ class OpenAICompatibleProvider:
         *,
         model=None,
         base_url=None,
+        key_env="OPENAI_API_KEY",
         timeout=20.0,
         retries=2,
         token_budget=32000,
@@ -202,7 +209,8 @@ class OpenAICompatibleProvider:
         client=None,
         sleeper=time.sleep,
     ):
-        self.key = os.getenv("OPENAI_API_KEY")
+        self.key = os.getenv(key_env, "").strip() or None
+        self.key_env = key_env
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
         if not re.fullmatch(r"[a-zA-Z0-9._:/-]+", self.model):
             raise EngineError("Invalid model identifier.")
@@ -226,7 +234,7 @@ class OpenAICompatibleProvider:
     def complete(self, messages, json_schema):
         if not self.key:
             raise EngineError(
-                "OPENAI_API_KEY is missing. Offline tests use FakeProvider; no data was sent."
+                f"{self.key_env} is missing. Offline tests use FakeProvider; no data was sent."
             )
         bound = len(json.dumps([messages, json_schema], ensure_ascii=False).encode())
         reserve = bound + self.output_limit
@@ -251,7 +259,7 @@ class OpenAICompatibleProvider:
                 self.remaining -= reserve
                 remaining_time = deadline - time.monotonic()
                 if remaining_time <= 0:
-                    raise EngineError("Provider request timed out; no result was committed.")
+                    raise ProviderUnavailable("Provider request timed out; no result was committed.")
                 try:
                     response = client.post(
                         f"{self.base_url}/chat/completions",
@@ -260,17 +268,19 @@ class OpenAICompatibleProvider:
                         timeout=remaining_time,
                     )
                 except httpx.HTTPError as exc:
-                    raise EngineError(
+                    raise ProviderUnavailable(
                         "Provider network or timeout error; retry explicitly. No result was committed."
                     ) from exc
                 if response.status_code in (429, 503):
                     delay = min(2**attempt, 8)
                     if attempt == self.retries or time.monotonic() + delay >= deadline:
-                        raise EngineError(
+                        raise ProviderUnavailable(
                             "Provider is rate limited or unavailable; retry later. Data is unchanged."
                         )
                     self.sleep(delay)
                     continue
+                if response.status_code in (408, 500, 502, 504):
+                    raise ProviderUnavailable(f"Provider returned HTTP {response.status_code}.")
                 if response.status_code != 200:
                     # Never include response text: upstream errors may echo keys or requests.
                     raise EngineError(
@@ -298,11 +308,60 @@ class OpenAICompatibleProvider:
                 client.close()
 
 
-def default_provider():
-    """Choose the live provider from ANALYST_PROVIDER (gemini by default, or openai)."""
-    choice = os.getenv("ANALYST_PROVIDER", "gemini").strip().lower()
-    if choice in ("gemini", ""):
+ENDPOINTS = {
+    "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3-nano-30b-a3b"),
+}
+
+
+def _provider(name):
+    if name == "gemini":
         return GeminiProvider()
-    if choice in ("openai", "openai-compatible"):
+    if name in ("openai", "openai-compatible"):
         return OpenAICompatibleProvider()
-    raise EngineError("ANALYST_PROVIDER must be 'gemini' or 'openai'.")
+    if name not in ENDPOINTS:
+        raise EngineError("ANALYST_PROVIDER must be auto, gemini, groq, nvidia or openai.")
+    url, model = ENDPOINTS[name]
+    provider = OpenAICompatibleProvider(
+        base_url=url, key_env=name.upper() + "_API_KEY",
+        model=os.getenv(name.upper() + "_MODEL") or model,
+    )
+    provider.name = name
+    return provider
+
+
+class FallbackProvider:
+    """Once switched, stay on the working provider for subsequent calls."""
+
+    def __init__(self, configured):
+        self.providers = deque(configured)
+        for provider in self.providers:
+            provider.retries = 0
+
+    @property
+    def name(self):
+        return self.providers[0].name
+
+    @property
+    def model(self):
+        return self.providers[0].model
+
+    def complete(self, messages, json_schema):
+        while True:
+            try:
+                return self.providers[0].complete(messages, json_schema)
+            except ProviderUnavailable:
+                if len(self.providers) == 1:
+                    raise
+                self.providers.popleft()
+
+
+def default_provider():
+    choice = os.getenv("ANALYST_PROVIDER", "auto").strip().lower()
+    if choice not in ("", "auto"):
+        return _provider(choice)
+    ready = [_provider(name) for name in ("gemini", "groq", "nvidia")
+             if os.getenv(name.upper() + "_API_KEY", "").strip()]
+    if not ready:
+        return GeminiProvider()
+    return ready[0] if len(ready) == 1 else FallbackProvider(ready)

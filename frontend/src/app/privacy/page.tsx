@@ -51,7 +51,7 @@ export default function Privacy() {
         <h2>Ask your data and AI providers</h2>
         <p>
           When you ask a question in Ask, we send your question, your column names, a short profile of the data and a
-          few sample rows to our AI provider (Google Gemini). The AI reads the question and words the answer;
+          few sample rows to Google Gemini, Groq or NVIDIA. If a service is unavailable or rate limited, another listed provider may receive the same request. The AI reads the question and words the answer;
           every number is computed and checked on our server. Nothing goes to an AI provider unless you use Ask.
         </p>
       </section>
