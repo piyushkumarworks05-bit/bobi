@@ -23,7 +23,7 @@ def check(name):
                                  "required":["count"],"additionalProperties":False})
             outcome = "PASS" if json.loads(result) == {"count":3} else "unexpected"
     except Exception as exc:
-        outcome = type(exc).__name__
+        outcome = type(exc.__cause__ or exc).__name__
     return f"{name} {status} {outcome}"
 
 

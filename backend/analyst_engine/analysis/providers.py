@@ -66,8 +66,8 @@ class GeminiProvider:
         client=None,
         sleeper=time.sleep,
     ):
-        self.key = os.getenv("GEMINI_API_KEY")
-        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+        self.key = os.getenv("GEMINI_API_KEY", "").strip() or None
+        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
         if not re.fullmatch(r"[a-zA-Z0-9._-]+", self.model):
             raise EngineError("Invalid Gemini model identifier.")
         if not (
@@ -157,7 +157,7 @@ class GeminiProvider:
                         )
                     self.sleep(delay)
                     continue
-                if response.status_code in (408, 500, 502, 504):
+                if response.status_code in (404, 408, 410, 500, 502, 504):
                     raise ProviderUnavailable(f"Provider returned HTTP {response.status_code}.")
                 if response.status_code != 200:
                     # Never include response text: upstream errors may echo keys or sensitive requests.
@@ -279,7 +279,7 @@ class OpenAICompatibleProvider:
                         )
                     self.sleep(delay)
                     continue
-                if response.status_code in (408, 500, 502, 504):
+                if response.status_code in (404, 408, 410, 500, 502, 504):
                     raise ProviderUnavailable(f"Provider returned HTTP {response.status_code}.")
                 if response.status_code != 200:
                     # Never include response text: upstream errors may echo keys or requests.
@@ -310,7 +310,7 @@ class OpenAICompatibleProvider:
 
 ENDPOINTS = {
     "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b"),
-    "nvidia": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3-nano-30b-a3b"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3-super-120b-a12b"),
 }
 
 
