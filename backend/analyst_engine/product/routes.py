@@ -70,9 +70,13 @@ async def _body(request, fields):
 
 def register_product_routes(app: FastAPI, verifier):
     def service(request) -> ProductService:
+        if hasattr(request.state, "workspace"):
+            return request.state.workspace
         return ProductService(request.app.state.engine, request.app.state.projects)
 
     def owner(request) -> str:
+        if hasattr(request.state, "verified_owner"):
+            return request.state.verified_owner
         if verifier is None:
             return LOCAL_OWNER
         return verifier.owner(request.headers.get("authorization"))
