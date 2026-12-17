@@ -24,7 +24,7 @@ export default function Privacy() {
         <ul>
           <li>
             <strong className="text-fg">Your account.</strong> Sign-in is handled by Supabase, which stores your email
-            address and sign-in details. We keep only your Supabase user ID, to know which projects are yours.
+            address and sign-in details. If you choose Google, Google shares your email and basic profile with Supabase. We use your Supabase user ID to identify your projects.
           </li>
           <li>
             <strong className="text-fg">Your projects.</strong> Each project&rsquo;s name, business type and goal, the file

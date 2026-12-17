@@ -7,7 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { SignIn, SignUp } from "@clerk/nextjs";
 import { getClient } from "@/lib/supabase";
 import { endDemo } from "@/lib/auth";
-import { HOSTED, AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
+import { SUPABASE_KEY, SUPABASE_URL, HOSTED, AUTH_CONFIGURED, DEMO_ALLOWED } from "@/config";
 import { safeReturnPath, startDemo } from "@/lib/auth";
 import { Field, Input } from "@/components/ui/Form";
 
@@ -120,15 +120,43 @@ function NotConfigured({ mode }: { mode: AuthMode }) {
   );
 }
 
-function EmailAccount({ mode }: { mode: AuthMode }) {
+function HostedAccount({ mode }: { mode: AuthMode }) {
   const signup = mode === "sign-up";
   const params = useSearchParams();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const next = safeReturnPath(params.get("redirect_url"));
+  const [google, setGoogle] = useState(false);
+  const [email, setEmail] = useState(false);
+  useEffect(() => {
+    // Keep email available when Google is disabled or Supabase settings are unreachable.
+    const abort = new AbortController();
+    fetch(SUPABASE_URL + "/auth/v1/settings", {
+      headers: { apikey: SUPABASE_KEY }, signal: abort.signal, cache: "no-store",
+    }).then(async res => {
+      if (res.ok && (await res.json()).external?.google === true) setGoogle(true);
+    }).catch(() => {});
+    return () => abort.abort();
+  }, []);
+
+  async function continueWithGoogle() {
+    setBusy(true);
+    setNotice("");
+    try {
+      const { error } = await getClient().auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + "/sign-in", queryParams: { prompt: "select_account" } },
+      });
+      if (!error) return;
+    } catch {
+      // Keep upstream details out of the form.
+    }
+    setBusy(false);
+    setNotice("Google sign-in could not start. Try again or use email.");
+  }
   useEffect(() => {
     const client = getClient();
-    if (window.location.hash.includes("error=")) setNotice("This link is invalid or expired. Request another confirmation email.");
+    if (window.location.hash.includes("error=") || params.has("error")) setNotice("Sign-in was cancelled or the link expired. Please try again.");
     const { data } = client.auth.onAuthStateChange((_, session) => {
       if (session) {
         endDemo();
@@ -136,9 +164,19 @@ function EmailAccount({ mode }: { mode: AuthMode }) {
       }
     });
     return () => data.subscription.unsubscribe();
-  }, [next]);
+  }, [next, params]);
   return <div className="flex flex-col gap-5">
-    <form className="flex flex-col gap-4" onSubmit={async e => {
+    {google && (
+      <button type="button" disabled={busy} className={secondary} onClick={continueWithGoogle}>
+        <GoogleMark /> Continue with Google
+      </button>
+    )}
+    {notice && <p role="status" className="text-ui text-fg-2">{notice}</p>}
+    {google && !email && (
+      <button type="button" disabled={busy} className="text-ui font-medium text-fg-2 hover:underline"
+        onClick={() => setEmail(true)}>Use email instead</button>
+    )}
+    {(!google || email) && <form className="flex flex-col gap-4" onFocus={() => setEmail(true)} onSubmit={async e => {
       e.preventDefault();
       const form = new FormData(e.currentTarget);
       const credentials = { email: String(form.get("email")).trim(), password: String(form.get("password")) };
@@ -157,16 +195,15 @@ function EmailAccount({ mode }: { mode: AuthMode }) {
       <Field label="Password" htmlFor="password" hint={signup ? "At least 8 characters" : undefined}>
         <Input id="password" name="password" type="password" minLength={signup ? 8 : undefined} required autoComplete={signup ? "new-password" : "current-password"} />
       </Field>
-      {notice && <p role="status" className="text-ui text-fg-2">{notice}</p>}
       <button type="submit" disabled={busy} className={primary}>{busy ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
-    </form>
+    </form>}
     <Divider>or</Divider>
     <DemoButton prominent={false} />
   </div>;
 }
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
-  if (HOSTED) return <EmailAccount mode={mode} />;
+  if (HOSTED) return <HostedAccount mode={mode} />;
   if (!AUTH_CONFIGURED) {
     return (
       <div className="flex flex-col gap-6">
