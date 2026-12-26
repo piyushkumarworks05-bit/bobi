@@ -15,10 +15,49 @@ OPS = {
     "fill_missing": {"tokens", "value"},
     "scale": {"factor"},
     "parse_date": {"formats"},
+    "to_number": {"strip"},
     "rename": {"name"},
     "drop_rows": set(),
     "deduplicate": {"columns"},
 }
+
+
+DATE_FORMATS = (
+    "%d/%m/%Y",
+    "%m/%d/%Y",
+    "%Y-%m-%d",
+    "%d-%b-%Y",
+    "%d-%m-%Y",
+    "%m-%d-%Y",
+    "%d.%m.%Y",
+    "%d %b %Y",
+    "%b %d, %Y",
+)
+_MINUS = str.maketrans({"\u2212": "-", "\u00a0": " ", "\u202f": " "})
+
+
+def to_number_text(value, strip):
+    """Turn text such as '₹1,23,456.50' or '(250)' into a plain number string, or None if it cannot."""
+    text = value.translate(_MINUS).strip()
+    negative = text.startswith("(") and text.endswith(")")
+    if negative:
+        text = text[1:-1]
+    for token in sorted(strip, key=len, reverse=True):
+        text = text.replace(token, "")
+    text = text.replace(",", "").replace(" ", "").strip()
+    if text.startswith("+"):
+        text = text[1:]
+    if text.endswith("-") and text[:-1].replace(".", "", 1).isdigit():
+        text, negative = text[:-1], not negative
+    body = text[1:] if text.startswith("-") else text
+    if not body or not body.replace(".", "", 1).isdigit() or body.startswith("."):
+        return None
+    if negative:
+        text = body if text.startswith("-") else "-" + body
+    try:
+        return render(number(text))
+    except EngineError:
+        return None
 
 
 def _validate(step, table):
@@ -67,9 +106,15 @@ def _validate(step, table):
     if op == "parse_date" and (
         not isinstance(args["formats"], list)
         or not args["formats"]
-        or any(f not in ("%d/%m/%Y", "%m/%d/%Y", "%Y-%m-%d") for f in args["formats"])
+        or any(f not in DATE_FORMATS for f in args["formats"])
     ):
-        raise EngineError("Choose explicit date formats: %d/%m/%Y, %m/%d/%Y, %Y-%m-%d.")
+        raise EngineError(f"Choose explicit date formats from: {', '.join(DATE_FORMATS)}.")
+    if op == "to_number" and (
+        not isinstance(args["strip"], list)
+        or len(args["strip"]) > 12
+        or not all(isinstance(t, str) and 1 <= len(t) <= 8 for t in args["strip"])
+    ):
+        raise EngineError("strip must list up to 12 short symbols to remove, for example ['₹', 'Rs.'].")
     if op == "rename" and (not isinstance(args["name"], str) or not args["name"].strip()):
         raise EngineError("Choose a nonblank column name.")
     if op == "deduplicate" and (
@@ -142,6 +187,13 @@ def apply_step(table, step):
                 elif op == "scale":
                     after = render(multiply(number(before), number(args["factor"])))
                     number(after)  # refuse results outside the supported numeric range
+                elif op == "to_number":
+                    after = to_number_text(before, args["strip"])
+                    if after is None:
+                        raise EngineError(
+                            f"Value at {row['_row_id']} cannot be read as a number after removing "
+                            "the approved symbols; no step applied."
+                        )
                 elif op == "parse_date":
                     possibilities = set()
                     for fmt in args["formats"]:

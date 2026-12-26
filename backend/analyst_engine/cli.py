@@ -61,6 +61,7 @@ def main(argv=None):
         if name == "delete-user":
             p.add_argument("--purge", action="store_true")
     sub.add_parser("list-users", help="List accounts")
+    sub.add_parser("run-watches", help="Refresh every watched link that is due (run from cron, e.g. hourly)")
     p = sub.add_parser("backup", help="Write a verified backup of the data folder (server stopped)")
     p.add_argument("--out", required=True, help="Backup file to write, e.g. backup.tar.gz")
     p = sub.add_parser("restore-backup", help="Restore a backup into the data folder")
@@ -99,6 +100,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command in ("create-user", "set-password", "delete-user", "list-users"):
         return _accounts(args)
+    if args.command == "run-watches":
+        from . import watch
+        from .api import _open_engine
+
+        engine = _open_engine(args.data_dir)
+        print(json.dumps(watch.run_due(engine), indent=2))
+        return
     if args.command in ("backup", "restore-backup"):
         from . import ops
 

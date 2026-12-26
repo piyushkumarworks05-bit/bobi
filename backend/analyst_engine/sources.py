@@ -61,7 +61,12 @@ def refresh(engine, dataset):
                 "This dataset was not imported from a remembered link, so there is nothing to refresh."
             ) from exc
         old_cols, old_rows = _columns(engine, dataset)
-    data, filename = remote.fetch(link["url"], Limits.from_env().max_bytes)
+    if link.get("db"):
+        from . import dbsource
+
+        data, filename, _cut = dbsource.fetch(link["db"], link["schema"], link["table"], Limits.from_env().max_bytes)
+    else:
+        data, filename = remote.fetch(link["url"], Limits.from_env().max_bytes)
     result = engine.ingest(data, filename, _options(old["import_options"]), True)
     match = next((d for d in result["datasets"] if d["table"] == old["table_name"]), None)
     if match is None:
@@ -73,7 +78,7 @@ def refresh(engine, dataset):
         engine._put(
             LINK,
             match["dataset_id"],
-            {"url": link["url"], "fetched_at": _now(), "refreshed_from": dataset},
+            {**{k: v for k, v in link.items() if k != "fetched_at"}, "fetched_at": _now(), "refreshed_from": dataset},
             record_id=f"srclink-{match['dataset_id']}",
         )
     same = new_cols == old_cols

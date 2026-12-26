@@ -108,8 +108,15 @@ HEAVY_PATTERNS = (
     ("POST", "/quick-start/apply"),
     ("POST", "/briefing/run"),
     ("POST", "/briefing/narrative"),
+    ("POST", "/experiment/run"),
+    ("POST", "/funnel/run"),
+    ("POST", "/stats/run"),
+    ("POST", "/briefing/patterns"),
+    ("POST", "/chat"),
     ("POST", "/api/import-url"),
+    ("POST", "/api/db/import"),
     ("POST", "/refresh"),
+    ("POST", "/watches/run-due"),
 )
 
 

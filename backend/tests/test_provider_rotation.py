@@ -3,7 +3,8 @@ import pytest
 from analyst_engine.analysis.providers import default_provider, EngineError
 
 
-def test_auto(monkeypatch):
+@pytest.mark.parametrize("first,second", [(429, 503), (404, 410), (410, 404)])
+def test_auto(monkeypatch, first, second):
     monkeypatch.delenv("ANALYST_PROVIDER", raising=False)
     for name in ("GEMINI", "GROQ", "NVIDIA"):
         monkeypatch.setenv(name + "_API_KEY", name.lower())
@@ -14,11 +15,11 @@ def test_auto(monkeypatch):
         if req.url.host == "generativelanguage.googleapis.com":
             assert req.headers["x-goog-api-key"] == "gemini"
             assert "authorization" not in req.headers
-            return httpx.Response(429)
+            return httpx.Response(first)
         assert "x-goog-api-key" not in req.headers
         if req.url.host == "api.groq.com":
             assert req.headers["authorization"] == "Bearer groq"
-            return httpx.Response(503)
+            return httpx.Response(second)
         assert req.url.host == "integrate.api.nvidia.com"
         assert req.headers["authorization"] == "Bearer nvidia"
         return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})

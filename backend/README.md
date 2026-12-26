@@ -1,6 +1,6 @@
 # Review First — data analysis engine
 
-**New in 0.7.0: trend, customers, web-link import, optional AI summary (see docs/BRIEFING.md).**
+**New in 1.0.0: guided cleaning, A/B and funnel screens, charts, patterns (seasons, cohorts, customer groups), read-only PostgreSQL source, chained links, regression interactions. 0.9.0: correlation, regression (linear and logistic), group tests, unusual values, a proper forecast range. 0.8.0: A/B test readout, funnels, event dates, scheduled refresh, sign-off (see docs/CHANGES.md).**
 
 **New in 0.5.0: [business briefing](docs/BRIEFING.md) and [launch checklist](docs/LAUNCH.md).**
 

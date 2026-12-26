@@ -5,6 +5,7 @@ repeat. Everything is computed exactly (fractions), then re-checked by an indepe
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from datetime import timedelta
 from decimal import Decimal, localcontext
@@ -12,6 +13,7 @@ from fractions import Fraction
 
 import duckdb
 
+from . import stats
 from .compute import BLANK, exact_sum, period_end, period_start  # noqa: F401
 from .format import period_label
 
@@ -49,7 +51,10 @@ def trend(periods, granularity):
     nxt = complete[-1]["end"] + timedelta(days=1)
     nxt = period_start(nxt, granularity)
     steady = r2 is not None and r2 >= STEADY_R2 and slope != 0
-    low, high = forecast - 2 * spread, forecast + 2 * spread
+    # proper 95% prediction range: t value, residual spread and distance from the middle of the data
+    lever = math.sqrt(1 + 1 / n + float((Fraction(n) - mx) ** 2 / sxx))
+    half = Fraction(stats.t_quantile(0.95, n - 2) * float(spread) * lever).limit_denominator(10**6)
+    low, high = forecast - half, forecast + half
     return {
         "periods_used": n,
         "first": complete[0]["label"],
@@ -189,6 +194,12 @@ def verify_deeper(result, keys, granularity):
             record("trend intercept", _close(icpt, t["intercept"]), float(t["intercept"]), icpt)
             if t["r2"] is not None:
                 record("trend fit", _close(r2, t["r2"]), float(t["r2"]), r2)
+            nn, mean_i, sxx_, syy_, sxy_ = con.execute(
+                "SELECT count(*), avg(i), regr_sxx(y::DOUBLE, i), regr_syy(y::DOUBLE, i), regr_sxy(y::DOUBLE, i) FROM p"
+            ).fetchone()
+            s2 = max(0.0, (syy_ - sxy_ * sxy_ / sxx_) / (nn - 2))
+            half = stats.t_quantile(0.95, nn - 2) * math.sqrt(s2) * math.sqrt(1 + 1 / nn + (nn - mean_i) ** 2 / sxx_)
+            record("forecast range", _close(half, float(t["high"] - t["forecast"])), half, float(t["high"] - t["forecast"]))
         if u:
             n = len(complete)
             latest, biggest = con.execute(

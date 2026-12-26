@@ -178,7 +178,7 @@ def create_app(directory="data", require_login=None, verifier=None):
             app.state.data_lock.release()
 
     app = FastAPI(
-        title="Review-first analyst · Modules 1–8", lifespan=lifespan, docs_url=None, redoc_url=None
+        title="Review-first analyst Â· Modules 1â€“8", lifespan=lifespan, docs_url=None, redoc_url=None
     )
     hosts = ["localhost", "127.0.0.1", "testserver", "[::1]"]
     hosts += [h.strip() for h in os.getenv("ANALYST_ALLOWED_HOSTS", "").split(",") if h.strip()]
@@ -380,11 +380,73 @@ def create_app(directory="data", require_login=None, verifier=None):
             body.remember,
         )
 
+    @app.get("/api/db/connections")
+    def db_connections():
+        from . import dbsource
+
+        return {"connections": dbsource.connections()}
+
+    @app.get("/api/db/{name}/tables")
+    async def db_tables(name: str):
+        from . import dbsource
+
+        return {"tables": await run_in_threadpool(dbsource.tables, name)}
+
+    @app.post("/api/db/import")
+    async def db_import(request: Request, body: dict):
+        from . import dbsource
+
+        return await run_in_threadpool(
+            dbsource.import_table,
+            request.app.state.engine,
+            str(body.get("connection", "")),
+            str(body.get("schema", "")),
+            str(body.get("table", "")),
+            ImportOptions(header=True),
+            bool(body.get("remember", False)),
+        )
+
     @app.post("/api/datasets/{dataset}/refresh")
     async def refresh_from_link(dataset: str, request: Request):
         from . import sources
 
         return await run_in_threadpool(sources.refresh, request.app.state.engine, dataset)
+
+    @app.put("/api/watches")
+    def watch_set(body: dict, request: Request):
+        from . import watch
+
+        return watch.set_watch(request.app.state.engine, body)
+
+    @app.get("/api/watches")
+    def watch_list(request: Request):
+        from . import watch
+
+        return {"watches": watch.list_watches(request.app.state.engine)}
+
+    @app.post("/api/watches/{origin}/stop")
+    def watch_stop(origin: str, body: dict, request: Request):
+        from . import watch
+
+        return watch.stop_watch(request.app.state.engine, origin, str(body.get("actor", "")))
+
+    @app.post("/api/watches/run-due")
+    async def watch_run_due(request: Request):
+        from . import watch
+
+        return await run_in_threadpool(watch.run_due, request.app.state.engine)
+
+    @app.get("/api/alerts")
+    def alerts_list(request: Request, all: bool = False):
+        from . import watch
+
+        return {"alerts": watch.list_alerts(request.app.state.engine, open_only=not all)}
+
+    @app.post("/api/alerts/{alert_id}/acknowledge")
+    def alert_ack(alert_id: str, body: dict, request: Request):
+        from . import watch
+
+        return watch.acknowledge(request.app.state.engine, alert_id, body.get("actor"))
 
     @app.post("/api/analysis/projects/{project}/tables/{alias}/replace")
     def replace_project_table(project: str, alias: str, body: ReplaceTableInput, request: Request):
@@ -429,6 +491,36 @@ def create_app(directory="data", require_login=None, verifier=None):
     @app.post("/api/datasets/{dataset}/proposals")
     def propose(dataset: str, body: ProposalInput, request: Request):
         return request.app.state.engine.propose(dataset, body.base_version, body.steps)
+
+    @app.get("/api/datasets/{dataset}/autoclean")
+    def autoclean_plan(dataset: str, request: Request, day_first: bool = True):
+        from . import autoclean
+
+        engine = request.app.state.engine
+        with engine.lock:
+            version = engine._dataset(dataset)["current_version"]
+            table, _ = engine._load(dataset, version)
+            out = autoclean.plan(table, day_first)
+        out.update(dataset_id=dataset, base_version=version)
+        for item in out["items"]:
+            item.pop("phase", None)
+        return out
+
+    @app.post("/api/datasets/{dataset}/autoclean/steps")
+    def autoclean_steps(dataset: str, body: dict, request: Request):
+        from . import autoclean
+
+        engine = request.app.state.engine
+        ids = body.get("item_ids")
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            raise EngineError("Send the list of cleaning items to apply.")
+        with engine.lock:
+            version = engine._dataset(dataset)["current_version"]
+            if body.get("base_version") not in (None, version):
+                raise EngineError("The data changed since this list was made. Reload the list.")
+            table, _ = engine._load(dataset, version)
+            steps = autoclean.steps_for(table, ids, body.get("day_first", True) is not False)
+        return {"dataset_id": dataset, "base_version": version, "steps": steps}
 
     @app.get("/api/proposals/{proposal}")
     def proposal(proposal: str, request: Request):

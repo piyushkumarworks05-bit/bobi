@@ -79,6 +79,7 @@ class Link(_Model):
     right_table: str
     left_key: str
     right_key: str
+    via: str | None = None
     columns: list[str] = Field(min_length=1, max_length=linking.MAX_LINK_COLUMNS)
     accept_orphans: bool = False
 
@@ -372,12 +373,22 @@ def confirm_setup(engine, project, actor, confirmed, context, mapping, approve_v
                     "format. Choose another format or clean the dates first."
                 )
         linked_names, link_reports = {}, []
+        earlier = {}
         for link in mapping["links"]:
             if link["right_table"] not in tables or link["right_table"] == mapping["table"]:
                 raise EngineError("A linked table must be another table of this project.")
+            if link["right_table"] in earlier:
+                raise EngineError("Each other table can be linked once.")
+            via = link.get("via")
+            if via is None:
+                left_cols = cols
+            elif via in earlier:
+                left_cols = {c["id"]: c for c in tables[via].columns}
+            else:
+                raise EngineError("A link can only go through a table linked earlier in the list.")
             right = tables[link["right_table"]]
             rcols = {c["id"]: c["name"] for c in right.columns}
-            if link["left_key"] not in cols or link["right_key"] not in rcols:
+            if link["left_key"] not in left_cols or link["right_key"] not in rcols:
                 raise EngineError("A link key column was not found.")
             if any(c not in rcols or c == link["right_key"] for c in link["columns"]):
                 raise EngineError("A linked column was not found in the other table.")
@@ -388,8 +399,8 @@ def confirm_setup(engine, project, actor, confirmed, context, mapping, approve_v
                 linked_names[linking.linked_id(link["right_table"], c)] = _title(
                     f"{link['right_table']} {rcols[c]}"
                 )
-            _, report = linking.apply_links(table.rows, tables, [link])
-            link_reports.append(report[0])
+            earlier[link["right_table"]] = True
+        _, link_reports = linking.apply_links(table.rows, tables, mapping["links"])
         known = {**{c: cols[c]["name"] for c in cols}, **linked_names}
         if mapping["customer"]:
             if mapping["customer"] not in cols:

@@ -115,7 +115,8 @@ def register_product_routes(app: FastAPI, verifier):
 
     @app.get(PREFIX + "/health")
     def health():
-        return {"status": "ok"}
+        from .. import __version__
+        return JSONResponse({"status": "ok"}, headers={"X-BOBI-Engine": __version__})
 
     @app.get(PREFIX + "/projects")
     async def list_projects(request: Request):

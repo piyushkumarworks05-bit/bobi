@@ -31,3 +31,19 @@ folder is kept beside it). Test a restore before you need one.
 
 ## Before real customers
 Build and run the Docker image once; try a real file of the kind your users have; set one alert on `/readyz`.
+
+
+## Scheduled refresh (0.8.0)
+To use watches, run this from cron (for example every hour) against the same data folder:
+
+    python -m analyst_engine.cli --data-dir /path/to/data run-watches
+
+Alerts appear in the "Sign-off, refresh and alerts" panel (GET /api/alerts). The command exits
+after one pass and refreshes at most 5 watches per run. Do not set ANALYST_ALLOW_LOCAL_URLS in production.
+
+## Database source (1.0.0, optional)
+Set `ANALYST_DB_<NAME>` (for example ANALYST_DB_SHOP) as a host secret to a PostgreSQL URL such as
+`postgresql://reader:PASSWORD@host:5432/db?sslmode=require`. Use a role with SELECT only on the
+tables you want to expose. Never put this value in the data folder, the browser or chat. Install
+`psycopg2-binary` (`pip install 'analyst-engine[database]'`). Optional: ANALYST_DB_MAX_ROWS,
+ANALYST_DB_TIMEOUT_SECONDS. Tested here against a real local PostgreSQL 16, not your hosting.

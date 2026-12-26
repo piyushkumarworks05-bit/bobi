@@ -190,7 +190,8 @@ def _deeper(w, result, label):
             )
             if t["low"] is not None:
                 facts.update(low=w.amount(t["low"]), high=w.amount(t["high"]))
-                text += f", most likely between {facts['low']} and {facts['high']}"
+                facts["level"] = "95%"
+                text += f", with a {facts['level']} range of {facts['low']} to {facts['high']}"
             text += ". This is an estimate from a straight line, not a fact."
             options = [
                 (

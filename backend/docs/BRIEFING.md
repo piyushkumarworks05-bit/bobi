@@ -42,3 +42,28 @@ your configured AI provider. Only paragraphs whose numbers all appear in the cit
 
 ## Limits (v1)
 One table, no joins, no AI-written narrative, PDF font covers Latin and the rupee sign only.
+
+
+## A/B tests, funnels, events, watches and sign-off (0.8.0)
+See docs/CHANGES.md (Release 0.8.0) for what each does and its endpoints. In short: the A/B readout
+refuses to give a winner when the split is off, users are in both groups, or there are too few
+users; funnels count people exactly; event dates are context, never proof of cause; watches only
+raise alerts and never swap data by themselves; sign-off needs a second person.
+
+
+## Statistics and regression (0.9.0)
+See docs/CHANGES.md (Release 0.9.0). Correlation, "what goes with this metric" (linear and logistic
+regression), group comparison and unusual values, all re-checked in SQL and worded as links, never
+causes. A regression with too few rows, repeated columns or a column that gives the outcome away is
+refused with a reason rather than shown.
+
+## Patterns, charts, chained links (1.0.0)
+See docs/CHANGES.md (Release 1.0.0). Patterns run after a confirmed briefing setup:
+POST .../briefing/patterns. A link can use `via` to reach a table through another linked table.
+
+## Ask a question (1.1.0)
+After the briefing setup is confirmed, the "Ask a question" panel answers questions such as
+"Why did sales drop in March?" or "Which region was lowest in March?". Numbers are computed
+exactly and re-checked a second way; each reply shows its assumptions and verification status.
+Endpoints: POST/GET `/api/analysis/projects/{project}/chat`, POST `.../chat/clear`.
+Pass the signed-in person as `actor`. No model is involved.

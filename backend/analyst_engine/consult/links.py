@@ -16,7 +16,7 @@ import duckdb
 from ..errors import EngineError
 
 NO_MATCH = "(no match)"
-MAX_LINKS = 2
+MAX_LINKS = 4
 MAX_LINK_COLUMNS = 3
 
 
@@ -61,14 +61,27 @@ def check_link(left_rows, right_rows, left_key, right_key, left_name="", right_n
     }
 
 
+def _source(link):
+    return link.get("via") or None
+
+
 def apply_links(rows, tables, links):
-    """Return copies of the main rows with the linked columns added, plus one report per link."""
+    """Return copies of the main rows with the linked columns added, plus one report per link.
+
+    A link may go through an earlier linked table (``via``): main -> A -> B. Each hop is a
+    many-to-one lookup, so the number of main rows never changes.
+    """
     out = [dict(r) for r in rows]
     reports = []
+    hits_of = {None: list(rows)}  # table alias -> the matching row for each main row (None = no match)
     for link in links:
+        via = _source(link)
+        if via not in hits_of:
+            raise EngineError("A link can only go through a table linked earlier in the list.")
+        left_rows = [r if r is not None else {} for r in hits_of[via]]
         right = tables[link["right_table"]]
         report = check_link(
-            rows,
+            left_rows,
             right.rows,
             link["left_key"],
             link["right_key"],
@@ -82,14 +95,15 @@ def apply_links(rows, tables, links):
             )
         lookup = {key_of(r.get(link["right_key"])): r for r in right.rows}
         lookup.pop(None, None)
-        for row, src in zip(out, rows):
-            hit = lookup.get(key_of(src.get(link["left_key"])))
+        found = [lookup.get(key_of(src.get(link["left_key"]))) for src in left_rows]
+        hits_of[link["right_table"]] = found
+        for row, hit in zip(out, found):
             for column in link["columns"]:
                 value = hit.get(column) if hit else None
                 row[linked_id(link["right_table"], column)] = (
                     value if hit and (value or "").strip() else (None if hit else NO_MATCH)
                 )
-        reports.append({**report, "right_table": link["right_table"]})
+        reports.append({**report, "right_table": link["right_table"], "via": via})
     return out, reports
 
 
@@ -101,7 +115,7 @@ def _name(table, column):
 
 
 def verify_links(rows, linked_rows, tables, links):
-    """Redo each lookup as a database LEFT JOIN and compare it with what was attached."""
+    """Redo every lookup as database LEFT JOINs (following any chain) and compare with what was attached."""
     checks = []
 
     def record(name, expected, got):
@@ -112,40 +126,63 @@ def verify_links(rows, linked_rows, tables, links):
     record("linked rows equal main rows", len(rows), len(linked_rows))
     if len(rows) != len(linked_rows):
         return checks  # nothing can be compared row by row
-    for link in links:
-        right = tables[link["right_table"]]
-        con = duckdb.connect(":memory:")
-        try:
-            con.execute("CREATE TABLE l(i INTEGER, k VARCHAR)")
-            con.executemany(
-                "INSERT INTO l VALUES (?,?)",
-                [(i, key_of(r.get(link["left_key"]))) for i, r in enumerate(rows)],
-            )
+    con = duckdb.connect(":memory:")
+    try:
+        main_cols = sorted({link["left_key"] for link in links if not _source(link)})
+        con.execute(
+            "CREATE TABLE m(i INTEGER" + "".join(f", m{j} VARCHAR" for j in range(len(main_cols))) + ")"
+        )
+        con.executemany(
+            "INSERT INTO m VALUES (?" + ",?" * len(main_cols) + ")",
+            [(i, *[key_of(r.get(c)) for c in main_cols]) for i, r in enumerate(rows)],
+        )
+        select, joins, where_name = ["m.i"], [], {}
+        for n, link in enumerate(links):
+            right = tables[link["right_table"]]
             cols = link["columns"]
+            need = sorted({lk["left_key"] for lk in links if _source(lk) == link["right_table"]})
             con.execute(
-                "CREATE TABLE r(k VARCHAR, "
-                + ", ".join(f"c{j} VARCHAR" for j in range(len(cols)))
+                f"CREATE TABLE r{n}(k VARCHAR"
+                + "".join(f", c{j} VARCHAR" for j in range(len(cols)))
+                + "".join(f", x{j} VARCHAR" for j in range(len(need)))
                 + ")"
             )
             con.executemany(
-                "INSERT INTO r VALUES (?" + ",?" * len(cols) + ")",
+                f"INSERT INTO r{n} VALUES (?" + ",?" * (len(cols) + len(need)) + ")",
                 [
-                    (key_of(r.get(link["right_key"])), *[r.get(c) for c in cols])
+                    (
+                        key_of(r.get(link["right_key"])),
+                        *[r.get(c) for c in cols],
+                        *[key_of(r.get(c)) for c in need],
+                    )
                     for r in right.rows
                     if key_of(r.get(link["right_key"])) is not None
                 ],
             )
-            joined = con.execute(
-                "SELECT l.i, r.k IS NOT NULL, "
-                + ", ".join(f"r.c{j}" for j in range(len(cols)))
-                + " FROM l LEFT JOIN r ON l.k = r.k ORDER BY l.i"
-            ).fetchall()
-        finally:
-            con.close()
+            where_name[link["right_table"]] = (n, need)
+            via = _source(link)
+            if via is None:
+                left = f"m.m{main_cols.index(link['left_key'])}"
+            else:
+                vn, vneed = where_name[via]
+                left = f"r{vn}.x{vneed.index(link['left_key'])}"
+            joins.append(f"LEFT JOIN r{n} ON {left} = r{n}.k")
+            select.append(f"r{n}.k IS NOT NULL")
+            select.extend(f"r{n}.c{j}" for j in range(len(cols)))
+        joined = con.execute(
+            "SELECT " + ", ".join(select) + " FROM m " + " ".join(joins) + " ORDER BY m.i"
+        ).fetchall()
+    finally:
+        con.close()
+    for n, link in enumerate(links):
+        offset = 1 + sum(1 + len(lk["columns"]) for lk in links[:n])
+        cols = link["columns"]
         record(f"{link['right_table']}: one result per main row", len(rows), len(joined))
         wrong = 0
-        for i, hit, *values in joined:
-            for column, value in zip(cols, values):
+        for i, row in enumerate(joined):
+            hit = row[offset]
+            for j, column in enumerate(cols):
+                value = row[offset + 1 + j]
                 got = linked_rows[i][linked_id(link["right_table"], column)]
                 want = (value if (value or "").strip() else None) if hit else NO_MATCH
                 wrong += got != want

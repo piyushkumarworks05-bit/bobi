@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+from . import charts
+
 STATUS_TEXT = {
     "VERIFIED": "Every number was calculated twice, by independent routes, and both agree.",
     "PRELIMINARY": "Some numbers could not be double-checked. Treat them as provisional.",
@@ -95,6 +97,7 @@ def html_report(b):
         out.append("</div>")
     if b["periods"]:
         out.append(f"<h2>By {e(b['granularity'])}</h2>{_bars(b)}")
+        out.extend(charts.svg(sp) for sp in charts.specs_for_briefing(b))
         out.append(
             "<table><tr><th>Period</th><th class='n'>Total</th><th class='n'>Records</th><th>Covered</th></tr>"
         )
@@ -264,6 +267,9 @@ def pdf_report(b):
                 [55 * mm, 45 * mm, 25 * mm, 35 * mm],
             )
         )
+        for sp in charts.specs_for_briefing(b):
+            story.append(Spacer(1, 4 * mm))
+            story.append(charts.drawing(sp, f))
     for seg in b["segments"]:
         story.append(Paragraph(x(f"By {seg['dimension']}"), h2))
         story.append(
