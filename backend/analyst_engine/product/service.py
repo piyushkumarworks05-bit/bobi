@@ -311,6 +311,9 @@ class ProductService:
         """Answer one question through the engine's checked question path (see ask.py)."""
         with project_lock(project_id):
             p = self._ready(project_id, owner)
+            from .. import provider_check
+            if message == "Check AI connections once" and provider_check.allowed(project_id):
+                return ask.reply(provider_check.run())
             try:
                 provider = providers()
             except EngineError as exc:
@@ -331,6 +334,10 @@ class ProductService:
             except EngineError as exc:
                 return ask.failure(exc)
             result = ask.answer(self.engine, p, record)
+            if result["text"] == ask.UNREACHABLE and provider_check.allowed(project_id):
+                import re
+                code = re.search(r"HTTP [0-9]{3}|timeout|rate limited|network|timed out", str(record.get("error")))
+                result["text"] += " " + provider.name + " " + (code.group() if code else "unknown")
             self.store.save(p)
             return result
 
