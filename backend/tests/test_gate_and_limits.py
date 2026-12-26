@@ -117,3 +117,8 @@ def test_busy_answer_over_http(tmp_path, monkeypatch):
             data={"options": '{"header":true}'},
         )
         assert ok.status_code == 200
+
+
+def test_product_chat_only_takes_the_owner_slot():
+    assert not is_heavy("POST", "/api/v1/projects/p_example/chat")
+    assert is_heavy("POST", "/api/chat")

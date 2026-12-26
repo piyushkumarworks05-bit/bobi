@@ -121,6 +121,10 @@ HEAVY_PATTERNS = (
 
 
 def is_heavy(method, path):
+    # Product chat already takes a slot for the verified owner in product.routes.
+    # Taking a second slot here would block a single-worker server on itself.
+    if path.startswith("/api/v1/projects/") and path.rstrip("/").endswith("/chat"):
+        return False
     if not path.startswith("/api/"):
         return False
     for verb, marker in HEAVY_PATTERNS:
