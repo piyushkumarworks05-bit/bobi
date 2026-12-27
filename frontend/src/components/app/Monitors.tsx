@@ -44,6 +44,8 @@ export function Monitors(){
       <p>{item.notice} {item.snapshot&&<Link className="underline" href={"/app/p/"+item.snapshot}>Review snapshot</Link>}</p>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} variant="secondary" onClick={()=>update(item.id,"check")}>Check now</Button>
+        <Button disabled={busy} variant="secondary" onClick={()=>update(item.id,item.background?"unsubscribe":"subscribe")}>{item.background?"Disable scheduled emails":"Request daily background checks and email alerts"}</Button>
+        {item.background&&<p>Requested for your verified account email. Delivery requires a configured server scheduler.</p>}
         {item.notice&&<Button disabled={busy} variant="ghost" onClick={()=>update(item.id,"dismiss")}>Dismiss</Button>}
         <Button disabled={busy} variant="ghost" onClick={()=>update(item.id,"stop")}>Stop monitoring</Button>
       </div>

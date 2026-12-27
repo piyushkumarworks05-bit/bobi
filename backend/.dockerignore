@@ -19,3 +19,5 @@
 !analyst_engine/**
 **/__pycache__
 **/*.pyc
+!bobi_models.py
+!bobi_scheduler.py

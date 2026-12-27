@@ -61,7 +61,7 @@ export default function Privacy() {
       <section>
         <h2>Sources, reviews and exports</h2>
         <p>When monitoring is enabled, the source reference is saved in your encrypted workspace.
-          New snapshots are separate projects. Stopping checks removes the saved monitoring reference.
+          Optional scheduled checks can run while signed out. Brevo processes the verified email address for requested notifications. World Bank comparisons share country, sector and year only. New snapshots are separate projects. Stopping checks removes the saved monitoring reference.
           Successful SQL statements are retained in project history. Review files share a briefing snapshot with the chosen account.
           Deleting a project does not recall files that have already been downloaded or shared.</p>
       </section>

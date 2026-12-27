@@ -23,13 +23,25 @@ Windows SQL uses a separate subprocess for approved canonical plans, including t
 - Approve a comparison from a verified briefing with two complete periods, review its SQL and choose an industry. Select a product column to enable price and quantity analysis. Inspect each stage, enter dated observations at context, and review exceptions. Hypothesis generation and presentation require an AI service. Replay uses the original engine checks. Regenerating the briefing resets the active investigation and invitation.
 - Exchange encrypted .bobi sign-off files. Reviewers find their account ID on Home. A project owner downloads the request and shares it privately. The named reviewer downloads a response for the owner to apply. Files expire after seven days. The server binds each response to one invitation and rejects reuse. File exchange does not grant workspace access.
 - The baseline includes seasonal repeat where history supports it. Compare horizons up to twelve periods, validation errors and historical ranges. The optional cash-flow model requires a revenue measure, cost and growth assumptions. Treat the modeled outcomes as scenarios.
-- Opt in to monitoring when importing a public link or approved PostgreSQL source. The app polls while open and visible. A changed source produces a new project for human review. No scheduler runs after all browsers close.
+- Opt in to monitoring when importing a public link or approved PostgreSQL source. The app polls while open and visible. A changed source produces a new project for human review. Background polling requires a separate subscription and configured worker.
 - SQL assistance shares schema and the user's question plus optional current SQL with an AI provider. The preview uses EXPLAIN QUERY PLAN. The user executes the draft separately.
 
-## Outstanding acceptance
+## Advanced analysis
 
-The test suite exercises synthetic source data, owner isolation, simulated providers, real SQL, export parsing, the first investigation step and replay. Full live provider validation, completing an investigation with hosted AI, larger-file stress testing and secure unattended scheduling remain separate operational tasks. This release does not provide external industry benchmarks, automatic multi-sheet relationship discovery, every native restoration workflow, a full multivariate forecasting suite or standalone customer lifetime value models.
+Inside Insights, open Business briefing and advanced analysis, then Forecasts, customers, benchmarks and data recovery. Analyses use the reviewed table before order exclusions. Ridge scenarios aggregate monthly totals and compare rolling one-step errors with a last-value baseline. Customer inactivity uses three months without a purchase. Estimated revenue lifetime assumes constant first-lapse risk and excludes margin and discounting.
+
+World Bank comparisons use annual sector value added growth for one country and year. Supply matching annual growth percentages only. Custom references require a source. XLSX discovery checks first-row headings in visible sheets for overlapping keys and does not merge sheets. Restoration copies a historical table through CSV into a new project. It does not copy annotations, relationships, workbook formulas or analysis history.
+
+## Optional scheduled worker
+
+Run python bobi_scheduler.py hourly from backend using an isolated trusted cron environment with the same dependency set and data access configuration. Keep the service role out of the web client. Set SUPABASE_URL, WORKSPACE_SECRET, BOBI_SERVICE_ROLE_KEY (legacy server role JWT), BOBI_SCHEDULE_OWNERS (comma-separated account UUIDs), BOBI_SENDER (verified Brevo sender), BOBI_SMTP_LOGIN and BOBI_SMTP_PASSWORD through a server secret manager. Set matching database access variables for approved database sources. Do not commit credentials. No external scheduler is provisioned by this repository.
+
+A ready monitored project must also opt in on Home. Checks are due daily. A change or failed fetch queues a generic notification for the confirmed account email. A failed mail attempt is retried on the next pass. A concurrent revision after delivery may cause duplicate email. Monitor worker exit codes and workspace size. Test with a staging owner before enrolling users.
+
+## Acceptance scope
+
+Tests use simulated AI and SMTP, real local SQL, an encrypted hosted workspace with simulated Supabase, and a 15,000-row analytics case. Live provider-by-provider checks, live email and concurrency testing require deployed infrastructure.
 
 ## Local checks
 
-Run npm run typecheck -- --incremental false in frontend. Run python -m pytest tests/test_bobi_sql.py tests/test_bobi_consulting.py tests/test_bobi_forecast.py tests/test_bobi_investigation.py tests/test_hosted.py in backend with the project dependencies. The hosted tests mock Supabase, remote fetch and model responses. SQL computation and report rendering run locally. These checks do not establish live service availability.
+Run npm run typecheck -- --incremental false in frontend. Run python -m pytest tests/test_bobi_models.py tests/test_bobi_sql.py tests/test_bobi_consulting.py tests/test_bobi_forecast.py tests/test_bobi_investigation.py tests/test_hosted.py in backend with the project dependencies. The hosted tests mock Supabase, remote fetch and model responses. SQL computation and report rendering run locally. These checks do not establish live service availability.

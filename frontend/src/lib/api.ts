@@ -23,7 +23,7 @@ export type Status = {
   error: string | null;
 };
 
-export type Monitor = {id:string;name:string;ready:boolean;notice:string;snapshot?:string;due:number};
+export type Monitor = {background?:boolean;id:string;name:string;ready:boolean;notice:string;snapshot?:string;due:number};
 export type ProjectSummary = {
   project_id: string;
   name: string;

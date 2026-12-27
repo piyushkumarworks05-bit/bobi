@@ -1,6 +1,7 @@
 "use client";
 
 import {useState, type FormEvent} from "react";
+import {Models} from "./Models";
 import {ReviewFiles} from "./ReviewFiles";
 import {Investigation,type InvestigationState} from "./Investigation";
 import {api} from "@/lib/api";
@@ -134,6 +135,7 @@ export function Studio({id,version}:{id:string;version:string}) {
   return <details className="surface min-w-0 space-y-4 rounded-card p-5 text-ui" onToggle={e=>{if(e.currentTarget.open&&!setup&&!busy)void work(load);}}>
     <summary className="cursor-pointer font-semibold">Business briefing and advanced analysis</summary>
     {setup&&t&&<>
+      <Models key={version} id={id} version={version} columns={columns}/>
       <label>Analysis<select disabled={busy} className={field} value={mode} onChange={e=>{
         setMode(e.target.value);setError("");setOutput(e.target.value==="brief"&&setup.brief.verification?{...setup.brief,forecast:setup.forecast}:undefined);
       }}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>

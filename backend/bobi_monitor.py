@@ -21,7 +21,7 @@ def connect(app,fetch):
         now=time.time()
         return {"items":[{"id":p["project_id"],"name":p["name"],"due":m["due"],
                           "ready":p["stage"]=="ready" and m["due"]<=now,
-                          "notice":m["notice"],"snapshot":m["snapshot"]}
+                          "background":m.get("background",False),"notice":m["notice"],"snapshot":m["snapshot"]}
                          for p in request.state.workspace.store.list(owner) if (m:=p.get("monitor"))]}
 
     @app.post("/api/v1/projects/{project_id}/monitor")
@@ -40,32 +40,48 @@ def connect(app,fetch):
                 if action=="stop":
                     del p["monitor"]
                 elif action=="dismiss":
-                    m.update(notice="",snapshot=None)
+                    m.update(notice="",snapshot=None,pending=False)
                 elif action in ("due","check"):
                     ws._ready(project_id,owner)
                     if action=="due" and now<m["due"]:
                         return {"updated":False}
                     if now-m.get("checked",0)<60:
                         raise ApiFailure(429,"Wait a minute before checking this source again.")
-                    m.update(due=now+86400,checked=now)
-                    try:
-                        data,filename=fetch(ws,owner,m["source"])
-                    except ApiFailure:
-                        m["notice"]="Refresh failed. Check the source and access permissions."
-                    else:
-                        digest=sha256(data).hexdigest()
-                        if digest!=m["digest"]:
-                            pid=ws.create(owner,p["name"][:145]+" · "+time.strftime("%Y-%m-%d",time.gmtime(now)),
-                                          p.get("business_type","other"),p.get("goal") or "Review new data")["project_id"]
-                            result=ws.upload(pid,owner,data,filename)
-                            if result["status"]=="failed":
-                                raise ApiFailure(422,"The changed file needs new import settings.")
-                            rows=ws._get(pid,owner)["rows"]
-                            m.update(snapshot=pid,digest=digest,notice=f"New data awaiting review. {rows} rows before review.")
-                        elif not m.get("snapshot"):
-                            m["notice"]="Source unchanged."
+                    refresh(ws,owner,p,m,fetch,now)
+                elif action in ("subscribe","unsubscribe"):
+                    m["background"]=action=="subscribe"
+                    m.pop("pending",None)
                 else:
                     raise ApiFailure(422,"Unknown monitor action.")
                 ws.store.save(p)
                 return {"updated":True}
         return await run_in_threadpool(run)
+
+
+def refresh(ws,owner,p,m,fetch,now):
+    m.update(due=now+86400,checked=now)
+    try:
+        data,filename=fetch(ws,owner,m["source"])
+    except ApiFailure:
+        m["notice"]="Refresh failed. Check the source and access permissions."
+    else:
+        digest=sha256(data).hexdigest()
+        if digest!=m["digest"]:
+            pid=ws.create(owner,p["name"][:145]+" · "+time.strftime("%Y-%m-%d",time.gmtime(now)),
+                          p.get("business_type","other"),p.get("goal") or "Review new data")["project_id"]
+            ws.header={"yes":True,"no":False}.get(m["source"].get("header"),True if m["source"].get("source") else None)
+            ws.sheet=m["source"].get("sheet") or None
+            result=ws.upload(pid,owner,data,filename)
+            if result["status"]=="failed":
+                raise ApiFailure(422,"The changed file needs new import settings.")
+            rows=ws._get(pid,owner)["rows"]
+            m.update(snapshot=pid,digest=digest,notice=f"New data awaiting review. {rows} rows before review.")
+        elif not m.get("snapshot"):
+            m["notice"]="Source unchanged."
+
+    if m.get("background") and (m.get("snapshot") or m["notice"].startswith("Refresh failed")):
+        if m.get("notified") != m["notice"]+str(m.get("snapshot")):
+            m["pending"]=True
+    elif not m.get("snapshot"):
+        m.pop("pending",None)
+        m.pop("notified",None)

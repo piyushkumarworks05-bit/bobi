@@ -136,6 +136,9 @@ def connect(app):
                 project["analysis"] = link
                 workspace.store.save(project)
             key = link["project"]
+            if action == "models" and body.confirmed:
+                import bobi_models
+                return bobi_models.run(workspace,project,owner,body.config)
             if action == "profile":
                 return engine.report(project["dataset_id"],version)
             if action == "audit":

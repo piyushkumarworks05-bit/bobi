@@ -143,6 +143,8 @@ def test_decisions(monkeypatch):
         assert book["Data"].max_row == 21
         assert studio("profile")["row_count"] == 20
         assert studio("audit")
+        assert version in studio("models",config={"model":"versions"})["lines"]
+        assert "copied" in studio("models",config={"model":"restore","snapshot":version})["lines"][0]
         assert studio("chat",message="What changed?")["messages"]
         assert not studio("clear")["messages"]
         assert studio("patterns")["verification"]["status"] == "VERIFIED"
