@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowRight, ArrowUp, ShieldCheck, Sparkles } from "lucide-react";
 import { api, ApiError, type ChatReply } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { IconButton } from "@/components/ui/Button";
+import { Button, IconButton } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Form";
 import { FindingLabel } from "@/components/ui/Pill";
 import { EvidenceSheet } from "@/components/app/EvidenceSheet";
 import { ChartView, DataTable, ErrorState } from "@/components/app/parts";
+import { SqlEditor } from "@/components/app/SqlEditor";
 import { useReadyData } from "@/components/app/useReadyData";
 
 /*
@@ -59,10 +60,19 @@ function Reply({ reply, onEvidence }: { reply: ChatReply; onEvidence: (url: stri
 
 export default function AskPage() {
   const { id, data, error, fallback } = useReadyData(api.chatSuggestions);
+  const [sqlMode, setSqlMode] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const [evidence, setEvidence] = useState<string | null>(null);
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("objective")) return;
+    let active = true;
+    api.getInsights(id).then(d => {
+      if (active && d.objective) setText(current => current || d.objective || "");
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [id]);
   const next = useRef(1);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -72,16 +82,18 @@ export default function AskPage() {
     if (messages.length) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages.length, pending]);
 
-  if (error) return <ErrorState message={error} action={fallback} />;
 
-  async function send(message: string) {
+
+  async function send(message: string, decision?: {plan: string; approve: boolean}) {
     const m = message.trim();
     if (!m || pending) return;
     setText("");
     setMessages((list) => [...list, { id: next.current++, role: "you", text: m }]);
     setPending(true);
     try {
-      const reply = await api.chat(id, m);
+      const reply = decision
+        ? await api.decidePlan(id, decision.plan, decision.approve)
+        : await api.chat(id, m);
       setMessages((list) => [...list, { id: next.current++, role: "bobi", reply }]);
     } catch (e) {
       setMessages((list) => [
@@ -107,6 +119,11 @@ export default function AskPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col gap-6">
+      <div className="flex gap-2" role="group" aria-label="Query mode">
+        <Button variant={sqlMode ? "secondary" : "primary"} aria-pressed={!sqlMode} onClick={() => setSqlMode(false)}>Ask BOBI</Button>
+        <Button variant={sqlMode ? "primary" : "secondary"} aria-pressed={sqlMode} onClick={() => setSqlMode(true)}>SQL</Button>
+      </div>
+      {sqlMode ? <SqlEditor key={id} id={id} /> : error ? <ErrorState message={error} action={fallback} /> : <>
       {messages.length === 0 ? (
         <section className="rise flex flex-1 flex-col items-start justify-end gap-6 pt-6">
           <span className="inline-flex size-12 items-center justify-center rounded-full bg-ink text-on-ink">
@@ -160,6 +177,20 @@ export default function AskPage() {
               {m.role === "bobi" && (
                 <div className="surface w-full max-w-full rounded-[22px] rounded-bl-[8px] p-5">
                   <Reply reply={m.reply} onEvidence={setEvidence} />
+                  {m.reply.plan_id && (
+                    <div className="mt-4 space-y-3 border-t border-line pt-4">
+                      <details className="text-ui text-fg-2">
+                        <summary className="cursor-pointer">Review analysis details</summary>
+                        <pre className="mt-2 overflow-auto whitespace-pre-wrap break-all text-meta">{JSON.stringify(m.reply.plan, null, 2)}</pre>
+                      </details>
+                      {messages.at(-1)?.id === m.id && (
+                        <div className="flex flex-wrap gap-3">
+                          <Button disabled={pending} onClick={() => send("Run this analysis", {plan: m.reply.plan_id!, approve: true})}>Approve and run</Button>
+                          <Button disabled={pending} variant="secondary" onClick={() => send("Dismiss plan", {plan: m.reply.plan_id!, approve: false})}>Dismiss</Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
               {m.role === "error" && (
@@ -172,7 +203,7 @@ export default function AskPage() {
           {pending && (
             <li className="flex" aria-label="Working on your answer">
               <div className="surface flex w-2/3 flex-col gap-3 rounded-[22px] rounded-bl-[8px] p-5">
-                <p className="text-ui text-fg-2">Reading your question, running it and checking the result…</p>
+                <p className="text-ui text-fg-2">Checking your request…</p>
                 <Skeleton className="h-3 w-full" />
                 <Skeleton className="h-3 w-4/5" />
               </div>
@@ -211,6 +242,7 @@ export default function AskPage() {
       </form>
 
       <EvidenceSheet url={evidence} title="The rows behind this answer" onClose={closeEvidence} />
+      </>}
     </div>
   );
 }

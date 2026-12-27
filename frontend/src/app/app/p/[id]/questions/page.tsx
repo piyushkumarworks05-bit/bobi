@@ -207,9 +207,9 @@ function QuestionCard({
           Back
         </Button>
         <div className="ml-auto flex flex-wrap items-center gap-3">
-          <Button variant="secondary" onClick={onSkip} disabled={saving}>
+          {q.required ? <span className="self-center text-meta text-fg-2">Answer required</span> : <Button variant="secondary" onClick={onSkip} disabled={saving}>
             Skip
-          </Button>
+          </Button>}
           <Button onClick={onSave} disabled={!selected || saving} iconRight={<CornerDownLeft size={15} strokeWidth={1.75} aria-hidden />}>
             {saving ? "Saving…" : lastOpen ? "Save and review" : "Save and next"}
           </Button>
@@ -239,7 +239,7 @@ function Summary({
   onConfirm: () => void;
   confirming: boolean;
 }) {
-  const open = questions.filter((q) => !q.answer).length;
+  const open = questions.filter((q) => !q.answer || (q.required && q.answer.skipped)).length;
   const skipped = questions.filter((q) => q.answer?.skipped).length;
   return (
     <section className="surface rise flex flex-col gap-6 rounded-card p-6 sm:p-8" aria-labelledby="summary-title">
@@ -249,7 +249,7 @@ function Summary({
         </h2>
         <p className="mt-2 text-body text-fg-2">
           {open > 0
-            ? `${open} still need an answer. Answer or skip them, then confirm.`
+            ? `${open} still need an answer. Review required choices before confirming.`
             : skipped > 0
               ? `You skipped ${skipped}. I'll leave those values as they are.`
               : "Everything is answered. Confirm and I'll start the analysis."}

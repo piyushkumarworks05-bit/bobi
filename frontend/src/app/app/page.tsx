@@ -1,4 +1,5 @@
 "use client";
+import {ReviewFiles} from "@/components/app/ReviewFiles";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -121,11 +122,13 @@ export default function HomePage() {
           <Plus aria-hidden size={18} strokeWidth={1.75} />
           Upload a file
         </Link>
+        <ReviewFiles/>
       </section>
     );
   }
 
   return (
+    <>
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {projects.map((p, i) => (
         <ProjectCard key={p.project_id} p={p} i={i} />
@@ -140,5 +143,7 @@ export default function HomePage() {
         </Link>
       </li>
     </ul>
+    <ReviewFiles/>
+    </>
   );
 }

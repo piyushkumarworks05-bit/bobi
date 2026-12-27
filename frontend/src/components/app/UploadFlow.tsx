@@ -52,6 +52,15 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
   const [businessType, setBusinessType] = useState("ecommerce");
+  const [monitor,setMonitor]=useState(false);
+  const [sourceMode,setSourceMode]=useState("file");
+  const [url,setUrl]=useState("");
+  const [source,setSource]=useState("");
+  const [catalog,setCatalog]=useState<string[]>([]);
+  useEffect(()=>{ if(sourceMode==="database") api.sources().then(d=>setCatalog(d.sources)).catch(()=>setFormError("Could not load database sources.")); },[sourceMode]);
+  const [draftId, setDraftId] = useState(projectId);
+  const [header, setHeader] = useState("");
+  const [sheet, setSheet] = useState("");
   const [goal, setGoal] = useState("");
   const [dragging, setDragging] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: "form" });
@@ -96,19 +105,34 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
       setNameError("Give this analysis a name.");
       bad = true;
     }
-    if (!file) {
+    if (sourceMode==="file" && !file) {
       setFileError(fileError ?? "Choose a file to analyse.");
       bad = true;
     }
-    if (bad || !file) return;
+    if (bad || (sourceMode==="file" && !file)) return;
+    if ((sourceMode==="url"&&!url.trim()) || (sourceMode==="database"&&!source)) {
+      setFormError("Choose a source before importing.");return;
+    }
+    if (sourceMode==="file" && file && /[.](csv|tsv|xlsx)$/i.test(file.name) && !header) {
+      setFormError("Choose whether the first row contains column names.");
+      return;
+    }
+    if (!draftId && !goal.trim()) {
+      setFormError("Describe the business decision you want to make.");
+      return;
+    }
 
     try {
       const id =
-        projectId ??
+        draftId ??
         (await api.createProject({ name: name.trim(), business_type: businessType, goal: goal.trim() })).project_id;
       setStatus(null);
+      setDraftId(id);
       setPhase({ kind: "working", id });
-      const res = await api.uploadFile(id, file);
+      const res = sourceMode!=="file" ? await api.importSource(id,sourceMode==="url"?{url,header,sheet,monitor}:{source,monitor}) : await api.uploadFile(id, file!, "?" + new URLSearchParams({
+        header: /[.](csv|tsv|xlsx)$/i.test(file!.name) ? header : "",
+        sheet: /[.]xlsx$/i.test(file!.name) ? sheet : "",
+      }));
       if (res.status === "failed") {
         setPhase({ kind: "failed", error: res.error ?? null });
         return;
@@ -128,7 +152,25 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
   return (
     <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
       <div className="flex flex-col gap-3">
-        <label
+        <label className="text-ui">Data source
+          <select value={sourceMode} onChange={e=>{setSourceMode(e.target.value);setFormError(null);setFileError(null);}} className="mt-1 block w-full rounded-input border border-line bg-surface p-3">
+            <option value="file">Upload file</option>
+            <option value="url">Google Sheets or public HTTPS file</option>
+            <option value="database">PostgreSQL</option>
+          </select>
+        </label>
+        {sourceMode==="url"&&<label className="text-ui">Public link
+          <input type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://" className="my-2 block w-full rounded-input border border-line bg-surface p-3"/>
+          Use only public data you have permission to share. Do not include access keys.
+        </label>}
+        {sourceMode==="database"&&<label className="text-ui">Approved table or view
+          <select value={source} className="mt-1 block w-full rounded-input border border-line bg-surface p-3" onChange={e=>setSource(e.target.value)}>
+            <option value="">{catalog.length?"Choose a source":"No sources assigned to this account"}</option>
+            {catalog.map(x=><option key={x}>{x}</option>)}
+          </select>
+        </label>}
+        {sourceMode!=="file"&&<label className="text-ui"><input type="checkbox" checked={monitor} onChange={e=>setMonitor(e.target.checked)}/> Remember the source in my encrypted workspace and check daily while signed in with BOBI open. Changes create separate projects for review.</label>}
+        {sourceMode==="file"&&<label
           htmlFor={dropId}
           onDragOver={(e) => {
             e.preventDefault();
@@ -179,7 +221,7 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
           <span id={`${dropId}-hint`} className="text-meta text-fg-3">
             CSV, TSV, Excel or JSON · up to 2 MB
           </span>
-        </label>
+        </label>}
         {fileError && (
           <p id={`${dropId}-err`} role="alert" className="flex items-center gap-2 text-ui text-down">
             <X aria-hidden size={14} strokeWidth={2} /> {fileError}
@@ -188,7 +230,7 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
       </div>
 
       <div className="surface flex flex-col gap-6 rounded-card p-6">
-        {!projectId && (
+        {!draftId && (
           <>
             <Field label="Name" htmlFor={`${uid}-name`} hint={nameError ? undefined : "Something you'll recognise later."}>
               <Input
@@ -222,10 +264,10 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
               </div>
             </fieldset>
 
-            <Field label="What do you want to find out?" htmlFor={`${uid}-goal`} hint="Optional. It helps me pick what to look at first.">
+            <Field label="What do you want to find out?" htmlFor={`${uid}-goal`} hint="Describe the decision this analysis should support.">
               <textarea
                 id={`${uid}-goal`}
-                value={goal}
+                required maxLength={2000} value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 rows={3}
                 placeholder="e.g. Why did revenue jump in August?"
@@ -235,13 +277,27 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
           </>
         )}
 
-        {projectId && (
+        {draftId && (
           <div>
             <h2 className="text-h4 font-semibold">Add your data</h2>
             <p className="mt-2 text-ui text-fg-2">This project has no file yet. Upload one to start the checks.</p>
           </div>
         )}
 
+        {(sourceMode==="url" || (sourceMode==="file" && file && /[.](csv|tsv|xlsx)$/i.test(file.name))) && (
+          <div className="grid gap-3 text-ui">
+            <label>First row
+              <select required className="mt-1 block w-full rounded-input border border-line bg-surface p-3" value={header} onChange={e => setHeader(e.target.value)}>
+                <option value="">Select the first row type</option>
+                <option value="yes">Column names</option>
+                <option value="no">Data values</option>
+              </select>
+            </label>
+            {(sourceMode==="url" || (file && /[.]xlsx$/i.test(file.name))) && <label>Sheet name for a multi-sheet workbook
+              <input className="mt-1 block w-full rounded-input border border-line bg-surface p-3" value={sheet} onChange={e => setSheet(e.target.value)} />
+            </label>}
+          </div>
+        )}
         <div className="mt-auto flex flex-col gap-3">
           {formError && (
             <p role="alert" className="text-ui text-down">
@@ -252,7 +308,7 @@ export function UploadFlow({ projectId }: { projectId?: string }) {
             {projectId ? "Upload and check" : "Start analysis"}
           </Button>
           <p className="text-center text-meta text-fg-2">
-            I&rsquo;ll check the file and ask before changing anything. Your original is always kept.
+            You can undo automatic formatting fixes before confirming. Your original is always kept.
           </p>
         </div>
       </div>

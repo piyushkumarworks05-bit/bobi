@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams, usePathname, useRouter } from "next/navigation";
+import { Monitors } from "./Monitors";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3,
@@ -681,6 +682,7 @@ function Frame({ children }: { children: ReactNode }) {
       <Sidebar />
       <main id="main" className="glass flex min-w-0 flex-1 flex-col rounded-shell">
         <TopBar />
+        <Monitors/>
         <div className="flex-1 px-8 pb-10 max-md:px-5 max-md:pb-8">{children}</div>
       </main>
       <MobileTabs />

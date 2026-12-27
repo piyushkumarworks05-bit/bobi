@@ -52,10 +52,19 @@ export default function Privacy() {
         <p>
           When you ask a question in Ask, we send your question, your column names, a short profile of the data and a
           few sample rows to Google Gemini, Groq or NVIDIA. If a service is unavailable or rate limited, another listed provider may receive the same request. The AI reads the question and words the answer;
-          every number is computed and checked on our server. Nothing goes to an AI provider unless you use Ask.
+          every number is computed and checked on our server. When you request an AI briefing summary, the business name, goal and findings including figures are sent to the provider.
+          SQL assistance sends your request, column names and any SQL you choose to include. AI-assisted investigation steps share analysis evidence.
+          Review the material for sensitive details before using these features.
         </p>
       </section>
 
+      <section>
+        <h2>Sources, reviews and exports</h2>
+        <p>When monitoring is enabled, the source reference is saved in your encrypted workspace.
+          New snapshots are separate projects. Stopping checks removes the saved monitoring reference.
+          Successful SQL statements are retained in project history. Review files share a briefing snapshot with the chosen account.
+          Deleting a project does not recall files that have already been downloaded or shared.</p>
+      </section>
       <section>
         <h2>How long we keep it, and deleting it</h2>
         <p>

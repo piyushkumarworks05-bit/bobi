@@ -23,6 +23,7 @@ export type Status = {
   error: string | null;
 };
 
+export type Monitor = {id:string;name:string;ready:boolean;notice:string;snapshot?:string;due:number};
 export type ProjectSummary = {
   project_id: string;
   name: string;
@@ -54,6 +55,7 @@ export type Question = {
   question: string;
   why: string;
   severity: Severity;
+  required?: boolean;
   similar_count: number;
   preview: Preview | null;
   options: Option[];
@@ -77,6 +79,7 @@ export type Finding = {
 };
 
 export type Insights = {
+  recommendations?: string[]; objective?: string; skipped?: string[]; source?: string; version?: string;
   summary: string;
   warnings: string[];
   kpis: Kpi[];
@@ -95,11 +98,15 @@ export type Chart = {
   y_ticks?: { value: number; label: string }[];
 };
 
-export type Dashboard = { charts: Chart[] };
+export type Dashboard = { charts: Chart[]; version?:string; columns?:{id:string;name:string}[]; views?:Record<string,Record<string,string>> };
 
 export type Evidence = { columns: string[]; rows: string[][]; note: string };
 
+export type Draft={sql:string;explanation:string;plan:string[]};
+export type SqlLibrary = {history:string[]; saved:string[]};
+export type SqlResult = SqlLibrary & {columns: string[]; rows: string[][]; truncated: boolean};
 export type ChatReply = {
+  plan_id?: string; plan?: Record<string, unknown>;
   text: string;
   table: { columns: string[]; rows: string[][] } | null;
   chart: Chart | null;
@@ -140,6 +147,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError("Can't reach the engine. Check that the backend is running.", 0);
   }
 
+  if (res.ok && path.includes("/report/")) return await res.blob() as T;
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const message =
@@ -213,6 +221,8 @@ const mock = {
     return { deleted: true };
   },
 
+  async sources():Promise<{sources:string[]}> { return {sources:[]}; },
+  async importSource(_id:string,_body:object):Promise<{status:Stage;error?:string}> {throw new Error("Use a signed-in project.");},
   async uploadFile(_id: string, _file: File): Promise<{ file_id: string; status: Stage; error?: string }> {
     store.stage = "checking";
     await wait(1800);
@@ -311,6 +321,18 @@ const mock = {
     return pick("GET /projects/{id}/chat/suggestions");
   },
 
+  async monitors():Promise<{items:Monitor[]}>{return {items:[]};},
+  async monitor(_id:string,_action:string){return {updated:false};},
+  async identity():Promise<{owner:string}> {throw new Error("Sign in to review a briefing.");},
+  async review<T>(_action:string,_body:object):Promise<T>{throw new Error("Sign in to review a briefing.");},
+  async studio<T>(_id:string, _action:string, _body:object):Promise<T> { throw new Error("Use a saved project."); },
+  async briefingPdf(_id:string,_kind="pdf"):Promise<Blob> { throw new Error("Use a saved project."); },
+  async draft(_id:string,_body:object):Promise<Draft>{throw new Error("Sign in for SQL help.");},
+  async saveQuery(_id:string,_sql:string,_save:boolean):Promise<{saved:string[]}> {throw new Error("Use a saved project.");},
+  async sqlSchema(_id: string): Promise<SqlLibrary & {columns: string[]; count: number}> { throw new Error("Sign in and upload a file to run SQL."); },
+  async runSql(_id: string, _sql: string, _lookup=""): Promise<SqlResult> { throw new Error("SQL requires a saved project."); },
+  async report(_id: string, _kind: "pdf" | "pptx"): Promise<Blob> { throw new Error("Reports require a saved project"); },
+  async decidePlan(_id: string, _plan: string, _approve: boolean): Promise<ChatReply> { throw new Error("Demo plans are unavailable"); },
   async chat(_id: string, _message: string): Promise<ChatReply> {
     await wait(600);
     if (store.stage !== "ready") notReady();
@@ -328,10 +350,12 @@ export const api = USE_MOCK || (HOSTED && hasDemoCookie())
       createProject: (body: NewProject) => request<{ project_id: string }>("/projects", json(body)),
       /** Deletes the project for good: its file, every version, answers, insights and Ask history. */
       deleteProject: (id: string) => request<{ deleted: boolean }>(`/projects/${id}`, { method: "DELETE" }),
-      uploadFile: (id: string, file: File) => {
+      sources: () => request<{sources:string[]}>("/projects/sources/catalog"),
+      importSource: (id:string,body:object) => request<{status:Stage;error?:string}>(`/projects/${id}/source`,json(body)),
+      uploadFile: (id: string, file: File, options = "") => {
         const form = new FormData();
         form.append("file", file);
-        return request<{ file_id: string; status: Stage; error?: string }>(`/projects/${id}/files`, {
+        return request<{ file_id: string; status: Stage; error?: string }>(`/projects/${id}/files${options}`, {
           method: "POST",
           body: form,
         });
@@ -350,6 +374,18 @@ export const api = USE_MOCK || (HOSTED && hasDemoCookie())
       getEvidence: (url: string) => request<Evidence>(url.replace(/^\/api\/v1/, "")),
       /** Starter questions built from the project's own columns. */
       chatSuggestions: (id: string) => request<{ suggestions: string[] }>(`/projects/${id}/chat/suggestions`),
+      monitors:()=>request<{items:Monitor[]}>("/projects/monitor/status/all"),
+      monitor:(id:string,action:string)=>request<{updated:boolean}>(`/projects/${id}/monitor`,json({action})),
+      identity:()=>request<{owner:string}>("/projects/reviews/identity/me"),
+      review:<T>(action:string,body:object)=>request<T>(`/projects/reviews/files/${action}`,json(body)),
+      studio: <T>(id:string, action:string, body:object) => request<T>(`/projects/${id}/studio/${action}`, json(body)),
+      briefingPdf: (id:string,kind="pdf") => request<Blob>(`/projects/${id}/studio/report/${kind}`),
+      draft:(id:string,body:object)=>request<Draft>(`/projects/${id}/sql/chat`,json(body)),
+      saveQuery: (id:string,sql:string,save:boolean) => request<{saved:string[]}>(`/projects/${id}/queries`,json({sql,save})),
+      sqlSchema: (id: string) => request<SqlLibrary & {columns: string[]; count: number}>(`/projects/${id}/sql`),
+      runSql: (id: string, sql: string, lookup="") => request<SqlResult>(`/projects/${id}/sql`, json({sql,lookup})),
+      report: (id: string, kind: "pdf" | "pptx",brand="",accent="11695E") => request<Blob>(`/projects/${id}/report/${kind}?${new URLSearchParams({brand,accent})}`),
+      decidePlan: (id: string, plan_id: string, approve: boolean) => request<ChatReply>(`/projects/${id}/decision`, json({plan_id, approve})),
       chat: (id: string, message: string) => request<ChatReply>(`/projects/${id}/chat`, json({ message })),
     };
 

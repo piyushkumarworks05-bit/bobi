@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { AlertTriangle, ArrowRight } from "lucide-react";
+import { Studio } from "@/components/app/Studio";
+import { BusinessReview } from "@/components/app/BusinessReview";
 import { api, type Finding } from "@/lib/api";
 import { Skeleton } from "@/components/ui/Form";
 import { KpiCard } from "@/components/ui/KpiCard";
@@ -58,7 +60,7 @@ function FindingRow({ f, onEvidence, i }: { f: Finding; onEvidence: () => void; 
 }
 
 export default function InsightsPage() {
-  const { data, error, slow, fallback } = useReadyData(api.getInsights);
+  const { id, data, error, slow, fallback } = useReadyData(api.getInsights);
   const [evidence, setEvidence] = useState<Finding | null>(null);
   const closeEvidence = useCallback(() => setEvidence(null), []);
 
@@ -69,6 +71,8 @@ export default function InsightsPage() {
 
   return (
     <div className="flex flex-col gap-8">
+      <BusinessReview id={id} data={data} />
+      {data.version && <Studio key={id+data.version} id={id} version={data.version} />}
       {data.warnings.length > 0 && (
         <section
           aria-label="Things to know"
@@ -125,6 +129,10 @@ export default function InsightsPage() {
         </ul>
       </section>
 
+      {!!data.recommendations?.length && <section className="space-y-3">
+        <h2 className="text-h4 font-semibold">Suggested next steps</h2>
+        <ul className="list-disc space-y-2 pl-5 text-body">{data.recommendations.map((step,i) => <li key={i}>{step}</li>)}</ul>
+      </section>}
       <EvidenceSheet
         url={evidence?.evidence_url ?? null}
         title={evidence?.title ?? ""}
