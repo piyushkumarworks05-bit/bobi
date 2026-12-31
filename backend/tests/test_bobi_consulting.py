@@ -11,7 +11,7 @@ from test_product_ask import Scripted, SMALL
 def test_decisions(monkeypatch):
     orders = SMALL + (b"A9,2026-03-21,c7,Email,100,Delivered\n"
                       b"A10,2026-03-22,c8,Organic,100,Delivered\n")
-    orders += b"".join(f"A{i},2026-03-23,c{i},Email,{i},Delivered\n".encode() for i in range(11,21))
+    orders += b"".join(f"A{i},2026-03-23,c{i},Email,{i},Delivered\n".encode() for i in range(11,23))
     for key, value in dict(SUPABASE_URL="https://example.invalid", SUPABASE_PUBLISHABLE_KEY="sb_publishable_test",
                            WORKSPACE_SECRET="x"*32, ANALYST_CORS_ORIGINS="https://example.org").items():
         monkeypatch.setenv(key, value)
@@ -55,10 +55,17 @@ def test_decisions(monkeypatch):
             path = p+"/questions/"+q["id"]+"/answer"
             if q["required"]:
                 assert c.post(path, json={"option_id": None}).status_code == 422
-            assert c.post(path, json={"option_id": q["options"][0]["id"] if q["required"] else None}).is_success
+            # The large 450 sale is real and already in major currency units.
+            options=[o["id"] for o in q["options"]]
+            chosen="keep" if "keep" in options else options[0]
+            assert c.post(path, json={"option_id":chosen if q["required"] else None}).is_success
         assert c.post(p+"/confirm").is_success
         assert c.get(p+"/insights").json()["objective"] == "Compare channels"
 
+        overview=c.get(p+"/insights").json()
+        assert overview["kpis"][0]["value"]=="2,048.00"
+        assert any("status exclusions" in w for w in overview["warnings"])
+        assert c.get(p+"/evidence/"+overview["findings"][0]["id"]).is_success
         endpoint = p + "/sql"
         class Writer:
             def complete(self,messages,schema):
@@ -75,7 +82,7 @@ def test_decisions(monkeypatch):
             assert c.post(endpoint, json={"sql": bad}).status_code == 422
         totals = c.post(endpoint, json={"sql": "SELECT channel, SUM(revenue) FROM data GROUP BY channel"})
         assert totals.is_success, totals.text
-        assert {r[0]: float(r[1]) for r in totals.json()["rows"]} == {"Organic": 900, "Email": 1655}
+        assert {r[0]: float(r[1]) for r in totals.json()["rows"]} == {"Organic": 900, "Email": 1148}
         assert int(c.post(endpoint, json={"sql": "SELECT COUNT(*) FROM data"}).json()["rows"][0][0]) > 0
         from io import BytesIO
         from pypdf import PdfReader
@@ -106,7 +113,7 @@ def test_decisions(monkeypatch):
         setup = studio("setup")
         ids = {col["name"]:col["id"] for col in setup["columns"]}
         chart = studio("save-chart",message="Revenue",config={"measure":ids["revenue"],"operation":"sum","group":ids["channel"]})
-        assert chart["matched"]==20 and chart["chart"]["series"][0]["values"]==[1655,900]
+        assert chart["matched"]==20 and chart["chart"]["series"][0]["values"]==[1148,900]
         assert "Revenue" in c.get(p+"/dashboard").json()["views"]
         assert not studio("remove-chart",message="Revenue")["views"]
         assert studio("outliers",config={"columns":[ids["revenue"]]})["verification"]
@@ -129,6 +136,7 @@ def test_decisions(monkeypatch):
         payload={"token":answer,"project":invitation["project"]}
         assert c.post(files+"apply",json=payload).json()["status"]=="approved"
         assert c.post(files+"apply",json=payload).status_code==409
+        assert "/plan" in c.post(p+"/chat",json={"message":"/help"}).json()["text"]
         class Summary:
             name, model = "test", "summary"
             def complete(self,messages,schema):
@@ -141,6 +149,9 @@ def test_decisions(monkeypatch):
         from openpyxl import load_workbook
         book = load_workbook(BytesIO(c.get(p+"/studio/report/xlsx").content))
         assert book["Data"].max_row == 21
+        assert book["KPIs"]["B2"].value=="2,048.00"
+        assert book["Action plan"].max_row==4
+        assert "Business review" in book.sheetnames
         assert studio("profile")["row_count"] == 20
         assert studio("audit")
         assert version in studio("models",config={"model":"versions"})["lines"]
@@ -166,5 +177,5 @@ def test_decisions(monkeypatch):
         result = c.post(decision, json=body)
         assert result.is_success and "explain" in provider.phases, result.text
         chart = result.json()["chart"]
-        assert dict(zip(chart["x"], chart["series"][0]["values"])) == {"Organic": 900, "Email": 1655}
+        assert dict(zip(chart["x"], chart["series"][0]["values"])) == {"Organic": 900, "Email": 1148}
         assert c.post(decision, json=body).status_code == 409

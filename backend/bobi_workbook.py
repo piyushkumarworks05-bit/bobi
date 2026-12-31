@@ -38,8 +38,11 @@ def workbook(project, table, briefing, forecast):
     add("Overview", ["Project",project["name"]], [
         ["Objective",project.get("goal")],["Source",project["filename"]],
         ["Version",project["verified_version"]],["Summary",info["summary"]],
-        ["Scope","Data includes all reviewed rows. Metrics may exclude selected statuses."],
+        ["Scope","Reviewed version. See warnings for legacy exclusions."],
         *[["Warning",w] for w in info["warnings"]]])
+    if info.get("audit"):
+        add("Business review",["Area","Finding"],((title,line) for title,lines in info["audit"] for line in lines))
+        add("Action plan",["Day","Action"],((s["day"],s["text"]) for s in info["strategy"]))
     add("KPIs",["Measure","Display value","Change","Notes"],
         ([k["label"],k["value"],k.get("change"),k.get("note")] for k in info["kpis"]))
     add("Findings",["Type","Finding","Details","Evidence reference"],
@@ -52,8 +55,9 @@ def workbook(project, table, briefing, forecast):
         add("Periods",["Period","Total","Complete"],([p["label"],float(p["total"]),p["complete"]]
                                                    for p in briefing["periods"]))
     if forecast:
-        add("Forecast",["Model","Through","Period ahead","Baseline","Validation MAE"],
-            ([forecast["method"],forecast["through"],i,n,forecast["mae"]] for i,n in enumerate(forecast["baseline"],1)))
+        add("Forecast",["Model","Through","Period ahead","Projection","Test MAE","Last value MAE","Training windows","Tests","Use","Lower","Upper"],
+            ([v["method"],forecast["through"],v["h"],n,v["error"],v["naive"],v["windows"],v["tested"],v["status"],*(band or [None,None])]
+             for v,n,band in zip(forecast["validation"],forecast["horizon"],forecast["bands"])))
     add("Data",[c["name"] for c in table.columns],([row.get(c["id"]) for c in table.columns] for row in table.rows))
     stream=BytesIO()
     book.save(stream)

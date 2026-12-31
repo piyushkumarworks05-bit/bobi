@@ -108,6 +108,10 @@ def analyze(table, cfg):
                          "Compare matching units, populations and time periods. Source has not been independently verified."]}
     date=column("date")
     customer=column("customer") if mode=="retention" else None
+    if customer:
+        from analyst_engine.product.columns import words
+        label=next(c["name"] for c in table.columns if c["id"]==customer)
+        check(not words(label) & {"type","segment","category","group","age","gender","region"},"Select individual customer identifiers, not a classification.")
     drivers=cfg.get("drivers",[]) if not customer else []
     check(isinstance(drivers,list) and all(isinstance(x,str) and x in fields for x in drivers),"Invalid predictors.")
     if not customer:
@@ -167,6 +171,10 @@ def analyze(table, cfg):
     check(-100<=growth<=100,"Use a monthly driver change between -100 and 100 percent.")
     lines=[f"Monthly totals · ridge regression · last three one-month forecasts with unchanged drivers: MAE {mean(errors):,.2f} vs naïve {base:,.2f}.",
            f"All driver totals change by {growth:g}% monthly. Assumes complete months. Scenario only."]
+    if base<=mean(errors):
+        lines.append(f"Prefer the simpler last-value baseline ({matrix[-1,0]:,.2f} per month) on this three-period test. Driver scenarios below are exploratory.")
+    else:
+        lines.append("The driver model had lower error on this short test. Validate before relying on it.")
     for h in range(1,13):
         estimate=predict(matrix,matrix[-1,1:]*(1+growth/100)**h)
         check(math.isfinite(estimate),"Unstable forecast.")

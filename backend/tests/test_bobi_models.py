@@ -9,7 +9,7 @@ def test_models_and_hosted_size():
     table=SimpleNamespace(columns=[dict(id=k,name=k) for k in rows[0]],rows=rows)
     assert int(query(table,"SELECT COUNT(*) FROM data")["rows"][0][0])==15000
     config=dict(target="amount",date="day",drivers=["driver"])
-    assert len(analyze(table,dict(config,model="forecast"))["lines"])==14
+    assert len(analyze(table,dict(config,model="forecast"))["lines"])==15
     assert "lifetime" in analyze(table,dict(config,model="retention",customer="buyer"))["lines"][-1]
     assert "15.5000" in analyze(table,dict(config,model="benchmark",reference=10,source="test"))["lines"][1]
 

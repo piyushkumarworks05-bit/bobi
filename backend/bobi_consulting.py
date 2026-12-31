@@ -3,6 +3,7 @@ from fastapi import Request, Response
 from bobi_windows_sql import execute_approved
 from bobi_sql import query
 import bobi_studio
+import bobi_performance
 import bobi_sources
 import bobi_reviews
 import bobi_sql_assist
@@ -43,6 +44,27 @@ class Consulting(ProductService):
             raise ApiFailure(422, "This workbook has multiple sheets. Enter the sheet name to analyse.")
         return result
 
+    def _prepare(self,p):
+        super()._prepare(p)
+        bobi_performance.interview(self.engine.read_table(p['dataset_id'],p['working_version']),p)
+        bobi_performance.configure_scope(p)
+
+    def _ready(self,project_id,owner):
+        p=super()._ready(project_id,owner)
+        if p.get("performance_version") != p["verified_version"] or p.get("advisor_revision")!=1:
+            table=self.engine.read_table(p["dataset_id"],p["verified_version"])
+            info,dashboard,evidence=bobi_performance.review(table,p)
+            old=p.get("evidence",{})
+            for f in p.get("insights",{}).get("findings",[]):
+                if f.get("label")=="correlation" and f["id"] in old:
+                    info["findings"].append(f)
+                    evidence[f["id"]]=old[f["id"]]
+            evidence.update({q["id"]:old[q["id"]] for q in p["questions"] if q["id"] in old})
+            p.update(advisor_revision=1,insights=info,dashboard=dashboard,evidence=evidence,performance_version=p["verified_version"])
+        from bobi_decisions import refresh
+        refresh(p)
+        return p
+
     def questions(self, project_id, owner):
         result = super().questions(project_id, owner)
         for q in result["questions"]:
@@ -62,7 +84,11 @@ class Consulting(ProductService):
         for q in p["questions"]:
             if not q["answer"] or (required(q) and not q["answer"].get("option_id")):
                 raise ApiFailure(422, "Review before confirming: " + q["title"])
-        return super().confirm(project_id, owner)
+        bobi_performance.configure_scope(p)
+        self.store.save(p)
+        result=super().confirm(project_id,owner)
+        self.store.save(self._ready(project_id,owner))
+        return result
 
     def dashboard(self, project_id, owner):
         p = self._ready(project_id,owner)
@@ -81,6 +107,9 @@ class Consulting(ProductService):
 
     def chat(self, project_id, owner, message, providers):
         p = self._ready(project_id, owner)
+        if message.strip().startswith("/"):
+            from bobi_decisions import command
+            return ask.reply(command(self,p,owner,message))
         actor = owner_actor(owner)
         try:
             provider = providers()
@@ -97,8 +126,9 @@ class Consulting(ProductService):
             description = "Proposed analysis: " + plan["interpretation"]
             if any(q["id"] == "q_status" and (q.get("answer") or {}).get("option_id") == "exclude"
                    for q in p["questions"]):
-                description += ("\n\nInsights excludes selected order statuses. Ask starts with all rows. "
-                                "Check the plan filters before comparing totals.")
+                description += ("\n\nConfirmed exclusions apply. " if p.get("uniform_scope") else
+                                "\n\nLegacy analysis includes excluded statuses. ")
+                description += "Check the plan filters before comparing totals."
             result = {**ask.reply(description),
                       "plan_id": record["id"], "plan": plan}
         else:
@@ -208,7 +238,7 @@ def create_app():
                 if key:
                     brief=bobi_studio.service.latest_briefing(service.engine,key,False)
                     data["projection"]=bobi_studio.forecast(brief)
-                    data["strategy"]=bobi_studio.strategy(brief)
+                    data.setdefault("strategy",bobi_studio.strategy(brief))
                 brand=request.query_params.get("brand","").strip()
                 accent=request.query_params.get("accent","11695E")
                 if not re.fullmatch("[0-9a-fA-F]{6}",accent) or len(brand)>32 or not (brand or "BOBI").isprintable():
