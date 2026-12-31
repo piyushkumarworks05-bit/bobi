@@ -112,7 +112,8 @@ class Consulting(ProductService):
             return ask.reply(command(self,p,owner,message))
         actor = owner_actor(owner)
         try:
-            provider = providers()
+            from bobi_totals import total_provider
+            provider = total_provider(p,message) or providers()
             if getattr(provider, "key", "set") in (None, ""):
                 return ask.reply(ask.ASK_OFF)
             project = ask.link(self.engine, p, actor)
@@ -122,7 +123,8 @@ class Consulting(ProductService):
         p.pop("pending_plan", None)
         if record["status"] == "awaiting_plan_approval":
             plan = record["plan"]
-            p["pending_plan"] = {"id": record["id"], "version": p["verified_version"]}
+            p["pending_plan"] = {"id": record["id"], "version": p["verified_version"],
+                                 "total":message if getattr(provider,"name",None)=="reviewed" else None}
             description = "Proposed analysis: " + plan["interpretation"]
             if any(q["id"] == "q_status" and (q.get("answer") or {}).get("option_id") == "exclude"
                    for q in p["questions"]):
@@ -138,13 +140,16 @@ class Consulting(ProductService):
 
     def decide_plan(self, project_id, owner, plan_id, approve, providers):
         p = self._ready(project_id, owner)
-        if p.get("pending_plan") != {"id": plan_id, "version": p["verified_version"]}:
+        pending=p.get("pending_plan") or {}
+        if pending.get("id")!=plan_id or pending.get("version")!=p["verified_version"]:
             raise ApiFailure(409, "This plan is no longer current. Ask again.")
         del p["pending_plan"]
         result = ask.reply("Plan dismissed. You can rephrase your question.")
         if approve:
             try:
-                record = execute_approved(self.engine, plan_id, owner_actor(owner), providers())
+                from bobi_totals import total_provider
+                provider=total_provider(p,pending["total"]) if pending.get("total") else providers()
+                record = execute_approved(self.engine, plan_id, owner_actor(owner), provider)
                 result = ask.answer(self.engine, p, record)
             except EngineError as exc:
                 result = ask.failure(exc)

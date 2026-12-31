@@ -22,5 +22,6 @@
 !bobi_models.py
 !bobi_scheduler.py
 !bobi_performance.py
+!bobi_totals.py
 !bobi_advisor.py
 !bobi_decisions.py
