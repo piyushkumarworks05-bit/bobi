@@ -166,8 +166,40 @@ def adapt(handler):
     return dispatch
 
 
+def _release_probe():
+    # Transient Render verification. No uploaded data, raw responses or keys in logs.
+    import httpx
+    import json
+    from analyst_engine.analysis.providers import _provider
+    schema = {"type":"object","properties":{"total":{"type":"integer"}},
+              "required":["total"],"additionalProperties":False}
+    messages = [{"role":"system","content":"Return JSON with a single integer field total."},
+                {"role":"user","content":"Two sales of 11 and 26. What is their combined sales total?"}]
+    for name in ("gemini","groq","nvidia"):
+        codes = []
+        status = "unavailable"
+        try:
+            p = _provider(name)
+            if not p.key:
+                status = "missing"
+            else:
+                p.retries = 0
+                p.output_limit = min(p.output_limit, 1024)
+                with httpx.Client(event_hooks={"response":[lambda r: codes.append(r.status_code)]}) as client:
+                    p.client = client
+                    reply = p.complete(messages, schema)
+                    status = "verified" if json.loads(reply)=={"total":37} else "incorrect"
+        except Exception:
+            if codes and codes[-1]==200:
+                status = "invalid_response"
+        print("BOBI_CHECK", name, codes[-1] if codes else 0, status, flush=True)
+
+
 def create_app():
     app = create_hosted_app()
+    import os, threading
+    if os.environ.get("RENDER") and os.environ.get("RENDER_GIT_BRANCH")=="deploy/bobi-supabase":
+        threading.Thread(target=_release_probe, daemon=True).start()
 
     @app.post("/api/v1/projects/{project_id}/decision")
     async def decision(project_id: str, request: Request):
